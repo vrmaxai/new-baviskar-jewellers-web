@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Baviskar Jewellers | BIS 916 Gold &amp; Pure Silver — Trusted Since 2001</title>
-  <meta name="description" content="New Baviskar Jewellers (NBJ) — Pure 22K BIS 916 HUID Hallmarked Gold &amp; 925 Silver Jewellery at Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar. Trusted since 2001." />
+  <meta name="description" content="New Baviskar Jewellers (NBJ) — Pure 22K BIS 916 HUID Hallmarked Gold &amp; 925 Silver Jewellery at Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar. Live Gold &amp; Silver Rates." />
 
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,120 +14,103 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
+  <!-- Supabase JS v2 CDN & Central Site Configuration -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
   <style>
     /* =========================================================================
        1. ROYAL VELVET MAROON, IVORY CREAM & METALLIC GOLD DESIGN TOKENS
        ========================================================================= */
     :root {
-      --maroon-deepest: #260409;
+      --maroon-deepest: #210308;
       --maroon-dark: #38070F;
       --maroon-primary: #4A0D16;
-      --maroon-glow: #5C131F;
+      --maroon-glow: #631522;
       --cream-canvas: #FAF3E8;
       --cream-warm: #F2E7D5;
       --silk-surface: #FFFDF8;
-      --gold-light: #F6E4B2;
+      --gold-light: #F8E8BC;
       --gold-champagne: #E5C573;
       --gold-mid: #D4AF55;
-      --gold-antique: #C59B38;
+      --gold-antique: #B88E2F;
       --text-espresso: #2B080D;
       --text-muted: #683A42;
       --text-ivory: #FFF9EE;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--cream-canvas);
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(229, 197, 115, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 88% 45%, rgba(74, 13, 22, 0.045) 0%, transparent 40%);
       color: var(--text-espresso);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
-    .font-serif-display {
-      font-family: 'Playfair Display', Georgia, serif;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
+    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. MULTI-LAYERED SOFT-SHADOW ELEVATION SYSTEM
+       2. SOFT-SHADOW ELEVATION SYSTEM
        ========================================================================= */
     .soft-card {
-      background-color: var(--silk-surface);
-      border: 1px solid rgba(229, 197, 115, 0.48);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
+      border: 1px solid rgba(229, 197, 115, 0.55);
       box-shadow:
-        0 14px 34px -10px rgba(56, 7, 15, 0.14),
-        0 6px 16px -6px rgba(197, 155, 56, 0.15);
-      transition:
-        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.3s ease;
+        0 14px 34px -12px rgba(56, 7, 15, 0.12),
+        0 5px 14px -6px rgba(184, 142, 47, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.28s ease;
     }
 
     .soft-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(229, 197, 115, 0.92);
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 85, 0.95);
       box-shadow:
-        0 24px 48px -12px rgba(56, 7, 15, 0.22),
-        0 8px 22px -6px rgba(229, 197, 115, 0.28);
+        0 24px 46px -12px rgba(56, 7, 15, 0.19),
+        0 8px 22px -6px rgba(212, 175, 85, 0.26);
     }
 
     .soft-card-dark {
-      background: linear-gradient(145deg, #38070F 0%, #4A0D16 55%, #2D050B 100%);
+      background: linear-gradient(145deg, #3A0710 0%, #4E0E18 52%, #240409 100%);
       border: 1px solid rgba(229, 197, 115, 0.58);
       box-shadow:
-        0 16px 36px -10px rgba(56, 7, 15, 0.28),
-        0 6px 18px -6px rgba(197, 155, 56, 0.18);
-      transition:
-        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.3s ease;
+        0 18px 42px -12px rgba(33, 3, 8, 0.36),
+        0 6px 18px -6px rgba(197, 155, 56, 0.22),
+        inset 0 1px 0 rgba(248, 232, 188, 0.18);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s ease, border-color 0.28s ease;
     }
 
     .soft-card-dark:hover {
-      transform: translateY(-6px);
-      border-color: #F6E4B2;
+      transform: translateY(-5px);
+      border-color: #F8E8BC;
       box-shadow:
-        0 26px 50px -12px rgba(56, 7, 15, 0.38),
-        0 8px 24px -6px rgba(229, 197, 115, 0.32);
+        0 28px 54px -12px rgba(33, 3, 8, 0.46),
+        0 10px 26px -6px rgba(229, 197, 115, 0.3);
     }
 
     /* =========================================================================
-       3. SECTION 01: SLIDING TRUST MARQUEE & NAVBAR
+       3. SLIDING MARQUEE & EXECUTIVE NAVBAR
        ========================================================================= */
-    .marquee-wrap {
-      overflow: hidden;
-      white-space: nowrap;
-      position: relative;
-    }
-
+    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
     .marquee-track {
       display: inline-flex;
       align-items: center;
       width: max-content;
-      animation: nbjMarquee 40s linear infinite;
+      animation: nbjMarquee 36s linear infinite;
     }
-
-    .marquee-wrap:hover .marquee-track {
-      animation-play-state: paused;
-    }
-
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
     @keyframes nbjMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    .nav-link-gold {
-      position: relative;
-      padding-bottom: 3px;
-    }
-
+    .nav-link-gold { position: relative; padding-bottom: 3px; }
     .nav-link-gold::after {
       content: "";
       position: absolute;
@@ -135,30 +118,24 @@
       bottom: 0;
       width: 0;
       height: 1.5px;
-      background: linear-gradient(90deg, #C59B38, #F6E4B2);
+      background: linear-gradient(90deg, #C59B38, #F8E8BC);
       transition: width 0.25s ease;
     }
-
     .nav-link-gold:hover::after,
-    .nav-link-gold.active::after {
-      width: 100%;
-    }
+    .nav-link-gold.active::after { width: 100%; }
 
     /* =========================================================================
-       4. METALLIC CHAMPAGNE-GOLD BUTTONS WITH SHEEN SWEEP
+       4. METALLIC CHAMPAGNE-GOLD BUTTONS
        ========================================================================= */
     .btn-gold-luxury {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #F6E4B2 0%, #E5C573 48%, #C59B38 100%);
+      background: linear-gradient(180deg, #FAF0D1 0%, #E7C879 48%, #C49935 100%);
       color: #2B080D;
-      border: 1px solid #FFF2CC;
-      box-shadow:
-        0 8px 20px -6px rgba(56, 7, 15, 0.36),
-        inset 0 1px 0 rgba(255, 255, 255, 0.85);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid #FFF5D8;
+      box-shadow: 0 8px 20px -6px rgba(33, 3, 8, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.24s ease, filter 0.24s ease, box-shadow 0.24s ease;
     }
-
     .btn-gold-luxury::after {
       content: "";
       position: absolute;
@@ -166,44 +143,34 @@
       left: -135%;
       width: 55%;
       height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.58) 50%, transparent 100%);
+      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
       transform: skewX(-22deg);
       transition: left 0.65s ease;
       pointer-events: none;
     }
-
-    .btn-gold-luxury:hover::after {
-      left: 165%;
-    }
-
-    .btn-gold-luxury:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.04);
-      box-shadow:
-        0 14px 28px -6px rgba(56, 7, 15, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
+    .btn-gold-luxury:hover::after { left: 165%; }
+    .btn-gold-luxury:hover { transform: translateY(-2px); filter: brightness(1.04); }
 
     .btn-outline-gold {
-      background: rgba(38, 4, 9, 0.45);
+      background: rgba(33, 3, 8, 0.48);
       color: #FFF9EE;
       border: 1px solid rgba(229, 197, 115, 0.72);
-      transition: all 0.25s ease;
+      backdrop-filter: blur(8px);
+      transition: all 0.24s ease;
     }
-
     .btn-outline-gold:hover {
-      background: rgba(229, 197, 115, 0.16);
-      border-color: #F6E4B2;
-      color: #F6E4B2;
+      background: rgba(229, 197, 115, 0.18);
+      border-color: #F8E8BC;
+      color: #F8E8BC;
       transform: translateY(-1px);
     }
 
     /* =========================================================================
-       5. SECTION 02: COMPACT HORIZONTAL ROYAL VELVET HERO (MOBILE & DESKTOP)
+       5. COMPACT HORIZONTAL ROYAL VELVET HERO (MOBILE & DESKTOP)
        ========================================================================= */
     .hero-velvet {
       position: relative;
-      background: radial-gradient(circle at 74% 50%, #5C131F 0%, #4A0D16 44%, #38070F 74%, #260409 100%);
+      background: radial-gradient(circle at 76% 48%, #681725 0%, #4A0D16 44%, #35060E 74%, #210308 100%);
       overflow: hidden;
     }
 
@@ -211,115 +178,88 @@
       display: grid;
       grid-template-columns: 1.08fr 0.92fr;
       align-items: center;
-      min-height: 225px;
+      min-height: 215px;
     }
-
-    @media (min-width: 640px) {
-      .hero-grid { min-height: 300px; }
-    }
-
-    @media (min-width: 1024px) {
-      .hero-grid { min-height: 385px; }
-    }
+    @media (min-width: 640px) { .hero-grid { min-height: 295px; } }
+    @media (min-width: 1024px) { .hero-grid { min-height: 365px; } }
 
     .hero-photo-stage {
       position: relative;
       height: 100%;
-      min-height: 225px;
+      min-height: 215px;
       display: flex;
       align-items: center;
       justify-content: flex-end;
       overflow: hidden;
     }
-
-    @media (min-width: 640px) {
-      .hero-photo-stage { min-height: 300px; }
-    }
-
-    @media (min-width: 1024px) {
-      .hero-photo-stage { min-height: 385px; }
-    }
+    @media (min-width: 640px) { .hero-photo-stage { min-height: 295px; } }
+    @media (min-width: 1024px) { .hero-photo-stage { min-height: 365px; } }
 
     .hero-photo-stage img {
       width: 112%;
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: brightness(0.94) contrast(1.12) saturate(1.16);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 25%, #000 58%);
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 25%, #000 58%);
-      animation: heroFloat 6.5s ease-in-out infinite;
+      filter: brightness(0.96) contrast(1.1) saturate(1.14);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 25%, #000 58%);
+      mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 25%, #000 58%);
+      animation: heroFloat 7s ease-in-out infinite;
     }
-
     @keyframes heroFloat {
       0%, 100% { transform: scale(1.02) translateY(0px); }
-      50% { transform: scale(1.05) translateY(-5px); }
+      50% { transform: scale(1.05) translateY(-4px); }
     }
 
     .hero-photo-vignette {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(to right, #38070F 0%, rgba(56, 7, 15, 0.55) 26%, transparent 62%),
-        radial-gradient(ellipse at 65% 50%, transparent 45%, rgba(38, 4, 9, 0.72) 100%);
+        linear-gradient(to right, #35060E 0%, rgba(53, 6, 14, 0.5) 24%, transparent 58%),
+        radial-gradient(ellipse at 65% 50%, transparent 45%, rgba(33, 3, 8, 0.7) 100%);
       pointer-events: none;
-    }
-
-    .gold-dust {
-      position: absolute;
-      width: 3px;
-      height: 3px;
-      border-radius: 9999px;
-      background: #F6E4B2;
-      box-shadow: 0 0 8px 1px rgba(229, 197, 115, 0.9);
-      opacity: 0;
-      pointer-events: none;
-      animation: dustFloat 5.2s ease-in-out infinite;
-    }
-
-    @keyframes dustFloat {
-      0%, 100% { opacity: 0; transform: translateY(6px) scale(0.75); }
-      50% { opacity: 0.85; transform: translateY(-9px) scale(1.25); }
     }
 
     /* =========================================================================
-       6. SECTION 03: COMPACT HORIZONTAL 3-COLUMN LIVE RATE STRIP
+       6. LIVE BULLION RATE BOARD (CRISP 4-METAL DISPLAY)
        ========================================================================= */
-    .rate-strip {
+    .rate-board {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #38070F 0%, #4A0D16 55%, #2D050B 100%);
+      background: linear-gradient(135deg, #35060E 0%, #4E0E18 52%, #240409 100%);
       border: 1.5px solid #E5C573;
       box-shadow:
-        0 0 0 3px rgba(229, 197, 115, 0.16),
-        0 16px 36px -10px rgba(56, 7, 15, 0.28),
-        0 6px 18px -6px rgba(197, 155, 56, 0.2);
-      border-radius: 16px;
+        0 0 0 4px rgba(229, 197, 115, 0.14),
+        0 20px 42px -10px rgba(33, 3, 8, 0.36);
+      border-radius: 20px;
       color: #FFF9EE;
     }
 
-    .rate-strip::before {
+    .rate-board::before {
       content: "";
       position: absolute;
       top: 0;
       left: -120%;
-      width: 45%;
+      width: 42%;
       height: 100%;
-      background: linear-gradient(105deg, transparent 0%, rgba(246, 228, 178, 0.12) 50%, transparent 100%);
+      background: linear-gradient(105deg, transparent 0%, rgba(248, 232, 188, 0.11) 50%, transparent 100%);
       transform: skewX(-20deg);
-      animation: rateSweep 6.5s ease-in-out infinite;
+      animation: rateSweep 7s ease-in-out infinite;
       pointer-events: none;
     }
-
     @keyframes rateSweep {
-      0%, 65% { left: -120%; }
+      0%, 68% { left: -120%; }
       100% { left: 160%; }
     }
 
-    .rate-3col-grid {
-      display: grid;
-      grid-template-columns: 0.88fr 1.18fr 0.94fr;
-      align-items: center;
+    .rate-tile {
+      background: rgba(33, 3, 8, 0.65);
+      border: 1px solid rgba(229, 197, 115, 0.32);
+      border-radius: 14px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .rate-tile:hover {
+      border-color: rgba(248, 232, 188, 0.78);
+      background: rgba(33, 3, 8, 0.85);
     }
 
     .live-dot {
@@ -332,163 +272,109 @@
       box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
       animation: livePulse 2s infinite;
     }
-
     @keyframes livePulse {
       0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
       50% { transform: scale(1.2); box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); }
     }
 
-    /* =========================================================================
-       7. SECTION 08: GOOGLE REVIEWS AUTO-SLIDER MECHANICS (2.5s PROGRESS)
-       ========================================================================= */
-    .reviews-viewport {
-      overflow: hidden;
-      position: relative;
-      padding: 8px 2px 18px;
-    }
+    .spin-once { animation: spinIcon 0.7s linear infinite; }
+    @keyframes spinIcon { to { transform: rotate(360deg); } }
 
+    /* =========================================================================
+       7. GOOGLE REVIEWS AUTO-SLIDER (2.5s PROGRESS)
+       ========================================================================= */
+    .reviews-viewport { overflow: hidden; position: relative; padding: 6px 2px 14px; }
     .reviews-track {
       display: flex;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
-
-    .review-slide {
-      flex: 0 0 100%;
-      padding: 0 8px;
-    }
-
-    @media (min-width: 700px) {
-      .review-slide {
-        flex: 0 0 50%;
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .review-slide {
-        flex: 0 0 33.333333%;
-      }
-    }
+    .review-slide { flex: 0 0 100%; padding: 0 7px; }
+    @media (min-width: 700px) { .review-slide { flex: 0 0 50%; } }
+    @media (min-width: 1024px) { .review-slide { flex: 0 0 33.333333%; } }
 
     .review-progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #C59B38, #E5C573, #F6E4B2);
+      background: linear-gradient(90deg, #B88E2F, #E5C573, #F8E8BC);
       border-radius: 9999px;
     }
-
-    .review-progress-fill.running {
-      animation: reviewProgress 2500ms linear forwards;
-    }
-
-    .review-progress-fill.paused {
-      animation-play-state: paused !important;
-    }
-
-    @keyframes reviewProgress {
-      from { width: 0%; }
-      to { width: 100%; }
-    }
+    .review-progress-fill.running { animation: reviewProgress 2500ms linear forwards; }
+    .review-progress-fill.paused { animation-play-state: paused !important; }
+    @keyframes reviewProgress { from { width: 0%; } to { width: 100%; } }
 
     /* =========================================================================
-       8. ORNAMENTS, VELVET OVERLAYS, SCROLL REVEAL & MODALS
+       8. ORNAMENTS, OVERLAYS & GLASS LUXURY MODALS
        ========================================================================= */
-    .heading-ornament {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .rule-left {
-      height: 1px;
-      flex: 1;
-      max-width: 96px;
-      background: linear-gradient(90deg, transparent, #C59B38, #E5C573);
-    }
-
-    .rule-right {
-      height: 1px;
-      flex: 1;
-      max-width: 96px;
-      background: linear-gradient(90deg, #E5C573, #C59B38, transparent);
-    }
-
-    .gold-diamond {
-      width: 5px;
-      height: 5px;
-      background: #C59B38;
-      transform: rotate(45deg);
-      flex-shrink: 0;
-    }
-
-    .velvet-bottom-fade {
-      background: linear-gradient(to top, #38070F 14%, rgba(56, 7, 15, 0.76) 42%, transparent 72%);
-    }
+    .heading-ornament { display: flex; align-items: center; justify-content: center; gap: 10px; }
+    .rule-left { height: 1px; flex: 1; max-width: 84px; background: linear-gradient(90deg, transparent, #C59B38, #E5C573); }
+    .rule-right { height: 1px; flex: 1; max-width: 84px; background: linear-gradient(90deg, #E5C573, #C59B38, transparent); }
+    .gold-diamond { width: 5px; height: 5px; background: #C59B38; transform: rotate(45deg); flex-shrink: 0; }
+    .velvet-bottom-fade { background: linear-gradient(to top, rgba(33, 3, 8, 0.94) 12%, rgba(56, 7, 15, 0.7) 44%, transparent 78%); }
 
     .reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(16px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    .reveal.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .modal-backdrop {
       opacity: 0;
       pointer-events: none;
+      background: radial-gradient(circle at center, rgba(56, 7, 15, 0.65) 0%, rgba(16, 2, 5, 0.86) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       transition: opacity 0.26s ease;
     }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-dialog {
-      transform: scale(0.95) translateY(10px);
+      transform: scale(0.95) translateY(14px);
       opacity: 0;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
     }
+    .modal-backdrop.open .modal-dialog { transform: scale(1) translateY(0); opacity: 1; }
 
-    .modal-backdrop.open .modal-dialog {
-      transform: scale(1) translateY(0);
-      opacity: 1;
+    .luxury-window-dark {
+      background: linear-gradient(155deg, rgba(42, 6, 12, 0.97) 0%, rgba(74, 13, 22, 0.95) 55%, rgba(28, 4, 8, 0.99) 100%);
+      border: 1px solid rgba(229, 197, 115, 0.72);
+      box-shadow: 0 30px 75px -12px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(248, 232, 188, 0.3);
+    }
+    .luxury-window-light {
+      background: linear-gradient(165deg, #FFFFFF 0%, #FFFDF8 60%, #FAF3E8 100%);
+      border: 1.5px solid rgba(212, 175, 85, 0.85);
+      box-shadow: 0 30px 75px -12px rgba(33, 3, 8, 0.52);
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col selection:bg-[#4A0D16] selection:text-[#F6E4B2]">
+<body class="min-h-screen flex flex-col selection:bg-[#4A0D16] selection:text-[#F8E8BC]">
 
   <!-- =========================================================================
-       SECTION 01: HEADER & NAVBAR
+       01. TOP TRUST MARQUEE & EXECUTIVE NAVBAR
        ========================================================================= -->
-  <!-- Top Continuous Sliding Trust Marquee -->
-  <div class="h-[28px] bg-[#260409] text-[#E5C573] border-b border-[#E5C573]/30 flex items-center text-[10.5px] sm:text-[11.5px] font-medium tracking-wide">
-    <div class="marquee-wrap w-full" aria-label="Showroom Trust Highlights">
+  <div id="sec-marquee" class="h-[28px] bg-[#210308] text-[#E5C573] border-b border-[#E5C573]/30 flex items-center text-[10.5px] sm:text-[11.5px] font-medium tracking-wide">
+    <div class="marquee-wrap w-full" aria-label="Showroom Live Highlights">
       <div id="marqueeTrack" class="marquee-track"></div>
     </div>
   </div>
 
-  <!-- Sticky Royal Maroon Header + Gold Scroll Progress Bar -->
-  <header class="sticky top-0 z-40 bg-[#4A0D16]/95 backdrop-blur-md border-b border-[#E5C573]/35 shadow-[0_8px_24px_rgba(38,4,9,0.32)]">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[64px] lg:h-[76px] flex items-center justify-between gap-3">
+  <header class="sticky top-0 z-40 bg-[#4A0D16]/95 backdrop-blur-xl border-b border-[#E5C573]/35 shadow-[0_8px_26px_rgba(33,3,8,0.34)]">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[64px] lg:h-[74px] flex items-center justify-between gap-3">
 
-      <!-- Left: Ornate Gold SVG NBJ Crest + Vertical Hairline + Stacked Brand Title -->
-      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3.5 group">
-        <div class="w-[46px] h-[46px] lg:w-[54px] lg:h-[54px] flex-shrink-0">
-          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_3px_10px_rgba(0,0,0,0.5)]" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Gold Crest">
+      <!-- Smart Brand Logo (images/logo.png or Admin URL -> fallback NBJ Gold Crest) -->
+      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group">
+        <div class="w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
+          <img id="brandLogoImg" src="" alt="New Baviskar Jewellers Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
+          <svg id="brandLogoFallback" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_3px_8px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Crest">
             <defs>
               <linearGradient id="nbjGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F6E4B2" />
+                <stop offset="0%" stop-color="#F8E8BC" />
                 <stop offset="50%" stop-color="#E5C573" />
-                <stop offset="100%" stop-color="#C59B38" />
+                <stop offset="100%" stop-color="#B88E2F" />
               </linearGradient>
             </defs>
-            <circle cx="60" cy="60" r="55" fill="#260409" stroke="url(#nbjGoldGrad)" stroke-width="2.5" />
+            <circle cx="60" cy="60" r="55" fill="#210308" stroke="url(#nbjGoldGrad)" stroke-width="2.5" />
             <circle cx="60" cy="60" r="48" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.9" />
             <path d="M51 22 L56 15 L60 20 L64 15 L69 22 L66 26 L54 26 Z" fill="url(#nbjGoldGrad)" />
             <text x="60" y="72" text-anchor="middle" fill="url(#nbjGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="35" letter-spacing="1.4">NBJ</text>
@@ -497,35 +383,29 @@
           </svg>
         </div>
 
-        <span class="w-[1px] h-8 lg:h-10 bg-gradient-to-b from-transparent via-[#E5C573]/80 to-transparent"></span>
+        <span class="w-[1px] h-8 lg:h-9 bg-gradient-to-b from-transparent via-[#E5C573]/80 to-transparent"></span>
 
         <div class="leading-[1.1]">
-          <span class="block font-serif-display text-[14.5px] sm:text-[18px] lg:text-[20px] font-bold tracking-[0.08em] text-[#FFF9EE] group-hover:text-[#F6E4B2] transition-colors">
+          <span class="block font-serif-display text-[14px] sm:text-[17.5px] lg:text-[19px] font-bold tracking-[0.08em] text-[#FFF9EE] group-hover:text-[#F8E8BC] transition-colors">
             NEW BAVISKAR
           </span>
-          <span class="block font-serif-display text-[12px] sm:text-[14.5px] lg:text-[16px] font-semibold tracking-[0.17em] text-[#E5C573]">
+          <span class="block font-serif-display text-[11.5px] sm:text-[14px] lg:text-[15px] font-semibold tracking-[0.17em] text-[#E5C573]">
             JEWELLERS
           </span>
         </div>
       </a>
 
-      <!-- Desktop Navigation + Header WhatsApp CTA -->
+      <!-- Desktop Navigation (Exact 5 Pages) -->
       <div class="hidden lg:flex items-center gap-6">
         <nav class="flex items-center gap-6 text-[12px] font-medium tracking-[0.08em] uppercase text-[#FFF9EE]">
-          <a href="index.html" class="nav-link-gold active text-[#F6E4B2]">Home</a>
-          <a href="gold.html" class="nav-link-gold hover:text-[#F6E4B2] transition-colors">Gold</a>
-          <a href="silver.html" class="nav-link-gold hover:text-[#F6E4B2] transition-colors">Silver</a>
-          <a href="rates.html" class="nav-link-gold hover:text-[#F6E4B2] transition-colors">Live Rates</a>
-          <a href="contact.html" class="nav-link-gold hover:text-[#F6E4B2] transition-colors">Contact</a>
+          <a href="index.html" class="nav-link-gold active text-[#F8E8BC]">Home</a>
+          <a href="gold.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Gold Jewellery</a>
+          <a href="silver.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Silver Jewellery</a>
+          <a href="rates.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Live Rates</a>
+          <a href="contact.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Contact Us</a>
         </nav>
 
-        <a
-          id="headerWhatsappBtn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline-gold inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide"
-        >
+        <a id="headerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide">
           <svg class="w-4 h-4 text-[#E5C573]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z" />
           </svg>
@@ -533,27 +413,12 @@
         </a>
       </div>
 
-      <!-- Mobile: Compact WhatsApp Icon + Hamburger -->
+      <!-- Mobile Actions -->
       <div class="flex lg:hidden items-center gap-2">
-        <a
-          id="mobileHeaderWhatsappBtn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="WhatsApp New Baviskar Jewellers"
-          class="w-9 h-9 rounded-full border border-[#E5C573]/60 bg-[#260409]/60 text-[#E5C573] flex items-center justify-center hover:bg-[#5C131F] transition-colors"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z" />
-          </svg>
+        <a id="mobileHeaderWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Showroom" class="w-9 h-9 rounded-full border border-[#E5C573]/60 bg-[#210308]/60 text-[#E5C573] flex items-center justify-center">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
         </a>
-
-        <button
-          type="button"
-          onclick="openMobileDrawer()"
-          aria-label="Open Navigation Menu"
-          class="p-2 rounded-lg text-[#F6E4B2] hover:bg-[#260409]/60 transition-colors"
-        >
+        <button type="button" onclick="openMobileDrawer()" aria-label="Open Navigation Menu" class="p-2 rounded-xl text-[#F8E8BC] hover:bg-[#210308]/60">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
           </svg>
@@ -561,47 +426,39 @@
       </div>
     </div>
 
-    <!-- Thin Animated Gold Scroll Progress Bar -->
-    <div class="w-full h-[2.5px] bg-[#260409]/85">
-      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#C59B38] via-[#F6E4B2] to-[#E5C573] transition-[width] duration-75"></div>
+    <!-- Scroll Progress Bar -->
+    <div class="w-full h-[2px] bg-[#210308]/85">
+      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#B88E2F] via-[#F8E8BC] to-[#E5C573]"></div>
     </div>
   </header>
 
-  <!-- Mobile Full-Height Slide-Over Royal Maroon Drawer -->
+  <!-- Mobile Slide-Over Drawer -->
   <div id="mobileDrawerWrap" class="fixed inset-0 z-50 hidden">
-    <div id="drawerBackdrop" onclick="closeMobileDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
-    <aside id="drawerPanel" class="translate-x-full transition-transform duration-300 ease-out absolute top-0 right-0 h-full w-[82%] max-w-[330px] bg-gradient-to-b from-[#4A0D16] to-[#260409] border-l border-[#E5C573]/40 shadow-2xl flex flex-col justify-between p-5 text-[#FFF9EE]">
+    <div id="drawerBackdrop" onclick="closeMobileDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
+    <aside id="drawerPanel" class="translate-x-full transition-transform duration-300 ease-out absolute top-0 right-0 h-full w-[82%] max-w-[330px] bg-gradient-to-b from-[#4A0D16] via-[#35060E] to-[#210308] border-l border-[#E5C573]/45 shadow-2xl flex flex-col justify-between p-5 text-[#FFF9EE]">
       <div>
         <div class="flex items-center justify-between pb-3.5 border-b border-[#E5C573]/25">
           <div>
-            <p class="font-serif-display text-[17px] font-bold tracking-wider text-[#F6E4B2]">NEW BAVISKAR</p>
+            <p class="font-serif-display text-[17px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
             <p class="text-[10px] tracking-[0.2em] text-[#FAF3E8]/75 uppercase">Jewellers • Since 2001</p>
           </div>
-          <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-8 h-8 rounded-full border border-[#E5C573]/45 flex items-center justify-center text-[#F6E4B2] hover:bg-[#5C131F]">✕</button>
+          <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-[#210308]/80 border border-[#E5C573]/45 flex items-center justify-center text-[#F8E8BC]">✕</button>
         </div>
-
         <nav class="mt-3 flex flex-col">
-          <a href="index.html" onclick="closeMobileDrawer()" class="py-2.5 font-serif-display text-[18px] text-[#F6E4B2] border-b border-[#E5C573]/18 flex items-center justify-between"><span>Home</span><span>→</span></a>
-          <a href="gold.html" onclick="closeMobileDrawer()" class="py-2.5 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex items-center justify-between"><span>Gold Jewellery</span><span>→</span></a>
-          <a href="silver.html" onclick="closeMobileDrawer()" class="py-2.5 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex items-center justify-between"><span>Silver Jewellery</span><span>→</span></a>
-          <a href="arrivals.html" onclick="closeMobileDrawer()" class="py-2.5 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex items-center justify-between"><span>Latest Arrivals</span><span>→</span></a>
-          <a href="rates.html" onclick="closeMobileDrawer()" class="py-2.5 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex items-center justify-between"><span>Live Rates</span><span>→</span></a>
-          <a href="contact.html" onclick="closeMobileDrawer()" class="py-2.5 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex items-center justify-between"><span>Contact</span><span>→</span></a>
+          <a href="index.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#F8E8BC] border-b border-[#E5C573]/18 flex justify-between"><span>Home</span><span>→</span></a>
+          <a href="gold.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Gold Jewellery</span><span>→</span></a>
+          <a href="silver.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Silver Jewellery</span><span>→</span></a>
+          <a href="rates.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Live Rates</span><span>→</span></a>
+          <a href="contact.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Contact Us</span><span>→</span></a>
         </nav>
-
-        <div class="mt-4 space-y-2">
-          <a id="drawerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury block w-full py-2.5 rounded-lg text-center text-[12.5px] font-bold">
-            WhatsApp Showroom →
-          </a>
-          <a href="tel:7972131775" class="btn-outline-gold block w-full py-2 rounded-lg text-center text-[12px] font-semibold">
-            Call 7972131775
-          </a>
+        <div class="mt-5 space-y-2">
+          <a id="drawerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury block w-full py-2.5 rounded-xl text-center text-[12.5px] font-bold">WhatsApp Showroom →</a>
+          <a id="drawerCallBtn" href="tel:7972131775" class="btn-outline-gold block w-full py-2 rounded-xl text-center text-[12px] font-semibold">Call 7972131775</a>
         </div>
       </div>
-
       <div class="pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
         <span class="text-[#FAF3E8]/75">Garkheda, Sambhajinagar</span>
-        <a href="admin.html" class="text-[#E5C573]/80 hover:text-[#F6E4B2]">Admin Portal →</a>
+        <a href="admin.html" class="text-[#E5C573] font-semibold">Admin Portal →</a>
       </div>
     </aside>
   </div>
@@ -609,115 +466,128 @@
   <main class="flex-1">
 
     <!-- =========================================================================
-         SECTION 02: HERO BANNER (COMPACT HORIZONTAL EVEN ON MOBILE)
+         02. COMPACT HORIZONTAL ROYAL VELVET HERO
          ========================================================================= -->
-    <section class="hero-velvet">
-      <span class="gold-dust" style="top: 20%; left: 44%; animation-delay: 0s;"></span>
-      <span class="gold-dust" style="top: 72%; left: 50%; animation-delay: 1.6s;"></span>
-      <span class="gold-dust" style="top: 28%; left: 82%; animation-delay: 3.1s;"></span>
-
+    <section id="sec-hero" class="hero-velvet">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 hero-grid">
-        <!-- Left Column -->
         <div class="relative z-10 py-5 sm:py-8 pr-2">
-          <div class="flex items-center gap-2 mb-1.5 sm:mb-3">
-            <span class="font-serif-display italic text-[12px] sm:text-[16px] lg:text-[18px] text-[#E5C573] whitespace-nowrap">
-              Trusted since 2001
-            </span>
-            <span class="h-[1px] w-8 sm:w-16 bg-gradient-to-r from-[#E5C573]/85 to-transparent"></span>
+          <div class="flex items-center gap-2 mb-1.5 sm:mb-2.5">
+            <span id="heroEyebrow" class="font-serif-display italic text-[12px] sm:text-[16px] text-[#E5C573] whitespace-nowrap">Trusted since 2001</span>
+            <span class="h-[1px] w-8 sm:w-14 bg-gradient-to-r from-[#E5C573]/85 to-transparent"></span>
           </div>
 
-          <h1 class="font-serif-display text-[#FFF9EE] font-medium leading-[1.12] tracking-tight mb-3.5 sm:mb-5" style="font-size: clamp(22px, 6.2vw, 52px);">
-            Jewellery for<br />
-            every occasion
+          <h1 id="heroHeadline" class="font-serif-display text-[#FFF9EE] font-medium leading-[1.12] tracking-tight mb-4 sm:mb-5" style="font-size: clamp(22px, 6vw, 50px);">
+            Jewellery for<br />every occasion
           </h1>
 
-          <a
-            href="gold.html"
-            class="btn-gold-luxury inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-6 py-2 sm:py-3 rounded-lg text-[11.5px] sm:text-[14px] font-bold tracking-wide"
-          >
-            <span>Explore Collection</span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a id="heroCtaBtn" href="#sec-collections" class="btn-gold-luxury inline-flex items-center gap-1.5 px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-xl text-[11.5px] sm:text-[13.5px] font-bold tracking-wide">
+              <span id="heroCtaText">Explore Collection</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" onclick="openModal('visitModal')" class="hidden sm:inline-flex btn-outline-gold items-center gap-1.5 px-5 py-2.5 rounded-xl text-[13px] font-semibold">
+              Book Private Visit
+            </button>
+          </div>
         </div>
 
-        <!-- Right Column: Seamlessly Blended Bridal Gold Necklace -->
         <div class="hero-photo-stage">
-          <img
-            id="heroBannerImg"
-            src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85"
-            alt="New Baviskar Jewellers Royal Bridal Gold Necklace"
-            onerror="applyHeroFallback(this)"
-          />
+          <img id="heroBannerImg" src="" alt="New Baviskar Jewellers Royal Gold Jewellery" />
           <div class="hero-photo-vignette"></div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 03: TODAY'S GOLD & SILVER RATES (COMPACT HORIZONTAL 3-COL STRIP)
+         03. LIVE INDIA GOLD & SILVER BULLION BOARD (CONNECTED TO /api/rates)
          ========================================================================= -->
-    <section class="px-3 sm:px-6 -mt-3 sm:-mt-5 relative z-20 pb-3">
+    <section id="sec-rates" class="px-3 sm:px-6 -mt-3 sm:-mt-5 relative z-20 pb-2">
       <div class="max-w-6xl mx-auto">
-        <div class="rate-strip px-2.5 sm:px-6 py-3 sm:py-4">
-          <!-- Top 3-Column Horizontal Row -->
-          <div class="rate-3col-grid gap-1.5 sm:gap-4">
-            <!-- Col 1: Title -->
-            <div class="pr-1.5 sm:pr-3">
-              <div class="flex items-center gap-1.5 mb-0.5">
-                <span class="live-dot"></span>
-                <span class="text-[8.5px] sm:text-[10px] uppercase tracking-[0.14em] text-[#E5C573] font-semibold">Live</span>
-              </div>
-              <p class="font-serif-display font-semibold uppercase tracking-wide text-[#FFF9EE] leading-tight" style="font-size: clamp(10px, 2.7vw, 17px);">
-                TODAY&apos;S<br />24K GOLD RATE
-              </p>
+        <div class="rate-board px-3.5 sm:px-6 py-4 sm:py-5">
+
+          <!-- Top Header Row: Live Status + Timestamp + Refresh + Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 mb-3.5 border-b border-[#E5C573]/25">
+            <div class="flex items-center gap-2">
+              <span class="live-dot"></span>
+              <span class="font-serif-display text-[14px] sm:text-[17px] font-semibold tracking-wide text-[#FFF9EE]">
+                Today&apos;s Live India Bullion Rates
+              </span>
+              <span id="rateStatusBadge" class="hidden sm:inline-flex items-center text-[10.5px] font-medium text-[#E5C573] bg-[#210308]/80 border border-[#E5C573]/35 px-2.5 py-0.5 rounded-full">
+                Syncing live...
+              </span>
             </div>
 
-            <!-- Col 2: Center Price with Gold Vertical Dividers -->
-            <div class="border-x border-[#E5C573]/40 px-1.5 sm:px-5 text-center">
-              <p class="text-[9.5px] sm:text-[12px] text-[#E5C573] font-medium">24K (995)</p>
-              <p id="rate24kDisp" class="font-serif-display font-bold tabular-nums text-white whitespace-nowrap leading-tight" style="font-size: clamp(12px, 3.6vw, 24px);">
-                ₹1,25,649 / 10 g
-              </p>
-              <p id="rateStatusNote" class="font-serif-display italic text-[8.5px] sm:text-[11px] text-[#FAF3E8]/75 mt-0.5">
-                Auto-sync every 15m
-              </p>
-            </div>
-
-            <!-- Col 3: Stacked Action Buttons -->
-            <div class="pl-1 sm:pl-3 flex flex-col gap-1.5">
+            <div class="flex items-center gap-2">
               <button
                 type="button"
-                onclick="openModal('ratesModal')"
-                class="btn-outline-gold w-full py-1.5 sm:py-2 px-2 sm:px-3.5 rounded-lg text-[9.5px] sm:text-[12px] font-semibold text-center whitespace-nowrap"
+                onclick="manualRefreshRates()"
+                title="Refresh Live Rates"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#210308]/80 border border-[#E5C573]/40 text-[#E5C573] hover:text-white hover:border-[#F8E8BC] text-[11px] font-semibold transition-colors"
               >
-                View All Rates →
+                <svg id="refreshRateIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span class="hidden sm:inline">Refresh</span>
               </button>
-              <a
-                id="rateBookNowBtn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-gold-luxury w-full py-1.5 sm:py-2 px-2 sm:px-3.5 rounded-lg text-[9.5px] sm:text-[12px] font-bold text-center whitespace-nowrap"
-              >
-                Book Now →
+
+              <button type="button" onclick="openModal('ratesModal')" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-semibold">
+                GST Calculator
+              </button>
+
+              <a id="rateBookNowBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury px-3 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-[12px] font-bold">
+                Lock Rate →
               </a>
             </div>
           </div>
 
-          <!-- Compact Inline Sub-Bar for 22K Gold & 999 Silver -->
-          <div class="mt-2.5 pt-2 border-t border-[#E5C573]/25 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-[10.5px] sm:text-[12px]">
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <span class="inline-flex items-center gap-1.5 bg-[#260409]/70 border border-[#E5C573]/35 rounded-full px-2.5 py-0.5">
-                <span class="text-[#E5C573] font-semibold">22K Gold (916):</span>
-                <span id="rate22kDisp" class="font-serif-display font-bold tabular-nums text-white">₹1,15,178 / 10g</span>
-              </span>
-              <span class="inline-flex items-center gap-1.5 bg-[#260409]/70 border border-[#E5C573]/35 rounded-full px-2.5 py-0.5">
-                <span class="text-[#E5C573] font-semibold">999 Silver:</span>
-                <span id="rateSilverDisp" class="font-serif-display font-bold tabular-nums text-white">₹1,12,500 / kg</span>
-              </span>
+          <!-- 4 Crisp Live Metal Rate Cards (2x2 on Mobile, 4-Col on Desktop) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
+            <!-- 24K Gold -->
+            <div class="rate-tile px-3 py-2.5 sm:px-4 sm:py-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#E5C573] font-semibold">24K Gold (995)</span>
+                <span class="text-[9.5px] text-[#FAF3E8]/65">10g</span>
+              </div>
+              <p id="rate24kDisp" class="font-serif-display text-[17px] sm:text-[22px] font-bold tabular-nums text-white mt-0.5 leading-tight">₹1,22,885</p>
+              <p id="rate24kPerG" class="text-[10px] text-[#FAF3E8]/70 mt-0.5 tabular-nums">1g: ₹12,289</p>
             </div>
-            <a href="rates.html" class="text-[10.5px] sm:text-[11.5px] text-[#E5C573] hover:text-[#FFF9EE] underline underline-offset-4 decoration-[#E5C573]/45">
-              Full Bullion Chart →
+
+            <!-- 22K Gold -->
+            <div class="rate-tile px-3 py-2.5 sm:px-4 sm:py-3 border-[#E5C573]/55">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#F8E8BC] font-bold">22K Gold (916)</span>
+                <span class="text-[9.5px] text-[#FAF3E8]/65">10g</span>
+              </div>
+              <p id="rate22kDisp" class="font-serif-display text-[17px] sm:text-[22px] font-bold tabular-nums text-[#F8E8BC] mt-0.5 leading-tight">₹1,12,645</p>
+              <p id="rate22kPerG" class="text-[10px] text-[#FAF3E8]/70 mt-0.5 tabular-nums">1g: ₹11,265</p>
+            </div>
+
+            <!-- 18K Gold -->
+            <div class="rate-tile px-3 py-2.5 sm:px-4 sm:py-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-[#E5C573] font-semibold">18K Gold (750)</span>
+                <span class="text-[9.5px] text-[#FAF3E8]/65">10g</span>
+              </div>
+              <p id="rate18kDisp" class="font-serif-display text-[17px] sm:text-[22px] font-bold tabular-nums text-white mt-0.5 leading-tight">₹92,164</p>
+              <p id="rate18kPerG" class="text-[10px] text-[#FAF3E8]/70 mt-0.5 tabular-nums">1g: ₹9,216</p>
+            </div>
+
+            <!-- 999 Silver -->
+            <div class="rate-tile px-3 py-2.5 sm:px-4 sm:py-3">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-200 font-semibold">999 Pure Silver</span>
+                <span class="text-[9.5px] text-[#FAF3E8]/65">1 Kg</span>
+              </div>
+              <p id="rateSilverDisp" class="font-serif-display text-[17px] sm:text-[22px] font-bold tabular-nums text-white mt-0.5 leading-tight">₹1,44,240</p>
+              <p id="rateSilverPer10g" class="text-[10px] text-[#FAF3E8]/70 mt-0.5 tabular-nums">10g: ₹1,442</p>
+            </div>
+          </div>
+
+          <!-- Compact Footnote Row -->
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#FAF3E8]/75">
+            <span id="rateStatusNote">Ex-GST India Benchmark • Auto-syncs every 15 min</span>
+            <a href="rates.html" class="text-[#E5C573] hover:text-white font-semibold underline underline-offset-4 decoration-[#E5C573]/50">
+              Full Bullion Chart &amp; Rates →
             </a>
           </div>
         </div>
@@ -725,388 +595,174 @@
     </section>
 
     <!-- =========================================================================
-         SECTION 04: SHOP BY CATEGORY (7 Soft-Shadow Elevated Cards)
+         04. EXPLORE OUR COLLECTIONS — CLEAN GOLD & SILVER SHOWCASE
          ========================================================================= -->
-    <section id="categories" class="px-3 sm:px-6 pt-7 sm:pt-11 pb-4 reveal">
+    <section id="sec-collections" class="px-3 sm:px-6 pt-7 sm:pt-10 pb-2 reveal">
       <div class="max-w-6xl mx-auto">
-        <div class="heading-ornament mb-5 sm:mb-7">
+        <div class="heading-ornament mb-1.5">
           <span class="rule-left"></span>
           <span class="gold-diamond"></span>
-          <h2 class="font-serif-display text-[22px] sm:text-[34px] font-semibold text-[#2B080D] whitespace-nowrap">
-            Shop by Category
+          <h2 id="collectionsHeading" class="font-serif-display text-[21px] sm:text-[32px] font-semibold text-[#2B080D] whitespace-nowrap">
+            Explore Our Collections
           </h2>
           <span class="gold-diamond"></span>
           <span class="rule-right"></span>
         </div>
 
-        <div id="categoriesGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          <!-- Rendered from DEFAULT_SITE_DATA.categories -->
-        </div>
+        <p id="collectionsSubtitle" class="text-center text-[12px] sm:text-[13.5px] text-[#683A42] mb-5 sm:mb-7 max-w-xl mx-auto">
+          Browse our pure Gold &amp; Silver catalogues. Enquire directly on WhatsApp for transparent making charges &amp; instant quotation.
+        </p>
+
+        <div id="collectionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-7"></div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         SECTION 05: FEATURED COLLECTIONS (Gold & Silver + Latest Arrivals)
-         ========================================================================= -->
-    <section id="collections" class="px-3 sm:px-6 pt-7 sm:pt-11 pb-4 reveal">
-      <div class="max-w-6xl mx-auto">
-        <div class="heading-ornament mb-5 sm:mb-7">
-          <span class="rule-left"></span>
-          <span class="gold-diamond"></span>
-          <h2 class="font-serif-display text-[22px] sm:text-[34px] font-semibold text-[#2B080D] whitespace-nowrap">
-            Featured Collections
-          </h2>
-          <span class="gold-diamond"></span>
-          <span class="rule-right"></span>
-        </div>
-
-        <!-- 2-Column Flagship Velvet Pillars -->
-        <div id="flagshipGrid" class="grid grid-cols-2 gap-3.5 sm:gap-7 mb-8 sm:mb-10">
-          <!-- Rendered from DEFAULT_SITE_DATA.featuredCollections -->
-        </div>
-
-        <!-- Latest Arrivals & Bridal Designs -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-          <div>
-            <h3 class="font-serif-display text-[19px] sm:text-[24px] font-semibold text-[#2B080D]">
-              Latest Arrivals &amp; Bridal Designs
-            </h3>
-            <p class="text-[12px] sm:text-[13px] text-[#683A42]">Handcrafted masterpieces ready at our Garkheda showroom</p>
-          </div>
-
-          <div class="inline-flex items-center self-start sm:self-auto bg-[#FFFDF8] border border-[#E5C573]/55 rounded-full p-1 gap-1 shadow-[0_8px_20px_-8px_rgba(56,7,15,0.12)]">
-            <button type="button" data-filter="all" onclick="setDesignFilter('all')" class="design-tab px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-[12px] font-semibold transition-all bg-[#4A0D16] text-[#F6E4B2]">All</button>
-            <button type="button" data-filter="gold" onclick="setDesignFilter('gold')" class="design-tab px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-[12px] font-semibold transition-all text-[#4A0D16] hover:text-[#2B080D]">Gold</button>
-            <button type="button" data-filter="silver" onclick="setDesignFilter('silver')" class="design-tab px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-[12px] font-semibold transition-all text-[#4A0D16] hover:text-[#2B080D]">Silver</button>
-            <button type="button" data-filter="bridal" onclick="setDesignFilter('bridal')" class="design-tab px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-[12px] font-semibold transition-all text-[#4A0D16] hover:text-[#2B080D]">Bridal</button>
-          </div>
-        </div>
-
-        <div id="designsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5">
-          <!-- Rendered from DEFAULT_SITE_DATA.arrivals -->
-        </div>
-
-        <div class="mt-7 sm:mt-9 text-center">
-          <a
-            href="arrivals.html"
-            class="btn-gold-luxury inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[12.5px] sm:text-[13.5px] font-bold tracking-wide"
-          >
-            <span>Explore More Arrivals</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
+    <!-- Dynamic Admin Custom Banners (Hidden when empty) -->
+    <section id="sec-custom-blocks" class="hidden px-3 sm:px-6 pt-5 pb-1">
+      <div id="customBlocksContainer" class="max-w-6xl mx-auto space-y-4"></div>
     </section>
 
     <!-- =========================================================================
-         SECTION 06: ABOUT SHOWROOM
+         05. HERITAGE & WHY CHOOSE US (COMPACT COMBINED LUXURY SECTION)
          ========================================================================= -->
-    <section id="about" class="px-3 sm:px-6 pt-8 sm:pt-12 pb-4 reveal">
-      <div class="max-w-6xl mx-auto">
-        <div class="soft-card rounded-3xl p-5 sm:p-8 lg:p-10 bg-gradient-to-br from-[#FFFDF8] via-[#FAF3E8] to-[#F2E7D5]/80">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-10 items-center">
+    <section id="sec-about" class="px-3 sm:px-6 pt-7 sm:pt-10 pb-2 reveal">
+      <div class="max-w-6xl mx-auto space-y-5">
 
-            <div>
-              <div class="inline-flex items-center gap-2 mb-2.5">
-                <span class="w-6 h-[1.5px] bg-[#C59B38]"></span>
-                <span class="text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.18em] text-[#C59B38]">
+        <!-- Compact Heritage Card -->
+        <div class="soft-card rounded-3xl p-4 sm:p-7 bg-gradient-to-br from-[#FFFFFF] via-[#FFFDF8] to-[#F2E7D5]/75">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div class="inline-flex items-center gap-2 mb-1.5">
+                <span class="w-5 h-[1.5px] bg-[#C59B38]"></span>
+                <span id="aboutEyebrow" class="text-[10.5px] sm:text-[11.5px] font-bold uppercase tracking-[0.18em] text-[#B88E2F]">
                   Our Heritage • Since 2001
                 </span>
               </div>
-
-              <h2 class="font-serif-display text-[25px] sm:text-[34px] font-semibold text-[#2B080D] leading-tight mb-3.5">
+              <h2 id="aboutHeading" class="font-serif-display text-[22px] sm:text-[31px] font-semibold text-[#2B080D] leading-tight mb-2.5">
                 Crafting Trust for Over Two Decades
               </h2>
+              <p id="aboutPara1" class="text-[13px] sm:text-[14px] text-[#683A42] leading-relaxed mb-4"></p>
+              <div id="aboutStatsGrid" class="grid grid-cols-3 gap-2 sm:gap-3.5"></div>
+            </div>
 
-              <p class="text-[13.5px] sm:text-[14.5px] text-[#683A42] leading-relaxed mb-3">
-                Established in 2001 at Gajanan Mandir Chowk, Garkheda, <strong class="text-[#2B080D]">New Baviskar Jewellers</strong> is a trusted family showroom in Chhatrapati Sambhajinagar for pure 22K BIS 916 HUID hallmarked gold and finest 925 silver ornaments.
-              </p>
-              <p class="text-[13.5px] sm:text-[14.5px] text-[#683A42] leading-relaxed mb-6">
-                From grand bridal trousseaus and traditional Maharashtrian craftsmanship to everyday keepsakes, we pair timeless artistry with transparent making charges and warm personal service.
-              </p>
-
-              <!-- 3 Refined Legacy Highlights -->
-              <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
-                <div class="rounded-2xl bg-[#FFFDF8] border border-[#E5C573]/55 p-3 sm:p-4 text-center shadow-sm">
-                  <p class="font-serif-display text-[18px] sm:text-[24px] font-bold text-[#4A0D16]">25+</p>
-                  <p class="text-[10px] sm:text-[11.5px] font-semibold text-[#683A42] mt-0.5">Years Legacy</p>
-                </div>
-                <div class="rounded-2xl bg-[#FFFDF8] border border-[#E5C573]/55 p-3 sm:p-4 text-center shadow-sm">
-                  <p class="font-serif-display text-[18px] sm:text-[24px] font-bold text-[#4A0D16]">10,000+</p>
-                  <p class="text-[10px] sm:text-[11.5px] font-semibold text-[#683A42] mt-0.5">Happy Families</p>
-                </div>
-                <div class="rounded-2xl bg-[#FFFDF8] border border-[#E5C573]/55 p-3 sm:p-4 text-center shadow-sm">
-                  <p class="font-serif-display text-[18px] sm:text-[24px] font-bold text-[#4A0D16]">100%</p>
-                  <p class="text-[10px] sm:text-[11.5px] font-semibold text-[#683A42] mt-0.5">BIS 916 HUID</p>
+            <div class="lg:col-span-5 relative">
+              <div class="soft-card-dark rounded-2xl overflow-hidden aspect-[16/10] lg:aspect-[4/3] relative">
+                <img id="showroomPhotoImg" src="" alt="New Baviskar Jewellers Showroom" loading="lazy" class="w-full h-full object-cover brightness-95" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#38070F]/75 via-transparent to-transparent"></div>
+                <div class="absolute left-1/2 -translate-x-1/2 bottom-3 bg-[#38070F]/95 border border-[#E5C573] text-[#F8E8BC] px-3.5 py-1 rounded-full whitespace-nowrap text-center">
+                  <span id="aboutBadgeText" class="font-serif-display text-[10.5px] sm:text-[11.5px] font-semibold">✦ Est. 2001 • Garkheda, Sambhajinagar</span>
                 </div>
               </div>
             </div>
-
-            <!-- Showroom Visual Frame with Gold Accents -->
-            <div class="relative grid grid-cols-2 gap-3.5 sm:gap-5 items-center">
-              <div class="soft-card-dark rounded-2xl overflow-hidden aspect-[3/4] relative">
-                <img
-                  src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=85"
-                  alt="New Baviskar Jewellers Heritage Craftsmanship"
-                  loading="lazy"
-                  class="w-full h-full object-cover brightness-95"
-                  onerror="applyVelvetFallback(this, 'NBJ Craftsmanship')"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#38070F]/65 via-transparent to-transparent"></div>
-              </div>
-
-              <div class="soft-card-dark rounded-2xl overflow-hidden aspect-[3/4] mt-6 sm:mt-8 relative">
-                <img
-                  src="https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=700&q=85"
-                  alt="New Baviskar Jewellers Showroom Showcase"
-                  loading="lazy"
-                  class="w-full h-full object-cover brightness-95"
-                  onerror="applyVelvetFallback(this, 'Showroom Showcase')"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#38070F]/65 via-transparent to-transparent"></div>
-              </div>
-
-              <div class="absolute left-1/2 -translate-x-1/2 bottom-3 sm:bottom-5 bg-[#38070F]/95 border border-[#E5C573] text-[#F6E4B2] px-4 py-2 rounded-full shadow-[0_12px_28px_rgba(38,4,9,0.45)] whitespace-nowrap text-center">
-                <span class="font-serif-display text-[11px] sm:text-[12.5px] font-semibold tracking-wide">
-                  ✦ Est. 2001 • Garkheda, Sambhajinagar
-                </span>
-              </div>
-            </div>
-
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- =========================================================================
-         SECTION 07: WHY CHOOSE US (4 Soft-Shadow Cards with Gold SVG Icons)
-         ========================================================================= -->
-    <section id="why-us" class="px-3 sm:px-6 pt-8 sm:pt-12 pb-4 reveal">
-      <div class="max-w-6xl mx-auto">
-        <div class="heading-ornament mb-5 sm:mb-7">
-          <span class="rule-left"></span>
-          <span class="gold-diamond"></span>
-          <h2 class="font-serif-display text-[21px] sm:text-[34px] font-semibold text-[#2B080D] text-center">
-            Why Choose New Baviskar Jewellers
-          </h2>
-          <span class="gold-diamond"></span>
-          <span class="rule-right"></span>
-        </div>
-
-        <div id="whyChooseGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
-          <!-- Rendered from DEFAULT_SITE_DATA.whyChooseUs -->
+        <!-- 4 Mandatory Jewellery Trust Pillars (Compact Strip) -->
+        <div id="sec-whyus">
+          <div id="whyChooseGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 08: CUSTOMER REVIEWS (GOOGLE REVIEWS AUTO-SLIDER — 2.5s)
+         06. CUSTOMER REVIEWS (COMPACT GOOGLE 2.5s AUTO-SLIDER)
          ========================================================================= -->
-    <section id="reviews" class="px-3 sm:px-6 pt-8 sm:pt-12 pb-4 reveal">
+    <section id="sec-reviews" class="px-3 sm:px-6 pt-7 sm:pt-10 pb-2 reveal">
       <div class="max-w-6xl mx-auto">
-        <div class="heading-ornament mb-5 sm:mb-6">
+        <div class="heading-ornament mb-4 sm:mb-5">
           <span class="rule-left"></span>
           <span class="gold-diamond"></span>
-          <h2 class="font-serif-display text-[22px] sm:text-[34px] font-semibold text-[#2B080D] whitespace-nowrap">
+          <h2 id="reviewsHeading" class="font-serif-display text-[21px] sm:text-[32px] font-semibold text-[#2B080D] whitespace-nowrap">
             Customer Reviews
           </h2>
           <span class="gold-diamond"></span>
           <span class="rule-right"></span>
         </div>
 
-        <!-- Top Google Rating Summary Bar -->
-        <div class="soft-card rounded-2xl px-4 sm:px-6 py-4 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
-            <!-- Official 4-Color Google 'G' SVG -->
-            <div class="w-10 h-10 rounded-full bg-white border border-[#E5C573]/55 shadow-sm flex items-center justify-center flex-shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" aria-hidden="true">
+        <!-- Compact Google Rating Header + Direct CTA -->
+        <div class="soft-card rounded-2xl px-4 sm:px-5 py-3 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-white border border-[#E5C573]/55 flex items-center justify-center flex-shrink-0">
+              <svg class="w-4.5 h-4.5" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
                 <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
                 <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
                 <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
               </svg>
             </div>
-
-            <div class="text-center sm:text-left">
-              <div class="flex items-center justify-center sm:justify-start gap-2">
-                <span class="font-serif-display text-[22px] sm:text-[24px] font-bold text-[#2B080D] leading-none">4.9</span>
-                <span class="text-[#D4AF55] text-[16px] tracking-tight leading-none" aria-label="4.9 out of 5 stars">★★★★★</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span id="googleRatingScore" class="font-serif-display text-[20px] font-bold text-[#2B080D] leading-none">4.9</span>
+                <span class="text-[#D4AF55] text-[14px] leading-none">★★★★★</span>
               </div>
-              <p class="text-[11.5px] sm:text-[12.5px] text-[#683A42] font-medium mt-0.5">
-                Based on 450+ Verified Google Reviews
-              </p>
+              <p id="googleRatingCount" class="text-[11px] sm:text-[12px] text-[#683A42] font-medium">Based on 450+ Verified Google Reviews</p>
             </div>
           </div>
 
-          <div class="inline-flex items-center gap-2 bg-[#4A0D16] border border-[#E5C573]/55 text-[#F6E4B2] px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide">
-            <span class="live-dot"></span>
-            <span>Google Verified • Live Feed</span>
-          </div>
+          <a id="googleReadReviewsBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#4A0D16] hover:bg-[#35060E] border border-[#E5C573]/60 text-[#F8E8BC] px-4 py-2 rounded-full text-[11.5px] font-semibold transition-colors">
+            <span>Read All Reviews on Google →</span>
+          </a>
         </div>
 
-        <!-- Auto-Sliding Carousel Wrapper (Pauses on Hover/Touch) -->
+        <!-- 2.5s Auto-Sliding Carousel -->
         <div id="reviewsCarouselWrap" class="relative">
           <div class="reviews-viewport">
-            <div id="reviewsTrack" class="reviews-track">
-              <!-- 6 Google Review Cards Rendered Dynamically -->
-            </div>
+            <div id="reviewsTrack" class="reviews-track"></div>
           </div>
 
-          <!-- 2.5s Animated Gold Progress Bar -->
-          <div class="max-w-md mx-auto h-[3px] bg-[#E5C573]/25 rounded-full overflow-hidden mt-1 mb-4">
+          <div class="max-w-sm mx-auto h-[3px] bg-[#E5C573]/25 rounded-full overflow-hidden mb-3">
             <div id="reviewProgressFill" class="review-progress-fill"></div>
           </div>
 
-          <!-- Carousel Controls: Left Arrow + 6 Pagination Dots + Right Arrow -->
-          <div class="flex items-center justify-center gap-4 mb-7">
-            <button
-              type="button"
-              onclick="stepReviewSlide(-1)"
-              aria-label="Previous Review"
-              class="w-9 h-9 rounded-full bg-[#FFFDF8] border border-[#C59B38]/65 text-[#4A0D16] flex items-center justify-center shadow-sm hover:bg-[#4A0D16] hover:text-[#F6E4B2] transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-              </svg>
+          <div class="flex items-center justify-center gap-3.5">
+            <button type="button" onclick="stepReviewSlide(-1)" aria-label="Previous Review" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C59B38]/65 text-[#4A0D16] flex items-center justify-center hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
             </button>
-
-            <div id="reviewDots" class="flex items-center gap-2" aria-label="Review Slide Pagination">
-              <!-- 6 Clickable Dots Rendered Dynamically -->
-            </div>
-
-            <button
-              type="button"
-              onclick="stepReviewSlide(1)"
-              aria-label="Next Review"
-              class="w-9 h-9 rounded-full bg-[#FFFDF8] border border-[#C59B38]/65 text-[#4A0D16] flex items-center justify-center shadow-sm hover:bg-[#4A0D16] hover:text-[#F6E4B2] transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-              </svg>
+            <div id="reviewDots" class="flex items-center gap-2"></div>
+            <button type="button" onclick="stepReviewSlide(1)" aria-label="Next Review" class="w-8 h-8 rounded-full bg-[#FFFDF8] border border-[#C59B38]/65 text-[#4A0D16] flex items-center justify-center hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
             </button>
-          </div>
-
-          <!-- Dedicated Google Profile CTA Area -->
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a
-              id="googleReadReviewsBtn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="soft-card inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-[13px] sm:text-[14px] font-bold text-[#2B080D] hover:text-[#4A0D16]"
-            >
-              <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-                <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-                <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-              </svg>
-              <span>Read All Reviews on Google →</span>
-            </a>
-
-            <a
-              id="googleWriteReviewBtn"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-[#4A0D16]/45 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F6E4B2] text-[12.5px] font-semibold transition-colors"
-            >
-              <span>Write a Review on Google</span>
-            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 09: VISIT OUR SHOWROOM
+         07. VISIT OUR SHOWROOM (COMPACT ADDRESS + EMBEDDED GOOGLE MAP)
          ========================================================================= -->
-    <section id="showroom" class="px-3 sm:px-6 pt-8 sm:pt-12 pb-12 reveal">
+    <section id="sec-showroom" class="px-3 sm:px-6 pt-7 sm:pt-10 pb-10 reveal">
       <div class="max-w-6xl mx-auto">
-        <div class="heading-ornament mb-5 sm:mb-7">
-          <span class="rule-left"></span>
-          <span class="gold-diamond"></span>
-          <h2 class="font-serif-display text-[22px] sm:text-[34px] font-semibold text-[#2B080D] whitespace-nowrap">
-            Visit Our Showroom
-          </h2>
-          <span class="gold-diamond"></span>
-          <span class="rule-right"></span>
-        </div>
-
-        <div class="soft-card-dark rounded-3xl p-5 sm:p-8 text-[#FFF9EE] grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center">
-          <div class="space-y-4">
+        <div class="soft-card-dark rounded-3xl p-5 sm:p-7 text-[#FFF9EE] grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <div class="lg:col-span-6 space-y-3.5">
             <div>
-              <p class="text-[11px] uppercase tracking-[0.2em] text-[#E5C573] font-semibold mb-1">Flagship Showroom</p>
-              <h3 class="font-serif-display text-[24px] sm:text-[28px] font-bold text-white">New Baviskar Jewellers</h3>
+              <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#E5C573] font-semibold">Visit Our Showroom</p>
+              <h2 id="showroomBrandTitle" class="font-serif-display text-[23px] sm:text-[28px] font-bold text-white">New Baviskar Jewellers</h2>
             </div>
 
-            <div class="space-y-3 text-[13.5px] sm:text-[14.5px] text-[#FAF3E8]/90">
-              <div class="flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-                </span>
-                <div>
-                  <p class="text-[11px] uppercase tracking-wider text-[#E5C573] font-semibold">Address</p>
-                  <p>Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
-                </span>
-                <div>
-                  <p class="text-[11px] uppercase tracking-wider text-[#E5C573] font-semibold">Showroom Timings</p>
-                  <p>10:30 AM – 8:30 PM • Open All Days</p>
-                </div>
-              </div>
-
-              <div class="flex items-start gap-3">
-                <span class="w-8 h-8 rounded-lg bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
-                </span>
-                <div>
-                  <p class="text-[11px] uppercase tracking-wider text-[#E5C573] font-semibold">Phone / WhatsApp</p>
-                  <a href="tel:7972131775" class="font-serif-display text-[19px] font-bold text-[#F6E4B2] hover:text-white tracking-wide">7972131775</a>
-                </div>
-              </div>
+            <div class="space-y-2.5 text-[13px] sm:text-[14px] text-[#FAF3E8]/90">
+              <p class="flex items-start gap-2.5">
+                <span class="text-[#E5C573] mt-0.5">📍</span>
+                <span id="showroomAddressText">Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar</span>
+              </p>
+              <p class="flex items-center gap-2.5">
+                <span class="text-[#E5C573]">🕒</span>
+                <span id="showroomTimingsText">10:30 AM – 8:30 PM • Open All Days</span>
+              </p>
+              <p class="flex items-center gap-2.5">
+                <span class="text-[#E5C573]">📞</span>
+                <a id="showroomPhoneLink" href="tel:7972131775" class="font-serif-display text-[18px] font-bold text-[#F8E8BC] hover:text-white">7972131775</a>
+              </p>
             </div>
 
-            <div class="pt-2 flex flex-wrap gap-2.5">
-              <a href="tel:7972131775" class="btn-outline-gold px-4 py-2.5 rounded-xl text-[12.5px] font-semibold">
-                Call 7972131775
-              </a>
-              <a
-                id="showroomWhatsappBtn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn-outline-gold px-4 py-2.5 rounded-xl text-[12.5px] font-semibold"
-              >
-                WhatsApp Showroom
-              </a>
-              <button
-                type="button"
-                onclick="openModal('visitModal')"
-                class="btn-gold-luxury px-5 py-2.5 rounded-xl text-[12.5px] font-bold"
-              >
-                Book Private Visit →
-              </button>
+            <div class="pt-1 flex flex-wrap gap-2">
+              <a id="showroomCallBtn" href="tel:7972131775" class="btn-outline-gold px-4 py-2 rounded-xl text-[12px] font-semibold">Call Showroom</a>
+              <a id="showroomWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold px-4 py-2 rounded-xl text-[12px] font-semibold">WhatsApp</a>
+              <button type="button" onclick="openModal('visitModal')" class="btn-gold-luxury px-4 py-2 rounded-xl text-[12px] font-bold">Book Private Visit →</button>
             </div>
           </div>
 
-          <div class="rounded-2xl overflow-hidden border-2 border-[#E5C573]/60 shadow-lg bg-[#260409] h-[280px] sm:h-[320px]">
-            <iframe
-              id="showroomMapIframe"
-              title="New Baviskar Jewellers Showroom Location Map"
-              src=""
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
+          <div class="lg:col-span-6 rounded-2xl overflow-hidden border border-[#E5C573]/60 bg-[#210308] h-[220px] sm:h-[250px]">
+            <iframe id="showroomMapIframe" title="New Baviskar Jewellers Showroom Map" src="" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
       </div>
@@ -1115,137 +771,96 @@
   </main>
 
   <!-- =========================================================================
-       SECTION 10: FOOTER (REFERENCE STRIP + 4-COLUMN EXECUTIVE FOOTER)
+       08. COMPACT EXECUTIVE FOOTER
        ========================================================================= -->
-  <footer class="bg-[#38070F] text-[#FFF9EE] border-t-2 border-[#D4AF55]">
-    <!-- Reference-Style Top "Visit Our Showroom" Highlight Strip -->
-    <div class="border-b border-[#E5C573]/25 bg-[#4A0D16]/70 py-5 px-4">
-      <div class="max-w-6xl mx-auto">
-        <div class="flex items-center justify-center gap-3 mb-3">
-          <span class="h-[1px] flex-1 max-w-[90px] bg-gradient-to-r from-transparent to-[#E5C573]/70"></span>
-          <span class="font-serif-display text-[17px] sm:text-[20px] font-medium text-[#FFF9EE]">Visit Our Showroom</span>
-          <span class="h-[1px] flex-1 max-w-[90px] bg-gradient-to-l from-transparent to-[#E5C573]/70"></span>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5 text-[12.5px] sm:text-[14px] text-[#FAF3E8]/90">
-          <span class="inline-flex items-center gap-2">
-            <svg class="w-4 h-4 text-[#E5C573] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z"/></svg>
-            <span>Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar</span>
-          </span>
-          <span class="hidden sm:inline-block w-[1px] h-4 bg-[#E5C573]/45"></span>
-          <a href="tel:7972131775" class="inline-flex items-center gap-2 font-serif-display text-[16px] sm:text-[18px] font-bold text-[#F6E4B2] hover:text-white">
-            <svg class="w-4 h-4 text-[#E5C573]" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/></svg>
-            <span>7972131775</span>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4-Column Executive Footer -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-      <!-- Column 1: Brand & Social -->
+  <footer class="bg-[#35060E] text-[#FFF9EE] border-t-2 border-[#D4AF55]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
       <div>
-        <div class="flex items-center gap-2.5 mb-3">
-          <div class="w-10 h-10 flex-shrink-0">
-            <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="55" fill="#260409" stroke="#E5C573" stroke-width="3" />
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <div class="w-9 h-9 flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
+            <img id="footerLogoImg" src="" alt="NBJ Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
+            <svg id="footerLogoFallback" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="60" cy="60" r="55" fill="#210308" stroke="#E5C573" stroke-width="3" />
               <text x="60" y="72" text-anchor="middle" fill="#E5C573" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="36">NBJ</text>
             </svg>
           </div>
           <div class="leading-tight">
-            <p class="font-serif-display text-[15px] font-bold tracking-wider text-[#F6E4B2]">NEW BAVISKAR</p>
-            <p class="font-serif-display text-[12px] tracking-[0.16em] text-[#E5C573]">JEWELLERS</p>
+            <p class="font-serif-display text-[14.5px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
+            <p class="font-serif-display text-[11.5px] tracking-[0.16em] text-[#E5C573]">JEWELLERS</p>
           </div>
         </div>
-
-        <p class="text-[12.5px] text-[#FAF3E8]/80 leading-relaxed mb-4">
+        <p id="footerBrandDesc" class="text-[12px] text-[#FAF3E8]/80 leading-relaxed">
           Trusted since 2001 in Chhatrapati Sambhajinagar for 100% BIS 916 HUID Hallmarked Gold and pure 925 Silver ornaments.
         </p>
+      </div>
 
-        <div class="flex items-center gap-2.5">
-          <a href="contact.html" aria-label="Instagram" class="w-8 h-8 rounded-full bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
+      <div>
+        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Quick Links</h3>
+        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
+          <li><a href="index.html" class="hover:text-[#F8E8BC]">Home</a></li>
+          <li><a href="gold.html" class="hover:text-[#F8E8BC]">Gold Jewellery</a></li>
+          <li><a href="silver.html" class="hover:text-[#F8E8BC]">Silver Jewellery</a></li>
+          <li><a href="rates.html" class="hover:text-[#F8E8BC]">Live Gold &amp; Silver Rates</a></li>
+          <li><a href="contact.html" class="hover:text-[#F8E8BC]">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Policies</h3>
+        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
+          <li><button type="button" onclick="openPolicyModal('purity')" class="hover:text-[#F8E8BC] text-left">Purity Guarantee</button></li>
+          <li><button type="button" onclick="openPolicyModal('exchange')" class="hover:text-[#F8E8BC] text-left">100% Old Gold Exchange</button></li>
+          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[#F8E8BC] text-left">Privacy Policy</button></li>
+          <li class="pt-1"><a href="admin.html" class="text-[#E5C573] hover:text-[#F8E8BC] font-semibold text-[12px]">Admin Portal →</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Connect</h3>
+        <p class="text-[12px] text-[#FAF3E8]/80 mb-3 leading-relaxed">
+          <span id="footerTimingsText">Open All Days: 10:30 AM – 8:30 PM</span><br />
+          Helpline: <a id="footerHelplineLink" href="tel:7972131775" class="text-[#F8E8BC] font-semibold">7972131775</a>
+        </p>
+        <div class="flex items-center gap-2">
+          <a id="footerInstagramLink" href="contact.html" aria-label="Instagram" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
           </a>
-          <a href="contact.html" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
+          <a id="footerFacebookLink" href="contact.html" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46H16.7V5c-.3-.04-1.32-.13-2.5-.13-2.48 0-4.18 1.51-4.18 4.29V11H7.3v3h2.72v8h3.48z"/></svg>
           </a>
-          <a href="contact.html" aria-label="YouTube" class="w-8 h-8 rounded-full bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z"/></svg>
-          </a>
-          <a id="footerWhatsappIcon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#260409] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
+          <a id="footerWhatsappIcon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
           </a>
         </div>
       </div>
-
-      <!-- Column 2: Quick Links -->
-      <div>
-        <h3 class="font-serif-display text-[16px] font-semibold text-[#F6E4B2] mb-3">Quick Links</h3>
-        <ul class="space-y-2 text-[13px] text-[#FAF3E8]/85">
-          <li><a href="index.html" class="hover:text-[#F6E4B2] transition-colors">Home</a></li>
-          <li><a href="gold.html" class="hover:text-[#F6E4B2] transition-colors">Gold Jewellery</a></li>
-          <li><a href="silver.html" class="hover:text-[#F6E4B2] transition-colors">Silver Jewellery</a></li>
-          <li><a href="arrivals.html" class="hover:text-[#F6E4B2] transition-colors">Latest Arrivals</a></li>
-          <li><a href="rates.html" class="hover:text-[#F6E4B2] transition-colors">Live Rates</a></li>
-          <li><a href="contact.html" class="hover:text-[#F6E4B2] transition-colors">Contact</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 3: Jewellery Categories -->
-      <div>
-        <h3 class="font-serif-display text-[16px] font-semibold text-[#F6E4B2] mb-3">Jewellery Categories</h3>
-        <ul class="space-y-2 text-[13px] text-[#FAF3E8]/85">
-          <li><a href="gold.html?cat=necklaces" class="hover:text-[#F6E4B2] transition-colors">Bridal &amp; Necklaces</a></li>
-          <li><a href="gold.html?cat=bangles" class="hover:text-[#F6E4B2] transition-colors">Bangles &amp; Kadas</a></li>
-          <li><a href="gold.html?cat=rings" class="hover:text-[#F6E4B2] transition-colors">Rings &amp; Earrings</a></li>
-          <li><a href="gold.html?cat=mangalsutra" class="hover:text-[#F6E4B2] transition-colors">Mangalsutra &amp; Chains</a></li>
-          <li><a href="silver.html?cat=payal" class="hover:text-[#F6E4B2] transition-colors">Silver Payal &amp; Gifts</a></li>
-        </ul>
-      </div>
-
-      <!-- Column 4: Showroom Contact, Timings & Policies -->
-      <div>
-        <h3 class="font-serif-display text-[16px] font-semibold text-[#F6E4B2] mb-3">Showroom &amp; Policies</h3>
-        <p class="text-[12.5px] text-[#FAF3E8]/80 mb-3 leading-relaxed">
-          Open All Days: 10:30 AM – 8:30 PM<br />
-          Helpline: <a href="tel:7972131775" class="text-[#F6E4B2] font-semibold">7972131775</a>
-        </p>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><button type="button" onclick="openPolicyModal('purity')" class="hover:text-[#F6E4B2] transition-colors text-left">Purity Guarantee</button></li>
-          <li><button type="button" onclick="openPolicyModal('exchange')" class="hover:text-[#F6E4B2] transition-colors text-left">Exchange Policy</button></li>
-          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[#F6E4B2] transition-colors text-left">Privacy Policy</button></li>
-          <li class="pt-1.5">
-            <a href="admin.html" class="text-[#E5C573] hover:text-[#F6E4B2] font-semibold text-[12px] transition-colors">
-              Admin Portal →
-            </a>
-          </li>
-        </ul>
-      </div>
     </div>
 
-    <div class="border-t border-[#E5C573]/20 bg-[#260409]/75 py-3.5 px-4 text-center text-[11.5px] text-[#FAF3E8]/75">
+    <div id="footerCopyrightText" class="border-t border-[#E5C573]/20 bg-[#210308]/80 py-3 px-4 text-center text-[11px] text-[#FAF3E8]/75">
       © 2026 New Baviskar Jewellers • Trusted Since 2001 • All Rights Reserved.
     </div>
   </footer>
 
   <!-- =========================================================================
-       MODAL 1: LIVE RATES & 3% GST + MAKING CHARGE ESTIMATOR
+       MODAL 1: LIVE BULLION RATES & 3% GST ESTIMATOR
        ========================================================================= -->
-  <div id="ratesModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
-    <div class="modal-dialog bg-gradient-to-br from-[#260409] via-[#4A0D16] to-[#38070F] border border-[#E5C573] w-full max-w-lg rounded-2xl p-5 sm:p-6 text-[#FFF9EE] relative max-h-[90vh] overflow-y-auto shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-      <button type="button" onclick="closeModal('ratesModal')" aria-label="Close Rate Calculator" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#260409] border border-[#E5C573]/50 text-[#F6E4B2] flex items-center justify-center hover:bg-[#5C131F]">✕</button>
+  <div id="ratesModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-dialog luxury-window-dark w-full max-w-lg rounded-3xl p-5 sm:p-7 text-[#FFF9EE] relative max-h-[90vh] overflow-y-auto">
+      <button type="button" onclick="closeModal('ratesModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#210308]/80 border border-[#E5C573]/50 text-[#F8E8BC] flex items-center justify-center">✕</button>
 
       <div class="text-center mb-4">
-        <p class="text-[10px] uppercase tracking-[0.22em] text-[#E5C573] mb-1">New Baviskar Jewellers</p>
-        <h3 class="font-serif-display text-[22px] font-semibold text-white">Live Bullion Rates &amp; 3% GST Estimator</h3>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#210308]/80 border border-[#E5C573]/40 text-[10px] uppercase tracking-[0.2em] text-[#E5C573] mb-1.5">
+          <span class="live-dot"></span> Live India Rate Calculator
+        </span>
+        <h3 class="font-serif-display text-[21px] sm:text-[24px] font-semibold text-white">Gold &amp; Silver 3% GST Estimator</h3>
       </div>
 
       <div id="modalRatesList" class="space-y-2 mb-4"></div>
 
-      <div class="rounded-xl bg-[#260409]/90 border border-[#E5C573]/35 p-4">
-        <div class="grid grid-cols-3 gap-2 mb-3">
+      <div class="rounded-2xl bg-[#210308]/85 border border-[#E5C573]/35 p-4">
+        <div class="grid grid-cols-3 gap-2.5 mb-3">
           <div>
-            <label for="calcPurity" class="block text-[10px] text-[#FAF3E8]/80 mb-1">Purity</label>
-            <select id="calcPurity" onchange="updateEstimator()" class="w-full rounded-lg bg-[#4A0D16] border border-[#E5C573]/45 px-2 py-1.5 text-[12px] text-[#FFF9EE] focus:outline-none">
+            <label for="calcPurity" class="block text-[10px] uppercase tracking-wider text-[#E5C573] mb-1">Metal</label>
+            <select id="calcPurity" onchange="updateEstimator()" class="w-full rounded-xl bg-[#4A0D16] border border-[#E5C573]/45 px-2.5 py-2 text-[12px] text-[#FFF9EE]">
               <option value="gold22k">22K Gold</option>
               <option value="gold24k">24K Gold</option>
               <option value="gold18k">18K Gold</option>
@@ -1253,508 +868,437 @@
             </select>
           </div>
           <div>
-            <label for="calcWeight" class="block text-[10px] text-[#FAF3E8]/80 mb-1">Weight (g)</label>
-            <input id="calcWeight" type="number" min="0.5" step="0.5" value="10" oninput="updateEstimator()" class="w-full rounded-lg bg-[#4A0D16] border border-[#E5C573]/45 px-2 py-1.5 text-[12px] text-[#FFF9EE] focus:outline-none" />
+            <label for="calcWeight" class="block text-[10px] uppercase tracking-wider text-[#E5C573] mb-1">Weight (g)</label>
+            <input id="calcWeight" type="number" min="0.5" step="0.5" value="10" oninput="updateEstimator()" class="w-full rounded-xl bg-[#4A0D16] border border-[#E5C573]/45 px-2.5 py-2 text-[12px] text-[#FFF9EE]" />
           </div>
           <div>
-            <label for="calcMaking" class="block text-[10px] text-[#FAF3E8]/80 mb-1">Making (%)</label>
-            <input id="calcMaking" type="number" min="0" max="35" step="0.5" value="8" oninput="updateEstimator()" class="w-full rounded-lg bg-[#4A0D16] border border-[#E5C573]/45 px-2 py-1.5 text-[12px] text-[#FFF9EE] focus:outline-none" />
+            <label for="calcMaking" class="block text-[10px] uppercase tracking-wider text-[#E5C573] mb-1">Making (%)</label>
+            <input id="calcMaking" type="number" min="0" max="35" step="0.5" value="8" oninput="updateEstimator()" class="w-full rounded-xl bg-[#4A0D16] border border-[#E5C573]/45 px-2.5 py-2 text-[12px] text-[#FFF9EE]" />
           </div>
         </div>
 
-        <div class="space-y-1 pt-2 border-t border-[#E5C573]/20 text-[12px]">
+        <div class="space-y-1.5 pt-2.5 border-t border-[#E5C573]/20 text-[12px]">
           <div class="flex justify-between text-[#FAF3E8]/80"><span>Metal Value:</span><span id="calcMetalVal" class="tabular-nums">₹0</span></div>
           <div class="flex justify-between text-[#FAF3E8]/80"><span>Making Charges:</span><span id="calcMakingVal" class="tabular-nums">₹0</span></div>
           <div class="flex justify-between text-[#FAF3E8]/80"><span>GST (3%):</span><span id="calcGstVal" class="tabular-nums">₹0</span></div>
           <div class="flex justify-between items-center pt-2 border-t border-[#E5C573]/25">
             <span class="font-semibold text-[#FFF9EE]">Estimated Total:</span>
-            <span id="calcTotalVal" class="font-serif-display text-[20px] font-bold tabular-nums text-[#F6E4B2]">₹0</span>
+            <span id="calcTotalVal" class="font-serif-display text-[21px] font-bold tabular-nums text-[#F8E8BC]">₹0</span>
           </div>
         </div>
 
         <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <a id="calcBookBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury py-2 rounded-lg text-center text-[12px] font-bold">
-            Book on WhatsApp
-          </a>
-          <a href="rates.html" class="btn-outline-gold py-2 rounded-lg text-center text-[12px] font-semibold">
-            Full Rates Page →
-          </a>
+          <a id="calcBookBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury py-2.5 rounded-xl text-center text-[12px] font-bold">Lock on WhatsApp</a>
+          <a href="rates.html" class="btn-outline-gold py-2.5 rounded-xl text-center text-[12px] font-semibold">Full Rates Page →</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================================
-       MODAL 2: PRODUCT QUICK VIEW MODAL
+       MODAL 2: BOOK PRIVATE SHOWROOM VISIT / VIDEO CALL
        ========================================================================= -->
-  <div id="quickViewModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
-    <div class="modal-dialog bg-[#FFFDF8] border-2 border-[#C59B38] w-full max-w-2xl rounded-2xl overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)] relative grid grid-cols-1 sm:grid-cols-2">
-      <button type="button" onclick="closeModal('quickViewModal')" aria-label="Close Quick View" class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-[#260409]/90 border border-[#E5C573]/50 text-[#F6E4B2] flex items-center justify-center hover:bg-[#4A0D16]">✕</button>
-
-      <div class="bg-[#38070F] aspect-[4/3] sm:aspect-auto flex items-center justify-center overflow-hidden">
-        <img id="qvImage" src="" alt="" class="w-full h-full object-cover" />
-      </div>
-
-      <div class="p-5 sm:p-6 flex flex-col justify-between text-[#2B080D]">
-        <div>
-          <span id="qvPurity" class="inline-block bg-[#4A0D16] text-[#F6E4B2] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full"></span>
-          <h3 id="qvTitle" class="font-serif-display text-[22px] font-bold text-[#2B080D] mt-2 leading-tight"></h3>
-          <p id="qvWeight" class="text-[12.5px] text-[#683A42] mt-1 font-semibold"></p>
-          <p id="qvDesc" class="text-[12.5px] text-[#683A42] mt-2.5 leading-relaxed"></p>
-        </div>
-
-        <div class="mt-5 flex flex-col gap-2">
-          <a id="qvWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury w-full py-2.5 rounded-xl text-center text-[12.5px] font-bold">
-            Enquire on WhatsApp →
-          </a>
-          <button type="button" onclick="closeModal('quickViewModal'); openModal('visitModal');" class="w-full py-2 rounded-xl text-center text-[12px] font-semibold border border-[#4A0D16]/45 text-[#4A0D16] hover:bg-[#FAF3E8] transition-colors">
-            Book Private Showroom Visit
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =========================================================================
-       MODAL 3: BOOK PRIVATE VISIT / VIDEO CALL MODAL
-       ========================================================================= -->
-  <div id="visitModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
-    <div class="modal-dialog bg-gradient-to-br from-[#260409] via-[#4A0D16] to-[#38070F] border border-[#E5C573] w-full max-w-md rounded-2xl p-5 sm:p-6 text-[#FFF9EE] relative shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
-      <button type="button" onclick="closeModal('visitModal')" aria-label="Close Appointment Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#260409] border border-[#E5C573]/50 text-[#F6E4B2] flex items-center justify-center hover:bg-[#5C131F]">✕</button>
+  <div id="visitModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-dialog luxury-window-dark w-full max-w-md rounded-3xl p-5 sm:p-7 text-[#FFF9EE] relative">
+      <button type="button" onclick="closeModal('visitModal')" aria-label="Close" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#210308]/80 border border-[#E5C573]/50 text-[#F8E8BC] flex items-center justify-center">✕</button>
 
       <div class="text-center mb-4">
-        <p class="text-[10px] uppercase tracking-[0.22em] text-[#E5C573] mb-1">Showroom Concierge</p>
+        <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#E5C573] mb-1">Showroom Concierge</p>
         <h3 class="font-serif-display text-[22px] font-semibold text-white">Book Private Visit / Video Call</h3>
       </div>
 
       <form id="visitForm" onsubmit="submitVisitBooking(event)" class="space-y-3">
-        <div>
-          <label class="block text-[10.5px] text-[#E5C573] uppercase tracking-wider mb-1">Appointment Mode</label>
-          <div class="grid grid-cols-2 gap-2">
-            <label class="cursor-pointer">
-              <input type="radio" name="visitMode" value="In-Showroom Visit" checked class="peer sr-only" />
-              <div class="peer-checked:bg-[#E5C573] peer-checked:text-[#2B080D] border border-[#E5C573]/50 rounded-lg py-1.5 text-center text-[11.5px] font-semibold transition-colors">Showroom Visit</div>
-            </label>
-            <label class="cursor-pointer">
-              <input type="radio" name="visitMode" value="WhatsApp Video Call" class="peer sr-only" />
-              <div class="peer-checked:bg-[#E5C573] peer-checked:text-[#2B080D] border border-[#E5C573]/50 rounded-lg py-1.5 text-center text-[11.5px] font-semibold transition-colors">Video Call</div>
-            </label>
-          </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="cursor-pointer">
+            <input type="radio" name="visitMode" value="In-Showroom Visit" checked class="peer sr-only" />
+            <div class="peer-checked:bg-[#E5C573] peer-checked:text-[#2B080D] border border-[#E5C573]/50 rounded-xl py-2 text-center text-[12px] font-semibold">Showroom Visit</div>
+          </label>
+          <label class="cursor-pointer">
+            <input type="radio" name="visitMode" value="WhatsApp Video Call" class="peer sr-only" />
+            <div class="peer-checked:bg-[#E5C573] peer-checked:text-[#2B080D] border border-[#E5C573]/50 rounded-xl py-2 text-center text-[12px] font-semibold">Video Call</div>
+          </label>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label for="visitName" class="block text-[10.5px] text-[#E5C573] uppercase tracking-wider mb-1">Your Name</label>
-            <input id="visitName" type="text" required placeholder="Full Name" class="w-full rounded-lg bg-[#260409] border border-[#E5C573]/45 px-3 py-2 text-[12.5px] text-[#FFF9EE] focus:outline-none focus:border-[#F6E4B2]" />
-          </div>
-          <div>
-            <label for="visitPhone" class="block text-[10.5px] text-[#E5C573] uppercase tracking-wider mb-1">Phone Number</label>
-            <input id="visitPhone" type="tel" required placeholder="10-digit mobile" class="w-full rounded-lg bg-[#260409] border border-[#E5C573]/45 px-3 py-2 text-[12.5px] text-[#FFF9EE] focus:outline-none focus:border-[#F6E4B2]" />
-          </div>
+          <input id="visitName" type="text" required placeholder="Full Name" class="w-full rounded-xl bg-[#210308]/90 border border-[#E5C573]/45 px-3 py-2.5 text-[12.5px] text-[#FFF9EE]" />
+          <input id="visitPhone" type="tel" required placeholder="10-digit Mobile" class="w-full rounded-xl bg-[#210308]/90 border border-[#E5C573]/45 px-3 py-2.5 text-[12.5px] text-[#FFF9EE]" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div>
-            <label for="visitDate" class="block text-[10.5px] text-[#E5C573] uppercase tracking-wider mb-1">Preferred Date</label>
-            <input id="visitDate" type="date" required class="w-full rounded-lg bg-[#260409] border border-[#E5C573]/45 px-3 py-2 text-[12.5px] text-[#FFF9EE] focus:outline-none focus:border-[#F6E4B2]" />
-          </div>
-          <div>
-            <label for="visitSlot" class="block text-[10.5px] text-[#E5C573] uppercase tracking-wider mb-1">Time Slot</label>
-            <select id="visitSlot" class="w-full rounded-lg bg-[#260409] border border-[#E5C573]/45 px-3 py-2 text-[12.5px] text-[#FFF9EE] focus:outline-none focus:border-[#F6E4B2]">
-              <option value="Morning (10:30 AM – 1:30 PM)">Morning (10:30–1:30)</option>
-              <option value="Afternoon (1:30 PM – 5:00 PM)">Afternoon (1:30–5:00)</option>
-              <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00–8:30)</option>
-            </select>
-          </div>
+          <input id="visitDate" type="date" required class="w-full rounded-xl bg-[#210308]/90 border border-[#E5C573]/45 px-3 py-2.5 text-[12.5px] text-[#FFF9EE]" />
+          <select id="visitSlot" class="w-full rounded-xl bg-[#210308]/90 border border-[#E5C573]/45 px-3 py-2.5 text-[12.5px] text-[#FFF9EE]">
+            <option value="Morning (10:30 AM – 1:30 PM)">Morning (10:30–1:30)</option>
+            <option value="Afternoon (1:30 PM – 5:00 PM)">Afternoon (1:30–5:00)</option>
+            <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00–8:30)</option>
+          </select>
         </div>
 
-        <button type="submit" class="btn-gold-luxury w-full py-2.5 rounded-xl text-[13px] font-bold tracking-wide mt-1">
-          Confirm via WhatsApp →
-        </button>
+        <button type="submit" class="btn-gold-luxury w-full py-2.5 rounded-xl text-[13px] font-bold mt-1">Confirm via WhatsApp →</button>
       </form>
     </div>
   </div>
 
   <!-- =========================================================================
-       MODAL 4: POLICY INFO MODAL
+       MODAL 3: POLICY INFO WINDOW
        ========================================================================= -->
-  <div id="policyModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md p-4">
-    <div class="modal-dialog bg-[#FFFDF8] border-2 border-[#C59B38] w-full max-w-lg rounded-2xl p-6 text-[#2B080D] relative shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
-      <button type="button" onclick="closeModal('policyModal')" aria-label="Close Policy Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#4A0D16] text-[#F6E4B2] flex items-center justify-center hover:bg-[#38070F]">✕</button>
-      <p class="text-[10.5px] uppercase tracking-[0.2em] text-[#C59B38] font-bold mb-1">New Baviskar Jewellers</p>
-      <h3 id="policyTitle" class="font-serif-display text-[22px] font-bold text-[#2B080D] mb-3"></h3>
+  <div id="policyModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="modal-dialog luxury-window-light w-full max-w-lg rounded-3xl p-6 text-[#2B080D] relative">
+      <button type="button" onclick="closeModal('policyModal')" aria-label="Close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#4A0D16] text-[#F8E8BC] flex items-center justify-center">✕</button>
+      <p class="text-[10px] uppercase tracking-[0.22em] text-[#B88E2F] font-bold mb-1">New Baviskar Jewellers</p>
+      <h3 id="policyTitle" class="font-serif-display text-[22px] font-bold text-[#2B080D] mb-2.5"></h3>
       <p id="policyBody" class="text-[13.5px] text-[#683A42] leading-relaxed mb-5"></p>
-      <button type="button" onclick="closeModal('policyModal')" class="btn-gold-luxury px-5 py-2 rounded-xl text-[12.5px] font-bold">
-        Close
-      </button>
+      <button type="button" onclick="closeModal('policyModal')" class="btn-gold-luxury px-5 py-2 rounded-xl text-[12.5px] font-bold">Close</button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CENTRAL ADMIN-PANEL & SUPABASE-READY DATA OBJECT
+    // 1. SMART PHOTO LINK-PATH SYSTEM (ADMIN -> images/... -> PREVIEW FALLBACK)
     // =========================================================================
-    const DEFAULT_SITE_DATA = {
-      showroom: {
-        name: "New Baviskar Jewellers",
-        phone: "7972131775",
-        whatsapp: "917972131775",
-        address: "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar",
-        timings: "10:30 AM – 8:30 PM (Open All Days)",
-        googleMapsQuery: "New Baviskar Jewellers, Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar"
-      },
-      marqueeItems: [
+    const LOCAL_IMAGE_PATHS = {
+      brandLogo: "images/logo.png",
+      heroBanner: "images/hero-jewellery.jpg",
+      goldCover: "images/gold-collection.jpg",
+      silverCover: "images/silver-collection.jpg",
+      showroomPhoto: "images/showroom.jpg"
+    };
+
+    const PREVIEW_FALLBACK_IMAGES = {
+      heroBanner: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85",
+      goldCover: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=900&q=85",
+      silverCover: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85",
+      showroomPhoto: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85"
+    };
+
+    function loadSmartImage(imgEl, candidates, onAllFailed) {
+      if (!imgEl) return;
+      const list = candidates.filter((u) => typeof u === "string" && u.trim().length > 0);
+      let idx = 0;
+      function tryNext() {
+        if (idx >= list.length) {
+          if (typeof onAllFailed === "function") onAllFailed(imgEl);
+          return;
+        }
+        const url = list[idx++];
+        imgEl.onload = () => { imgEl.onload = null; imgEl.onerror = null; };
+        imgEl.onerror = () => tryNext();
+        imgEl.src = url;
+      }
+      tryNext();
+    }
+
+    function loadSmartBrandLogo(adminLogoUrl) {
+      const candidates = [adminLogoUrl, LOCAL_IMAGE_PATHS.brandLogo].filter(Boolean);
+      const hImg = document.getElementById("brandLogoImg");
+      const hSvg = document.getElementById("brandLogoFallback");
+      const fImg = document.getElementById("footerLogoImg");
+      const fSvg = document.getElementById("footerLogoFallback");
+
+      let idx = 0;
+      function tryLogo() {
+        if (idx >= candidates.length) {
+          hImg.classList.add("hidden"); hSvg.classList.remove("hidden");
+          fImg.classList.add("hidden"); fSvg.classList.remove("hidden");
+          return;
+        }
+        const url = candidates[idx++];
+        const tester = new Image();
+        tester.onload = () => {
+          hImg.src = url; hImg.classList.remove("hidden"); hSvg.classList.add("hidden");
+          fImg.src = url; fImg.classList.remove("hidden"); fSvg.classList.add("hidden");
+        };
+        tester.onerror = () => tryLogo();
+        tester.src = url;
+      }
+      tryLogo();
+    }
+
+    // =========================================================================
+    // 2. MASTER HOMEPAGE CONFIG (100% ADMIN-PANEL CONTROLLABLE)
+    // =========================================================================
+    const DEFAULT_HOME_CONFIG = {
+      brand: { logoUrl: "" },
+      sections: { marquee: true, hero: true, rates: true, collections: true, about: true, whyUs: true, reviews: true, showroom: true },
+      marquee: [
         "BIS 916 Hallmarked Purity",
         "Trusted Since 2001",
-        "Today's 24K Live Rate: ₹1,25,649 / 10g",
-        "Bridal, Birthday & Anniversary Gifting",
+        "LIVE_RATE_TOKEN",
+        "Pure Gold & 925 Silver Showroom",
         "Call / WhatsApp 7972131775"
       ],
-      rates: {
-        gold24k: 125649,
-        gold22k: 115178,
-        gold18k: 94237,
-        silver1kg: 112500,
-        isLive: false,
-        updatedAt: "Auto-sync every 15m"
+      hero: {
+        eyebrow: "Trusted since 2001",
+        headlineLine1: "Jewellery for",
+        headlineLine2: "every occasion",
+        ctaText: "Explore Collection",
+        ctaHref: "#sec-collections",
+        image: ""
       },
-      categories: [
-        {
-          name: "Rings",
-          tag: "22K Gold & Ruby",
-          image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=85",
-          href: "gold.html?cat=rings"
-        },
-        {
-          name: "Necklaces",
-          tag: "Bridal & Festive",
-          image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=85",
-          href: "gold.html?cat=necklaces"
-        },
-        {
-          name: "Earrings",
-          tag: "Jhumkas & Studs",
-          image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=85",
-          href: "gold.html?cat=earrings"
-        },
-        {
-          name: "Bangles",
-          tag: "22K Carved Kadas",
-          image: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=700&q=85",
-          href: "gold.html?cat=bangles"
-        },
-        {
-          name: "Chains",
-          tag: "Daily & Heritage",
-          image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=85",
-          href: "gold.html?cat=chains"
-        },
-        {
-          name: "Mangalsutra",
-          tag: "Traditional & Modern",
-          image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=85",
-          href: "gold.html?cat=mangalsutra"
-        },
-        {
-          name: "Silver Payal",
-          tag: "Pure 925 Silver",
-          image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=85",
-          href: "silver.html?cat=payal"
-        }
-      ],
-      featuredCollections: [
-        {
-          id: "gold",
-          title: "Gold Jewellery",
-          subtitle: "22K BIS Hallmarked Heritage",
-          image: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=900&q=85",
-          href: "gold.html"
-        },
-        {
-          id: "silver",
-          title: "Silver Jewellery",
-          subtitle: "Pure 925 & Traditional Payal",
-          image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=85",
-          href: "silver.html"
-        }
-      ],
-      arrivals: [
-        {
-          id: "arr-1",
-          category: "bridal",
-          subtitle: "Bridal Masterpiece",
-          title: "Royal Kundan Bridal Choker",
-          purity: "22K HUID",
-          weight: "Approx. 48.0 g",
-          description: "Handcrafted 22K BIS hallmarked bridal choker necklace with traditional ruby accents and gold bead drops.",
-          image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85"
-        },
-        {
-          id: "arr-2",
-          category: "gold",
-          subtitle: "Festive Gold Earrings",
-          title: "Heritage Temple Jhumkas",
-          purity: "22K HUID",
-          weight: "Approx. 14.5 g",
-          description: "Classic Maharashtrian temple-work 22K gold jhumkas with delicate ghungroo bells and mirror-polished finish.",
-          image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=85"
-        },
-        {
-          id: "arr-3",
-          category: "gold",
-          subtitle: "Signature Gold Ring",
-          title: "Royal Ruby Floral Ring",
-          purity: "22K HUID",
-          weight: "Approx. 6.8 g",
-          description: "Exquisite floral motif 22K gold ring studded with a rich center ruby and sparkling petals, crafted for timeless grace.",
-          image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85"
-        },
-        {
-          id: "arr-4",
-          category: "silver",
-          subtitle: "Pure Silver Craft",
-          title: "Designer Silver Payal",
-          purity: "925 Silver",
-          weight: "Approx. 42.0 g (Pair)",
-          description: "Pure 925 silver traditional anklets featuring antique nakshi carving and soft melodious ghungroos.",
-          image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
-        }
-      ],
-      whyChooseUs: [
-        {
-          title: "BIS 916 HUID Purity",
-          desc: "Government-certified purity with unique 6-digit HUID verification on every gold piece.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`
-        },
-        {
-          title: "100% Old Gold Exchange",
-          desc: "Transparent computerized karat-meter testing and full current-rate value on old gold.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`
-        },
-        {
-          title: "Transparent Making Charges",
-          desc: "Clear itemized billing with zero hidden deductions on every ornament you choose.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />`
-        },
-        {
-          title: "Bespoke Bridal Craftsmanship",
-          desc: "Custom-crafted bridal trousseaus and heirloom designs by master karigars.",
-          icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />`
-        }
-      ],
-      googleReviews: [
-        {
-          name: "Snehal Deshmukh",
-          initials: "SD",
-          avatarBg: "#7B1E3A",
-          timeAgo: "2 weeks ago",
-          text: "Purchased my bridal gold choker and antique bangles here. Every piece came with BIS 916 HUID hallmark transparency, and the staff was genuinely warm and attentive throughout."
-        },
-        {
-          name: "Rajesh Kulkarni",
-          initials: "RK",
-          avatarBg: "#1A73E8",
-          timeAgo: "3 weeks ago",
-          text: "Received 100% fair valuation on our old gold exchange with karat-meter testing right in front of us. Very transparent making charges and the most reliable showroom near Garkheda."
-        },
-        {
-          name: "Priya Joshi",
-          initials: "PJ",
-          avatarBg: "#0F9D58",
-          timeAgo: "1 month ago",
-          text: "Bought temple gold jhumkas and a ruby floral ring for a family wedding. Loved the intricate finish, genuine itemized billing, and calm, welcoming showroom vibe."
-        },
-        {
-          name: "Amol Patwardhan",
-          initials: "AP",
-          avatarBg: "#B06000",
-          timeAgo: "1 month ago",
-          text: "Our family's trusted jeweller since 2005. Recently purchased pure silver payal and festive gift coins with zero hassle and courteous service as always."
-        },
-        {
-          name: "Meera Chavan",
-          initials: "MC",
-          avatarBg: "#8E24AA",
-          timeAgo: "2 months ago",
-          text: "My custom bridal mangalsutra was delivered right on schedule with exquisite craftsmanship and a crystal-clear weight breakdown. Truly a five-star experience."
-        },
-        {
-          name: "Siddharth Shinde",
-          initials: "SS",
-          avatarBg: "#00796B",
-          timeAgo: "2 months ago",
-          text: "Best showroom at Gajanan Mandir Chowk for both 22K gold and 925 silver. Their live gold rate display makes buying completely stress-free and trustworthy."
-        }
-      ],
+      collections: {
+        heading: "Explore Our Collections",
+        subtitle: "Browse our pure Gold & Silver catalogues. Enquire directly on WhatsApp for transparent making charges & instant quotation.",
+        items: [
+          {
+            id: "gold",
+            badge: "22K BIS 916 HUID Hallmarked",
+            title: "Gold Jewellery",
+            subtitle: "Bridal Sets, Bangles, Rings, Earrings & Mangalsutra",
+            href: "gold.html",
+            localPath: LOCAL_IMAGE_PATHS.goldCover,
+            fallbackImage: PREVIEW_FALLBACK_IMAGES.goldCover,
+            image: ""
+          },
+          {
+            id: "silver",
+            badge: "Pure 925 & Fine 999 Silver",
+            title: "Silver Jewellery",
+            subtitle: "Traditional Payal, Chains, Rings, Coins & Festive Gifts",
+            href: "silver.html",
+            localPath: LOCAL_IMAGE_PATHS.silverCover,
+            fallbackImage: PREVIEW_FALLBACK_IMAGES.silverCover,
+            image: ""
+          }
+        ]
+      },
+      customBlocks: [],
+      about: {
+        eyebrow: "Our Heritage • Since 2001",
+        heading: "Crafting Trust for Over Two Decades",
+        para1: "Established in 2001 at Gajanan Mandir Chowk, Garkheda, New Baviskar Jewellers is a trusted family showroom in Chhatrapati Sambhajinagar for pure 22K BIS 916 HUID hallmarked gold and finest 925 silver ornaments with transparent making charges.",
+        badgeText: "✦ Est. 2001 • Garkheda, Sambhajinagar",
+        image: "",
+        stats: [
+          { value: "25+", label: "Years Legacy" },
+          { value: "10,000+", label: "Happy Families" },
+          { value: "100%", label: "BIS 916 HUID" }
+        ]
+      },
+      whyUs: {
+        items: [
+          { iconType: "shield", title: "BIS 916 HUID Purity", desc: "Government-certified purity with unique 6-digit HUID verification." },
+          { iconType: "exchange", title: "100% Old Gold Exchange", desc: "Transparent karat-meter testing & full current-rate value." },
+          { iconType: "receipt", title: "Transparent Making", desc: "Clear itemized billing with zero hidden charges." },
+          { iconType: "sparkle", title: "Bridal Craftsmanship", desc: "Custom heirloom & bridal sets crafted by master karigars." }
+        ]
+      },
+      reviews: {
+        heading: "Customer Reviews",
+        score: "4.9",
+        countLabel: "Based on 450+ Verified Google Reviews",
+        googleUrl: "",
+        items: [
+          { name: "Snehal Deshmukh", avatarBg: "#7B1E3A", timeAgo: "2 weeks ago", text: "Purchased my bridal gold choker and antique bangles here. Every piece came with BIS 916 HUID hallmark transparency and warm service." },
+          { name: "Rajesh Kulkarni", avatarBg: "#1A73E8", timeAgo: "3 weeks ago", text: "Received 100% fair valuation on old gold exchange with karat-meter testing right in front of us. Most reliable showroom near Garkheda." },
+          { name: "Priya Joshi", avatarBg: "#0F9D58", timeAgo: "1 month ago", text: "Bought temple gold jhumkas and a ruby floral ring for a family wedding. Loved the intricate finish and genuine itemized billing." },
+          { name: "Amol Patwardhan", avatarBg: "#B06000", timeAgo: "1 month ago", text: "Our family's trusted jeweller since 2005. Recently purchased pure silver payal and festive gift coins with zero hassle." },
+          { name: "Meera Chavan", avatarBg: "#8E24AA", timeAgo: "2 months ago", text: "My custom bridal mangalsutra was delivered right on schedule with exquisite craftsmanship and crystal-clear weight breakdown." },
+          { name: "Siddharth Shinde", avatarBg: "#00796B", timeAgo: "2 months ago", text: "Best showroom at Gajanan Mandir Chowk for both 22K gold and 925 silver. Their live rate display makes buying completely stress-free." }
+        ]
+      },
+      showroom: {
+        name: "New Baviskar Jewellers",
+        address: "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar",
+        timings: "10:30 AM – 8:30 PM • Open All Days",
+        phone: "7972131775",
+        whatsapp: "917972131775",
+        mapQuery: "New Baviskar Jewellers, Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar"
+      },
+      footer: {
+        description: "Trusted since 2001 in Chhatrapati Sambhajinagar for 100% BIS 916 HUID Hallmarked Gold and pure 925 Silver ornaments.",
+        instagramUrl: "contact.html",
+        facebookUrl: "contact.html",
+        copyright: "© 2026 New Baviskar Jewellers • Trusted Since 2001 • All Rights Reserved."
+      },
       policies: {
-        purity: {
-          title: "Purity & BIS 916 HUID Guarantee",
-          body: "Every 22K gold ornament sold at New Baviskar Jewellers is 100% BIS 916 Hallmarked with a unique 6-digit HUID code. Customers can independently verify purity anytime on the official BIS Care App."
-        },
-        exchange: {
-          title: "100% Old Gold Exchange Policy",
-          body: "Bring your old gold jewellery from any jeweller and receive 100% of the prevailing gold value after computerized karat-meter purity testing performed transparently in front of you."
-        },
-        privacy: {
-          title: "Privacy Policy",
-          body: "New Baviskar Jewellers respects your privacy. Contact details shared for rate-locking, showroom appointments, or WhatsApp enquiries are used strictly to assist your jewellery purchase and are never shared with third parties."
-        }
+        purity: { title: "Purity & BIS 916 HUID Guarantee", body: "Every 22K gold ornament sold at New Baviskar Jewellers is 100% BIS 916 Hallmarked with a unique 6-digit HUID code verifiable on the official BIS Care App." },
+        exchange: { title: "100% Old Gold Exchange Policy", body: "Bring old gold jewellery from any jeweller and receive 100% prevailing gold value after computerized karat-meter purity testing in front of you." },
+        privacy: { title: "Privacy Policy", body: "Contact details shared for rate-locking, showroom visits, or WhatsApp enquiries are used strictly to assist your jewellery purchase." }
       }
     };
 
-    let SITE_DATA = DEFAULT_SITE_DATA;
-    let activeDesignFilter = "all";
+    let HOME_CONFIG = JSON.parse(JSON.stringify(DEFAULT_HOME_CONFIG));
+    let CURRENT_RATES = {
+      gold24k: 122885,
+      gold22k: 112645,
+      gold18k: 92164,
+      silver1kg: 144240,
+      isLive: false,
+      updatedAt: "Syncing Live India Rate..."
+    };
+    let CACHED_SETTINGS = {};
 
-    // Google Reviews Carousel State
-    let reviewIndex = 0;
-    let reviewTimer = null;
-    let reviewPaused = false;
-
-    function formatINR(num) {
-      return "₹" + Math.round(Number(num)).toLocaleString("en-IN");
-    }
-
-    function buildWhatsAppUrl(message) {
-      return `https://wa.me/${SITE_DATA.showroom.whatsapp}?text=${encodeURIComponent(message)}`;
-    }
-
-    function buildGoogleMapsProfileUrl() {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_DATA.showroom.googleMapsQuery)}`;
-    }
-
-    function buildGoogleMapsEmbedUrl() {
-      return `https://www.google.com/maps?q=${encodeURIComponent(SITE_DATA.showroom.googleMapsQuery)}&output=embed`;
-    }
+    const API = window.NBJ_API || {
+      formatINR: (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"),
+      fetchSettings: async () => ({}),
+      getClient: () => null
+    };
 
     // =========================================================================
-    // 2. GRACEFUL VELVET IMAGE FALLBACKS (ZERO BROKEN IMAGES)
+    // 3. LIVE INDIA RATE ENGINE (/api/rates -> Direct gold-api.com -> Fallback)
     // =========================================================================
-    function applyHeroFallback(imgEl) {
-      const box = document.createElement("div");
-      box.className = "w-full h-full flex items-center justify-end pr-4";
-      box.style.background = "radial-gradient(circle at 65% 50%, #5C131F 0%, #260409 100%)";
-      box.innerHTML = `
-        <svg viewBox="0 0 320 220" class="w-[88%] h-[88%] drop-shadow-[0_12px_24px_rgba(0,0,0,0.65)]" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="hfGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#F6E4B2"/><stop offset="50%" stop-color="#E5C573"/><stop offset="100%" stop-color="#C59B38"/></linearGradient></defs>
-          <path d="M40 55 C60 165, 260 165, 280 55" fill="none" stroke="url(#hfGold)" stroke-width="16" stroke-linecap="round"/>
-          <circle cx="160" cy="142" r="22" fill="url(#hfGold)" stroke="#F6E4B2" stroke-width="2"/>
-          <circle cx="160" cy="142" r="9" fill="#7D0C20" stroke="#F6E4B2" stroke-width="1.5"/>
-        </svg>`;
-      imgEl.replaceWith(box);
-    }
+    async function fetchLiveIndiaRates(settingsObj) {
+      const s = settingsObj || CACHED_SETTINGS || {};
+      const manualFallback = {
+        gold24k: Number(s.rate_24k) || 122885,
+        gold22k: Number(s.rate_22k) || 112645,
+        gold18k: Number(s.rate_18k) || 92164,
+        silver1kg: Number(s.rate_silver) || 144240,
+        isLive: false,
+        updatedAt: "Showroom Verified Rate"
+      };
 
-    function applyVelvetFallback(imgEl, title) {
-      const box = document.createElement("div");
-      box.className = "w-full h-full flex flex-col items-center justify-center p-3 text-center";
-      box.style.background = "radial-gradient(circle at center, #5C131F 0%, #260409 100%)";
-      box.innerHTML = `
-        <svg class="w-8 h-8 mb-1.5 opacity-90" viewBox="0 0 100 100" fill="none">
-          <circle cx="50" cy="50" r="36" stroke="#E5C573" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <polygon points="50,18 58,42 82,50 58,58 50,82 42,58 18,50 42,42" stroke="#F6E4B2" stroke-width="1.3" fill="rgba(229,197,115,0.14)"/>
-        </svg>
-        <span class="font-serif-display text-[13px] text-[#F6E4B2]">${title}</span>`;
-      imgEl.replaceWith(box);
-    }
+      // Respect Admin Panel Manual Override
+      if (s.rate_mode === "manual") {
+        return manualFallback;
+      }
 
-    // =========================================================================
-    // 3. 15-MINUTE AUTO-SYNC LIVE RATES ENGINE
-    // =========================================================================
-    async function fetchLiveRates() {
+      // Priority 1: Vercel Edge Serverless API (/api/rates)
       try {
         const res = await fetch("/api/rates", { cache: "no-store" });
-        if (!res.ok) throw new Error("API unavailable");
-        const live = await res.json();
-        if (live && live.gold24k) {
-          SITE_DATA.rates = {
-            gold24k: Number(live.gold24k),
-            gold22k: Number(live.gold22k) || Math.round(live.gold24k * 0.916),
-            gold18k: Number(live.gold18k) || Math.round(live.gold24k * 0.75),
-            silver1kg: Number(live.silver1kg) || SITE_DATA.rates.silver1kg,
-            isLive: Boolean(live.isLive),
-            updatedAt: live.updatedAt || "Live • Auto-sync 15m"
-          };
-          renderMarquee();
-          renderRates();
+        if (res.ok) {
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const live = await res.json();
+            if (live && live.isLive && live.gold24k) {
+              return {
+                gold24k: Math.round(Number(live.gold24k)),
+                gold22k: Math.round(Number(live.gold22k) || live.gold24k * (22 / 24)),
+                gold18k: Math.round(Number(live.gold18k) || live.gold24k * (18 / 24)),
+                silver1kg: Math.round(Number(live.silver1kg) || manualFallback.silver1kg),
+                isLive: true,
+                updatedAt: live.updatedAt || "Live India Rate • Auto-sync 15m"
+              };
+            }
+          }
         }
-      } catch (e) {
-        // Safely retains fallback rates when offline
+      } catch (e) { /* Fall through to direct browser fetch for preview mode */ }
+
+      // Priority 2: Direct Free gold-api.com (India IBJA Parity: +15.7% Gold, +18.2% Silver)
+      try {
+        const [gRes, sRes] = await Promise.all([
+          fetch("https://api.gold-api.com/price/XAU/INR"),
+          fetch("https://api.gold-api.com/price/XAG/INR")
+        ]);
+        if (gRes.ok) {
+          const gJson = await gRes.json();
+          const sJson = sRes.ok ? await sRes.json() : null;
+          const oz = 31.1034768;
+          const goldOz = Number(gJson && gJson.price);
+          const silverOz = Number(sJson && sJson.price);
+
+          if (goldOz > 0) {
+            const gold24k = Math.round(((goldOz / oz) * 1.157) * 10);
+            const gold22k = Math.round(gold24k * (22 / 24));
+            const gold18k = Math.round(gold24k * (18 / 24));
+            const silver1kg = silverOz > 0 ? Math.round(((silverOz / oz) * 1.182) * 1000) : manualFallback.silver1kg;
+            const timeStr = new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true });
+            return {
+              gold24k,
+              gold22k,
+              gold18k,
+              silver1kg,
+              isLive: true,
+              updatedAt: `Live India Rate • ${timeStr} IST`
+            };
+          }
+        }
+      } catch (e) { /* Use manual fallback */ }
+
+      return manualFallback;
+    }
+
+    async function manualRefreshRates() {
+      const icon = document.getElementById("refreshRateIcon");
+      if (icon) icon.classList.add("spin-once");
+      try {
+        CURRENT_RATES = await fetchLiveIndiaRates(CACHED_SETTINGS);
+        renderMarquee();
+        renderRates();
+      } finally {
+        setTimeout(() => { if (icon) icon.classList.remove("spin-once"); }, 500);
       }
     }
 
     // =========================================================================
-    // 4. INITIALIZATION & DYNAMIC LINK BINDING
+    // 4. HELPERS & RENDERERS
     // =========================================================================
-    function initSite() {
-      try {
-        const saved = localStorage.getItem("nbj_site_data");
-        if (saved) SITE_DATA = { ...DEFAULT_SITE_DATA, ...JSON.parse(saved) };
-      } catch (e) {}
-
-      // Bind dynamic WhatsApp & Google Maps links
-      const generalWa = buildWhatsAppUrl("Hello New Baviskar Jewellers, mujhe jewellery aur aaj ke live rates ki jankari chahiye.");
-      document.getElementById("headerWhatsappBtn").href = generalWa;
-      document.getElementById("mobileHeaderWhatsappBtn").href = generalWa;
-      document.getElementById("drawerWhatsappBtn").href = generalWa;
-      document.getElementById("showroomWhatsappBtn").href = buildWhatsAppUrl("Hello New Baviskar Jewellers, mujhe showroom visit aur jewellery ke baare mein puchna hai.");
-      document.getElementById("footerWhatsappIcon").href = generalWa;
-
-      const googleProfileUrl = buildGoogleMapsProfileUrl();
-      document.getElementById("googleReadReviewsBtn").href = googleProfileUrl;
-      document.getElementById("googleWriteReviewBtn").href = googleProfileUrl;
-      document.getElementById("showroomMapIframe").src = buildGoogleMapsEmbedUrl();
-
-      renderMarquee();
-      renderRates();
-      renderCategories();
-      renderFlagshipCollections();
-      renderDesigns();
-      renderWhyChooseUs();
-      renderGoogleReviewsCarousel();
-      initScrollReveal();
-
-      fetchLiveRates();
-      setInterval(fetchLiveRates, 15 * 60 * 1000);
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
-    // =========================================================================
-    // 5. SECTION RENDERERS
-    // =========================================================================
+    function safeUrl(url, fallback = "#") {
+      const s = String(url || "").trim();
+      if (!s) return fallback;
+      if (s.startsWith("#") || s.startsWith("/") || /^[a-z0-9._-]+\.html(\?.*)?$/i.test(s) || /^https?:\/\//i.test(s)) return s;
+      return fallback;
+    }
+
+    function buildWaLink(msg) {
+      const num = (HOME_CONFIG.showroom.whatsapp || "917972131775").replace(/\D/g, "");
+      return `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function isDefaultUnsplash(url) { return !url || url.includes("images.unsplash.com"); }
+
+    function getInitials(name) {
+      return String(name || "NB").trim().split(/\s+/).slice(0, 2).map((w) => w[0] || "").join("").toUpperCase() || "NB";
+    }
+
+    function getWhyIconSvg(type) {
+      const map = {
+        shield: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />`,
+        exchange: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />`,
+        receipt: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />`,
+        sparkle: `<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />`
+      };
+      return map[type] || map.sparkle;
+    }
+
     function renderMarquee() {
-      const rateStr = `Today's 24K Live Rate: ${formatINR(SITE_DATA.rates.gold24k)} / 10g`;
-      const items = SITE_DATA.marqueeItems.map((t) =>
-        t.startsWith("Today's 24K") ? rateStr : t
-      );
-      const pass = items
-        .map((item) => `<span class="mx-4 inline-flex items-center gap-2.5"><span class="text-[#D4AF55] text-[9px]">◆</span> ${item}</span>`)
-        .join("");
+      const rateStr = `Live 24K Gold: ${API.formatINR(CURRENT_RATES.gold24k)}/10g • 22K: ${API.formatINR(CURRENT_RATES.gold22k)}/10g • Silver: ${API.formatINR(CURRENT_RATES.silver1kg)}/kg`;
+      const list = Array.isArray(HOME_CONFIG.marquee) && HOME_CONFIG.marquee.length ? HOME_CONFIG.marquee : DEFAULT_HOME_CONFIG.marquee;
+      const items = list.map((t) => (t === "LIVE_RATE_TOKEN" ? rateStr : t));
+      const pass = items.map((item) => `<span class="mx-4 inline-flex items-center gap-2"><span class="text-[#D4AF55] text-[9px]">◆</span> ${escapeHtml(item)}</span>`).join("");
       document.getElementById("marqueeTrack").innerHTML = pass + pass;
     }
 
     function renderRates() {
-      const r = SITE_DATA.rates;
-      document.getElementById("rate24kDisp").textContent = `${formatINR(r.gold24k)} / 10 g`;
-      document.getElementById("rate22kDisp").textContent = `${formatINR(r.gold22k)} / 10g`;
-      document.getElementById("rateSilverDisp").textContent = `${formatINR(r.silver1kg)} / kg`;
-      document.getElementById("rateStatusNote").textContent = r.updatedAt;
+      const r = CURRENT_RATES;
+      document.getElementById("rate24kDisp").textContent = API.formatINR(r.gold24k);
+      document.getElementById("rate24kPerG").textContent = `1g: ${API.formatINR(r.gold24k / 10)}`;
 
-      document.getElementById("rateBookNowBtn").href = buildWhatsAppUrl(
-        `Hello New Baviskar Jewellers, mujhe aaj ke 24K (${formatINR(r.gold24k)}/10g) / 22K (${formatINR(r.gold22k)}/10g) rate par booking karni hai.`
+      document.getElementById("rate22kDisp").textContent = API.formatINR(r.gold22k);
+      document.getElementById("rate22kPerG").textContent = `1g: ${API.formatINR(r.gold22k / 10)}`;
+
+      document.getElementById("rate18kDisp").textContent = API.formatINR(r.gold18k);
+      document.getElementById("rate18kPerG").textContent = `1g: ${API.formatINR(r.gold18k / 10)}`;
+
+      document.getElementById("rateSilverDisp").textContent = API.formatINR(r.silver1kg);
+      document.getElementById("rateSilverPer10g").textContent = `10g: ${API.formatINR(r.silver1kg / 100)}`;
+
+      document.getElementById("rateStatusBadge").textContent = r.updatedAt;
+      document.getElementById("rateStatusNote").textContent = `${r.updatedAt} • Ex-GST India Benchmark • Auto-syncs every 15m`;
+
+      document.getElementById("rateBookNowBtn").href = buildWaLink(
+        `Hello New Baviskar Jewellers, mujhe aaj ke live 24K (${API.formatINR(r.gold24k)}/10g) / 22K (${API.formatINR(r.gold22k)}/10g) rate par booking karni hai.`
       );
 
       const rows = [
         { label: "24K Gold (995 Purity)", val: r.gold24k, perG: r.gold24k / 10, unit: "10g" },
         { label: "22K Hallmark Gold (916)", val: r.gold22k, perG: r.gold22k / 10, unit: "10g" },
-        { label: "18K Jewellery Gold", val: r.gold18k, perG: r.gold18k / 10, unit: "10g" },
+        { label: "18K Jewellery Gold (750)", val: r.gold18k, perG: r.gold18k / 10, unit: "10g" },
         { label: "Pure Silver (999)", val: r.silver1kg, perG: r.silver1kg / 1000, unit: "1 Kg" }
       ];
 
       document.getElementById("modalRatesList").innerHTML = rows.map((row) => `
-        <div class="flex items-center justify-between gap-2 bg-[#260409]/85 border border-[#E5C573]/30 rounded-xl px-3.5 py-2.5">
+        <div class="flex items-center justify-between bg-[#210308]/85 border border-[#E5C573]/30 rounded-xl px-3.5 py-2.5">
           <div>
-            <p class="font-serif-display text-[14.5px] font-semibold text-[#FFF9EE]">${row.label}</p>
-            <p class="text-[10.5px] text-[#E5C573]/85">1g: ${formatINR(row.perG)} • Per ${row.unit}</p>
+            <p class="font-serif-display text-[14px] font-semibold text-[#FFF9EE]">${escapeHtml(row.label)}</p>
+            <p class="text-[10px] text-[#E5C573]/85">1g: ${API.formatINR(row.perG)} • Per ${row.unit}</p>
           </div>
-          <p class="font-serif-display text-[18px] font-bold tabular-nums text-white">${formatINR(row.val)}</p>
+          <p class="font-serif-display text-[17px] font-bold tabular-nums text-white">${API.formatINR(row.val)}</p>
         </div>
       `).join("");
 
@@ -1765,7 +1309,7 @@
       const key = document.getElementById("calcPurity").value;
       const weight = parseFloat(document.getElementById("calcWeight").value) || 0;
       const makingPct = parseFloat(document.getElementById("calcMaking").value) || 0;
-      const r = SITE_DATA.rates;
+      const r = CURRENT_RATES;
 
       const ratePerGram = key === "silver1kg" ? r.silver1kg / 1000 : (r[key] || r.gold22k) / 10;
       const metalVal = ratePerGram * weight;
@@ -1773,344 +1317,286 @@
       const gstVal = (metalVal + makingVal) * 0.03;
       const totalVal = metalVal + makingVal + gstVal;
 
-      document.getElementById("calcMetalVal").textContent = formatINR(metalVal);
-      document.getElementById("calcMakingVal").textContent = formatINR(makingVal);
-      document.getElementById("calcGstVal").textContent = formatINR(gstVal);
-      document.getElementById("calcTotalVal").textContent = formatINR(totalVal);
+      document.getElementById("calcMetalVal").textContent = API.formatINR(metalVal);
+      document.getElementById("calcMakingVal").textContent = API.formatINR(makingVal);
+      document.getElementById("calcGstVal").textContent = API.formatINR(gstVal);
+      document.getElementById("calcTotalVal").textContent = API.formatINR(totalVal);
 
       const labels = { gold22k: "22K Gold", gold24k: "24K Gold", gold18k: "18K Gold", silver1kg: "999 Silver" };
-      document.getElementById("calcBookBtn").href = buildWhatsAppUrl(
-        `Hello New Baviskar Jewellers, mujhe ${weight}g ${labels[key]} (Est. ${formatINR(totalVal)} incl. ${makingPct}% making & 3% GST) par rate lock karna hai.`
+      document.getElementById("calcBookBtn").href = buildWaLink(
+        `Hello New Baviskar Jewellers, mujhe ${weight}g ${labels[key]} (Est. ${API.formatINR(totalVal)} incl. ${makingPct}% making & 3% GST) par rate lock karna hai.`
       );
     }
 
-    function renderCategories() {
-      document.getElementById("categoriesGrid").innerHTML = SITE_DATA.categories.map((cat) => `
-        <a href="${cat.href}" class="group soft-card rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative aspect-[4/3] bg-[#38070F] overflow-hidden">
-            <img
-              src="${cat.image}"
-              alt="${cat.name}"
-              loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95 contrast-105"
-              onerror="applyVelvetFallback(this, '${cat.name}')"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#38070F]/60 via-transparent to-transparent"></div>
-          </div>
-          <div class="p-3 sm:p-4 flex items-center justify-between gap-2 bg-[#FFFDF8]">
-            <div>
-              <h3 class="font-serif-display text-[15px] sm:text-[17px] font-bold text-[#2B080D] group-hover:text-[#4A0D16] leading-snug">${cat.name}</h3>
-              <p class="text-[10.5px] sm:text-[11.5px] text-[#683A42] mt-0.5">${cat.tag}</p>
-            </div>
-            <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FAF3E8] border border-[#E5C573]/60 text-[#4A0D16] flex items-center justify-center flex-shrink-0 text-[12px] group-hover:bg-[#4A0D16] group-hover:text-[#F6E4B2] transition-colors">→</span>
-          </div>
-        </a>
-      `).join("");
-    }
-
-    function renderFlagshipCollections() {
-      document.getElementById("flagshipGrid").innerHTML = SITE_DATA.featuredCollections.map((col) => `
-        <a href="${col.href}" class="group soft-card-dark relative rounded-2xl overflow-hidden block" style="aspect-ratio: 4 / 3.3;">
-          <img
-            src="${col.image}"
-            alt="${col.title}"
-            loading="lazy"
-            class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95 contrast-110"
-            onerror="applyVelvetFallback(this, '${col.title}')"
-          />
-          <div class="velvet-bottom-fade absolute inset-0 flex flex-col justify-end items-center text-center pb-3.5 sm:pb-6 px-2.5">
-            <span class="text-[9.5px] sm:text-[11px] uppercase tracking-[0.14em] text-[#E5C573] mb-0.5">${col.subtitle}</span>
-            <h3 class="font-serif-display text-[15.5px] sm:text-[24px] font-medium text-[#FFF9EE] group-hover:text-[#F6E4B2] transition-colors flex items-center gap-1.5 whitespace-nowrap">
-              <span>${col.title}</span>
-              <span class="text-[#E5C573] transition-transform duration-300 group-hover:translate-x-1">→</span>
+    function renderCollections() {
+      const items = HOME_CONFIG.collections.items || [];
+      const grid = document.getElementById("collectionsGrid");
+      grid.innerHTML = items.map((item, idx) => `
+        <a href="${safeUrl(item.href, "gold.html")}" class="group soft-card-dark relative rounded-3xl overflow-hidden block" style="aspect-ratio: 4 / 2.85;">
+          <img id="colImg_${idx}" src="" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95 contrast-110" />
+          <div class="velvet-bottom-fade absolute inset-0 flex flex-col justify-end items-center text-center pb-5 px-4">
+            ${item.badge ? `<span class="bg-[#210308]/85 border border-[#E5C573]/60 text-[#E5C573] text-[9.5px] sm:text-[10.5px] uppercase tracking-[0.16em] font-semibold px-3 py-0.5 rounded-full mb-1.5">${escapeHtml(item.badge)}</span>` : ""}
+            <h3 class="font-serif-display text-[21px] sm:text-[28px] font-semibold text-[#FFF9EE] group-hover:text-[#F8E8BC] transition-colors flex items-center gap-2">
+              <span>${escapeHtml(item.title)}</span>
+              <span class="text-[#E5C573] transition-transform duration-300 group-hover:translate-x-1.5">→</span>
             </h3>
+            ${item.subtitle ? `<p class="text-[11.5px] sm:text-[12.5px] text-[#FAF3E8]/85 mt-0.5 max-w-sm">${escapeHtml(item.subtitle)}</p>` : ""}
           </div>
         </a>
       `).join("");
-    }
 
-    function setDesignFilter(filter) {
-      activeDesignFilter = filter;
-      document.querySelectorAll(".design-tab").forEach((btn) => {
-        const active = btn.dataset.filter === filter;
-        btn.className = `design-tab px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-[12px] font-semibold transition-all ${
-          active ? "bg-[#4A0D16] text-[#F6E4B2]" : "text-[#4A0D16] hover:text-[#2B080D]"
-        }`;
+      items.forEach((item, idx) => {
+        const imgEl = document.getElementById(`colImg_${idx}`);
+        const local = item.localPath || (item.id === "gold" ? LOCAL_IMAGE_PATHS.goldCover : LOCAL_IMAGE_PATHS.silverCover);
+        const fallback = item.fallbackImage || (item.id === "silver" ? PREVIEW_FALLBACK_IMAGES.silverCover : PREVIEW_FALLBACK_IMAGES.goldCover);
+        loadSmartImage(imgEl, [!isDefaultUnsplash(item.image) ? item.image : "", local, item.image || fallback]);
       });
-      renderDesigns();
     }
 
-    function renderDesigns() {
-      const list = activeDesignFilter === "all"
-        ? SITE_DATA.arrivals
-        : SITE_DATA.arrivals.filter((p) => p.category === activeDesignFilter);
-
-      document.getElementById("designsGrid").innerHTML = list.map((item) => `
-        <article
-          onclick="openQuickView('${item.id}')"
-          class="group soft-card rounded-2xl overflow-hidden cursor-pointer flex flex-col"
-        >
-          <div class="relative aspect-[4/3.4] bg-[#38070F] overflow-hidden">
-            <img
-              src="${item.image}"
-              alt="${item.title}"
-              loading="lazy"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 brightness-95 contrast-105"
-              onerror="applyVelvetFallback(this, '${item.title}')"
-            />
-            <span class="absolute top-2.5 left-2.5 bg-[#260409]/90 border border-[#E5C573]/55 text-[#F6E4B2] text-[9.5px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
-              ${item.purity}
-            </span>
-          </div>
-          <div class="p-3 sm:p-4 bg-[#FFFDF8] flex-1 flex flex-col justify-between">
-            <div>
-              <p class="text-[10px] uppercase tracking-wider text-[#C59B38] font-semibold">${item.subtitle}</p>
-              <h4 class="font-serif-display text-[14px] sm:text-[16.5px] font-bold text-[#2B080D] mt-0.5 leading-snug group-hover:text-[#4A0D16]">
-                ${item.title}
-              </h4>
-              <p class="text-[11px] text-[#683A42] mt-1">${item.weight}</p>
-            </div>
-            <div class="mt-2.5 pt-2 border-t border-[#E5C573]/25 flex items-center justify-between text-[11px] font-semibold text-[#4A0D16]">
-              <span>Quick View</span>
-              <span class="text-[#C59B38] group-hover:translate-x-1 transition-transform">→</span>
-            </div>
-          </div>
-        </article>
+    function renderAboutAndWhy() {
+      const stats = HOME_CONFIG.about.stats || [];
+      document.getElementById("aboutStatsGrid").innerHTML = stats.map((st) => `
+        <div class="rounded-xl bg-[#FFFFFF] border border-[#E5C573]/55 p-2.5 sm:p-3 text-center shadow-sm">
+          <p class="font-serif-display text-[17px] sm:text-[22px] font-bold text-[#4A0D16] leading-tight">${escapeHtml(st.value)}</p>
+          <p class="text-[10px] sm:text-[11px] font-semibold text-[#683A42] mt-0.5">${escapeHtml(st.label)}</p>
+        </div>
       `).join("");
-    }
 
-    function renderWhyChooseUs() {
-      document.getElementById("whyChooseGrid").innerHTML = SITE_DATA.whyChooseUs.map((item) => `
-        <div class="soft-card rounded-2xl p-4 sm:p-6 flex flex-col items-start">
-          <div class="w-11 h-11 rounded-full bg-[#4A0D16] border border-[#E5C573]/60 text-[#E5C573] flex items-center justify-center mb-3.5 shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${item.icon}</svg>
+      const items = HOME_CONFIG.whyUs.items || [];
+      document.getElementById("whyChooseGrid").innerHTML = items.map((item) => `
+        <div class="soft-card rounded-2xl p-3.5 sm:p-4 flex flex-col items-start">
+          <div class="w-9 h-9 rounded-xl bg-[#4A0D16] border border-[#E5C573]/60 text-[#E5C573] flex items-center justify-center mb-2.5">
+            <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">${getWhyIconSvg(item.iconType)}</svg>
           </div>
-          <h3 class="font-serif-display text-[15px] sm:text-[17px] font-bold text-[#2B080D] leading-snug mb-1.5">${item.title}</h3>
-          <p class="text-[12px] sm:text-[13px] text-[#683A42] leading-relaxed">${item.desc}</p>
+          <h3 class="font-serif-display text-[14px] sm:text-[15.5px] font-bold text-[#2B080D] leading-snug mb-1">${escapeHtml(item.title)}</h3>
+          <p class="text-[11.5px] sm:text-[12px] text-[#683A42] leading-relaxed">${escapeHtml(item.desc)}</p>
         </div>
       `).join("");
     }
 
     // =========================================================================
-    // 6. GOOGLE REVIEWS AUTO-SLIDER (EXACT 2.5s AUTO-SLIDE + PROGRESS BAR)
+    // 5. GOOGLE REVIEWS 2.5s AUTO-SLIDER
     // =========================================================================
-    const GOOGLE_G_ICON = `
-      <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-        <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
-        <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-        <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-      </svg>`;
+    let reviewIndex = 0, reviewTimer = null, reviewPaused = false, carouselBound = false;
+    const GOOGLE_G = `<svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>`;
 
-    function getCardsPerView() {
-      if (window.innerWidth >= 1024) return 3;
-      if (window.innerWidth >= 700) return 2;
-      return 1;
-    }
+    function getCardsPerView() { return window.innerWidth >= 1024 ? 3 : window.innerWidth >= 700 ? 2 : 1; }
 
-    function renderGoogleReviewsCarousel() {
-      const reviews = SITE_DATA.googleReviews;
+    function renderGoogleReviews() {
+      const reviews = HOME_CONFIG.reviews.items || [];
+      reviewIndex = 0;
       document.getElementById("reviewsTrack").innerHTML = reviews.map((rev) => `
         <div class="review-slide">
-          <article class="soft-card rounded-2xl p-5 h-full flex flex-col justify-between">
+          <article class="soft-card rounded-2xl p-4 h-full flex flex-col justify-between">
             <div>
-              <!-- Top Row: Avatar, Name, Verified Time & Google G -->
-              <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex items-start justify-between gap-2 mb-2">
                 <div class="flex items-center gap-2.5">
-                  <div class="w-10 h-10 rounded-full text-white font-semibold text-[13.5px] flex items-center justify-center flex-shrink-0 shadow-sm" style="background-color: ${rev.avatarBg};">
-                    ${rev.initials}
-                  </div>
+                  <div class="w-9 h-9 rounded-full text-white font-semibold text-[12.5px] flex items-center justify-center flex-shrink-0" style="background-color:${escapeHtml(rev.avatarBg || "#4A0D16")};">${escapeHtml(getInitials(rev.name))}</div>
                   <div>
-                    <h3 class="font-serif-display text-[15.5px] font-bold text-[#2B080D] leading-tight">${rev.name}</h3>
-                    <p class="text-[10.5px] text-[#683A42] flex items-center gap-1 mt-0.5">
-                      <svg class="w-3.5 h-3.5 text-[#1A73E8] flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 2L14.4 4.4L17.8 4.1L18.9 7.3L21.9 9L20.8 12L21.9 15L18.9 16.7L17.8 19.9L14.4 19.6L12 22L9.6 19.6L6.2 19.9L5.1 16.7L2.1 15L3.2 12L2.1 9L5.1 7.3L6.2 4.1L9.6 4.4L12 2ZM10.8 15.6L16.5 9.9L15.1 8.5L10.8 12.8L8.9 10.9L7.5 12.3L10.8 15.6Z"/>
-                      </svg>
-                      <span>Verified Google Review • ${rev.timeAgo}</span>
-                    </p>
+                    <h3 class="font-serif-display text-[14.5px] font-bold text-[#2B080D] leading-tight">${escapeHtml(rev.name)}</h3>
+                    <p class="text-[10px] text-[#683A42]">Verified Google • ${escapeHtml(rev.timeAgo)}</p>
                   </div>
                 </div>
-                <div class="mt-0.5">${GOOGLE_G_ICON}</div>
+                ${GOOGLE_G}
               </div>
-
-              <!-- 5 Crisp Gold Stars -->
-              <div class="text-[#D4AF55] text-[14px] tracking-tight mb-2.5" aria-label="5 out of 5 stars">★★★★★</div>
-
-              <!-- Review Text -->
-              <p class="text-[13px] text-[#2B080D]/90 leading-relaxed">
-                &ldquo;${rev.text}&rdquo;
-              </p>
-            </div>
-
-            <!-- Subtle Posted on Google Footer -->
-            <div class="mt-4 pt-2.5 border-t border-[#E5C573]/25 flex items-center justify-between text-[10.5px] text-[#683A42]/85">
-              <span>Posted on Google</span>
-              <span class="text-[#C59B38] font-semibold">5.0 ★</span>
+              <div class="text-[#D4AF55] text-[13px] mb-1.5">★★★★★</div>
+              <p class="text-[12.5px] text-[#2B080D]/90 leading-relaxed">&ldquo;${escapeHtml(rev.text)}&rdquo;</p>
             </div>
           </article>
         </div>
       `).join("");
 
-      document.getElementById("reviewDots").innerHTML = reviews.map((_, idx) => `
-        <button
-          type="button"
-          onclick="goToReviewSlide(${idx})"
-          aria-label="Go to review ${idx + 1}"
-          class="review-dot h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'w-6 bg-[#4A0D16]' : 'w-2 bg-[#C59B38]/45 hover:bg-[#C59B38]'}"
-        ></button>
+      document.getElementById("reviewDots").innerHTML = reviews.map((_, i) => `
+        <button type="button" onclick="goToReviewSlide(${i})" aria-label="Review ${i + 1}" class="review-dot h-2 rounded-full transition-all duration-300 ${i === 0 ? "w-5 bg-[#4A0D16]" : "w-2 bg-[#C59B38]/45"}"></button>
       `).join("");
 
-      const wrap = document.getElementById("reviewsCarouselWrap");
-      wrap.addEventListener("mouseenter", pauseReviewSlider);
-      wrap.addEventListener("mouseleave", resumeReviewSlider);
-      wrap.addEventListener("touchstart", pauseReviewSlider, { passive: true });
-      wrap.addEventListener("touchend", resumeReviewSlider, { passive: true });
+      if (!carouselBound) {
+        const wrap = document.getElementById("reviewsCarouselWrap");
+        wrap.addEventListener("mouseenter", () => toggleReviewPause(true));
+        wrap.addEventListener("mouseleave", () => toggleReviewPause(false));
+        wrap.addEventListener("touchstart", () => toggleReviewPause(true), { passive: true });
+        wrap.addEventListener("touchend", () => toggleReviewPause(false), { passive: true });
+        window.addEventListener("resize", () => updateReviewPos(false));
+        carouselBound = true;
+      }
 
-      window.addEventListener("resize", () => updateReviewSlidePosition(false));
-
-      updateReviewSlidePosition(true);
-      startReviewAutoSlide();
+      updateReviewPos(true);
+      startReviewTimer();
     }
 
-    function updateReviewSlidePosition(restartProgress) {
-      const total = SITE_DATA.googleReviews.length;
+    function updateReviewPos(restartBar) {
+      const total = (HOME_CONFIG.reviews.items || []).length;
+      if (!total) return;
       const perView = getCardsPerView();
-      const maxIndex = Math.max(0, total - perView);
-      const clampedIndex = Math.min(reviewIndex, maxIndex);
-      const shiftPct = clampedIndex * (100 / perView);
-
-      document.getElementById("reviewsTrack").style.transform = `translateX(-${shiftPct}%)`;
-
-      document.querySelectorAll(".review-dot").forEach((dot, idx) => {
-        const active = idx === reviewIndex;
-        dot.className = `review-dot h-2 rounded-full transition-all duration-300 ${
-          active ? "w-6 bg-[#4A0D16]" : "w-2 bg-[#C59B38]/45 hover:bg-[#C59B38]"
-        }`;
+      const maxIdx = Math.max(0, total - perView);
+      const clamped = Math.min(reviewIndex, maxIdx);
+      document.getElementById("reviewsTrack").style.transform = `translateX(-${clamped * (100 / perView)}%)`;
+      document.querySelectorAll(".review-dot").forEach((d, i) => {
+        d.className = `review-dot h-2 rounded-full transition-all duration-300 ${i === reviewIndex ? "w-5 bg-[#4A0D16]" : "w-2 bg-[#C59B38]/45"}`;
       });
-
-      if (restartProgress) {
-        restartReviewProgressBar();
-      }
-    }
-
-    function restartReviewProgressBar() {
-      const bar = document.getElementById("reviewProgressFill");
-      if (!bar) return;
-      bar.classList.remove("running", "paused");
-      void bar.offsetWidth; // Force reflow for crisp 2.5s restart
-      bar.classList.add("running");
-      if (reviewPaused) {
-        bar.classList.add("paused");
-      }
-    }
-
-    function startReviewAutoSlide() {
-      clearInterval(reviewTimer);
-      reviewTimer = setInterval(() => {
-        if (!reviewPaused) {
-          stepReviewSlide(1, true);
+      if (restartBar) {
+        const bar = document.getElementById("reviewProgressFill");
+        if (bar) {
+          bar.classList.remove("running", "paused");
+          void bar.offsetWidth;
+          bar.classList.add("running");
+          if (reviewPaused) bar.classList.add("paused");
         }
-      }, 2500);
+      }
+    }
+
+    function startReviewTimer() {
+      clearInterval(reviewTimer);
+      reviewTimer = setInterval(() => { if (!reviewPaused) stepReviewSlide(1, true); }, 2500);
     }
 
     function stepReviewSlide(delta, fromTimer = false) {
-      const total = SITE_DATA.googleReviews.length;
-      const perView = getCardsPerView();
-      const maxIndex = Math.max(0, total - perView);
-
-      if (delta > 0) {
-        reviewIndex = reviewIndex >= maxIndex ? 0 : reviewIndex + 1;
-      } else {
-        reviewIndex = reviewIndex <= 0 ? maxIndex : reviewIndex - 1;
-      }
-
-      updateReviewSlidePosition(true);
-      if (!fromTimer) {
-        startReviewAutoSlide();
-      }
+      const total = (HOME_CONFIG.reviews.items || []).length;
+      if (total <= 1) return;
+      const maxIdx = Math.max(0, total - getCardsPerView());
+      reviewIndex = delta > 0 ? (reviewIndex >= maxIdx ? 0 : reviewIndex + 1) : (reviewIndex <= 0 ? maxIdx : reviewIndex - 1);
+      updateReviewPos(true);
+      if (!fromTimer) startReviewTimer();
     }
 
-    function goToReviewSlide(idx) {
-      reviewIndex = idx;
-      updateReviewSlidePosition(true);
-      startReviewAutoSlide();
-    }
-
-    function pauseReviewSlider() {
-      reviewPaused = true;
+    function goToReviewSlide(i) { reviewIndex = i; updateReviewPos(true); startReviewTimer(); }
+    function toggleReviewPause(pause) {
+      reviewPaused = pause;
       const bar = document.getElementById("reviewProgressFill");
-      if (bar) bar.classList.add("paused");
-    }
-
-    function resumeReviewSlider() {
-      reviewPaused = false;
-      const bar = document.getElementById("reviewProgressFill");
-      if (bar) bar.classList.remove("paused");
+      if (bar) bar.classList.toggle("paused", pause);
     }
 
     // =========================================================================
-    // 7. SCROLL PROGRESS, REVEAL, DRAWER & MODALS
+    // 6. APPLY CONFIG & SYNC SUPABASE + LIVE RATES
+    // =========================================================================
+    function applyHomeConfig(cfg) {
+      HOME_CONFIG = cfg;
+      loadSmartBrandLogo(cfg.brand && cfg.brand.logoUrl);
+
+      document.getElementById("heroEyebrow").textContent = cfg.hero.eyebrow || "";
+      document.getElementById("heroHeadline").innerHTML = `${escapeHtml(cfg.hero.headlineLine1)}<br />${escapeHtml(cfg.hero.headlineLine2)}`;
+      document.getElementById("heroCtaText").textContent = cfg.hero.ctaText || "Explore Collection";
+      document.getElementById("heroCtaBtn").href = safeUrl(cfg.hero.ctaHref, "#sec-collections");
+      loadSmartImage(document.getElementById("heroBannerImg"), [
+        !isDefaultUnsplash(cfg.hero.image) ? cfg.hero.image : "",
+        LOCAL_IMAGE_PATHS.heroBanner,
+        cfg.hero.image || PREVIEW_FALLBACK_IMAGES.heroBanner
+      ]);
+
+      document.getElementById("collectionsHeading").textContent = cfg.collections.heading;
+      document.getElementById("collectionsSubtitle").textContent = cfg.collections.subtitle;
+      renderCollections();
+
+      document.getElementById("aboutEyebrow").textContent = cfg.about.eyebrow;
+      document.getElementById("aboutHeading").textContent = cfg.about.heading;
+      document.getElementById("aboutPara1").textContent = cfg.about.para1;
+      document.getElementById("aboutBadgeText").textContent = cfg.about.badgeText;
+      loadSmartImage(document.getElementById("showroomPhotoImg"), [
+        !isDefaultUnsplash(cfg.about.image) ? cfg.about.image : "",
+        LOCAL_IMAGE_PATHS.showroomPhoto,
+        cfg.about.image || PREVIEW_FALLBACK_IMAGES.showroomPhoto
+      ]);
+      renderAboutAndWhy();
+
+      document.getElementById("reviewsHeading").textContent = cfg.reviews.heading;
+      document.getElementById("googleRatingScore").textContent = cfg.reviews.score;
+      document.getElementById("googleRatingCount").textContent = cfg.reviews.countLabel;
+      const gUrl = cfg.reviews.googleUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cfg.showroom.mapQuery)}`;
+      document.getElementById("googleReadReviewsBtn").href = gUrl;
+      renderGoogleReviews();
+
+      const s = cfg.showroom;
+      const cleanPhone = String(s.phone || "7972131775").replace(/\s+/g, "");
+      const waGeneral = buildWaLink("Hello New Baviskar Jewellers, mujhe jewellery aur aaj ke live rates ki jankari chahiye.");
+      document.getElementById("headerWhatsappBtn").href = waGeneral;
+      document.getElementById("mobileHeaderWhatsappBtn").href = waGeneral;
+      document.getElementById("drawerWhatsappBtn").href = waGeneral;
+      document.getElementById("drawerCallBtn").href = `tel:${cleanPhone}`;
+      document.getElementById("footerWhatsappIcon").href = waGeneral;
+
+      document.getElementById("showroomBrandTitle").textContent = s.name;
+      document.getElementById("showroomAddressText").textContent = s.address;
+      document.getElementById("showroomTimingsText").textContent = s.timings;
+      document.getElementById("showroomPhoneLink").textContent = s.phone;
+      document.getElementById("showroomPhoneLink").href = `tel:${cleanPhone}`;
+      document.getElementById("showroomCallBtn").href = `tel:${cleanPhone}`;
+      document.getElementById("showroomWhatsappBtn").href = buildWaLink("Hello New Baviskar Jewellers, mujhe showroom visit ke baare mein puchna hai.");
+
+      const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(s.mapQuery)}&output=embed`;
+      const mapEl = document.getElementById("showroomMapIframe");
+      if (mapEl && mapEl.dataset.lastSrc !== mapUrl) { mapEl.src = mapUrl; mapEl.dataset.lastSrc = mapUrl; }
+
+      document.getElementById("footerBrandDesc").textContent = cfg.footer.description;
+      document.getElementById("footerTimingsText").textContent = `Open: ${s.timings}`;
+      document.getElementById("footerHelplineLink").textContent = s.phone;
+      document.getElementById("footerHelplineLink").href = `tel:${cleanPhone}`;
+      document.getElementById("footerCopyrightText").textContent = cfg.footer.copyright;
+
+      renderMarquee();
+      renderRates();
+    }
+
+    async function bootSite() {
+      applyHomeConfig(HOME_CONFIG);
+
+      // 1. Fetch Live India Rates immediately
+      try {
+        CACHED_SETTINGS = await API.fetchSettings();
+        if (CACHED_SETTINGS.homepage_config) {
+          const parsed = JSON.parse(CACHED_SETTINGS.homepage_config);
+          HOME_CONFIG = { ...HOME_CONFIG, ...parsed };
+        }
+        if (CACHED_SETTINGS.hero_image && !isDefaultUnsplash(CACHED_SETTINGS.hero_image)) HOME_CONFIG.hero.image = CACHED_SETTINGS.hero_image;
+        if (CACHED_SETTINGS.showroom_image && !isDefaultUnsplash(CACHED_SETTINGS.showroom_image)) HOME_CONFIG.about.image = CACHED_SETTINGS.showroom_image;
+        if (CACHED_SETTINGS.gold_cover && !isDefaultUnsplash(CACHED_SETTINGS.gold_cover)) HOME_CONFIG.collections.items[0].image = CACHED_SETTINGS.gold_cover;
+        if (CACHED_SETTINGS.silver_cover && !isDefaultUnsplash(CACHED_SETTINGS.silver_cover)) HOME_CONFIG.collections.items[1].image = CACHED_SETTINGS.silver_cover;
+      } catch (e) {}
+
+      CURRENT_RATES = await fetchLiveIndiaRates(CACHED_SETTINGS);
+      applyHomeConfig(HOME_CONFIG);
+
+      // Auto-refresh live rates every 15 minutes
+      setInterval(async () => {
+        CURRENT_RATES = await fetchLiveIndiaRates(CACHED_SETTINGS);
+        renderMarquee();
+        renderRates();
+      }, 15 * 60 * 1000);
+    }
+
+    // =========================================================================
+    // 7. SCROLL REVEAL, DRAWER & MODALS
     // =========================================================================
     window.addEventListener("scroll", () => {
       const h = document.documentElement.scrollHeight - window.innerHeight;
       document.getElementById("scrollProgressBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
     }, { passive: true });
 
-    function initScrollReveal() {
-      const obs = new IntersectionObserver((entries, observer) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            observer.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
-    }
+    const revealObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
 
     function openMobileDrawer() {
-      const wrap = document.getElementById("mobileDrawerWrap");
-      wrap.classList.remove("hidden");
+      const w = document.getElementById("mobileDrawerWrap");
+      w.classList.remove("hidden");
       requestAnimationFrame(() => {
         document.getElementById("drawerBackdrop").classList.remove("opacity-0");
         document.getElementById("drawerPanel").classList.remove("translate-x-full");
       });
     }
-
     function closeMobileDrawer() {
       document.getElementById("drawerBackdrop").classList.add("opacity-0");
       document.getElementById("drawerPanel").classList.add("translate-x-full");
-      setTimeout(() => document.getElementById("mobileDrawerWrap").classList.add("hidden"), 280);
+      setTimeout(() => document.getElementById("mobileDrawerWrap").classList.add("hidden"), 260);
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    function openQuickView(id) {
-      const item = SITE_DATA.arrivals.find((p) => p.id === id);
-      if (!item) return;
-      document.getElementById("qvImage").src = item.image;
-      document.getElementById("qvImage").alt = item.title;
-      document.getElementById("qvPurity").textContent = item.purity;
-      document.getElementById("qvTitle").textContent = item.title;
-      document.getElementById("qvWeight").textContent = item.weight;
-      document.getElementById("qvDesc").textContent = item.description;
-      document.getElementById("qvWhatsappBtn").href = buildWhatsAppUrl(
-        `Hello New Baviskar Jewellers, mujhe "${item.title}" (${item.purity}, ${item.weight}) ki price aur availability chahiye.`
-      );
-      openModal("quickViewModal");
-    }
-
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function openPolicyModal(key) {
-      const pol = SITE_DATA.policies[key];
-      if (!pol) return;
-      document.getElementById("policyTitle").textContent = pol.title;
-      document.getElementById("policyBody").textContent = pol.body;
+      const p = (HOME_CONFIG.policies || DEFAULT_HOME_CONFIG.policies)[key];
+      if (!p) return;
+      document.getElementById("policyTitle").textContent = p.title;
+      document.getElementById("policyBody").textContent = p.body;
       openModal("policyModal");
     }
 
@@ -2121,25 +1607,18 @@
       const phone = document.getElementById("visitPhone").value.trim();
       const date = document.getElementById("visitDate").value;
       const slot = document.getElementById("visitSlot").value;
-      const msg = `Hello New Baviskar Jewellers, mera naam ${name} (${phone}) hai. Mujhe ${date} (${slot}) ko "${mode}" book karna hai.`;
-      window.open(buildWhatsAppUrl(msg), "_blank", "noopener,noreferrer");
+      window.open(buildWaLink(`Hello New Baviskar Jewellers, mera naam ${name} (${phone}) hai. Mujhe ${date} (${slot}) ko "${mode}" book karna hai.`), "_blank", "noopener,noreferrer");
       closeModal("visitModal");
     }
 
-    ["ratesModal", "quickViewModal", "visitModal", "policyModal"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", (e) => {
-        if (e.target.id === id) closeModal(id);
-      });
+    ["ratesModal", "visitModal", "policyModal"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => { if (e.target.id === id) closeModal(id); });
     });
-
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        ["ratesModal", "quickViewModal", "visitModal", "policyModal"].forEach(closeModal);
-        closeMobileDrawer();
-      }
+      if (e.key === "Escape") { ["ratesModal", "visitModal", "policyModal"].forEach(closeModal); closeMobileDrawer(); }
     });
 
-    initSite();
+    bootSite();
   </script>
 </body>
 </html>
