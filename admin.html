@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Master Admin Panel | New Baviskar Jewellers</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Supabase JS v2 CDN & Central Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+
+  <style>
+    :root {
+      --maroon-deepest: #260409;
+      --maroon-dark: #38070F;
+      --maroon-primary: #4A0D16;
+      --maroon-glow: #5C131F;
+      --cream-canvas: #FAF3E8;
+      --silk-surface: #FFFDF8;
+      --gold-light: #F6E4B2;
+      --gold-champagne: #E5C573;
+      --gold-antique: #C59B38;
+      --text-espresso: #2B080D;
+      --text-muted: #683A42;
+    }
+
+    body {
+      background-color: var(--cream-canvas);
+      color: var(--text-espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .soft-card {
+      background-color: var(--silk-surface);
+      border: 1px solid rgba(229, 197, 115, 0.5);
+      box-shadow:
+        0 14px 32px -10px rgba(56, 7, 15, 0.12),
+        0 4px 14px -6px rgba(197, 155, 56, 0.14);
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #F6E4B2 0%, #E5C573 48%, #C59B38 100%);
+      color: #2B080D;
+      border: 1px solid #FFF2CC;
+      box-shadow: 0 8px 18px -6px rgba(56, 7, 15, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-gold:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-maroon {
+      background: linear-gradient(135deg, #4A0D16 0%, #38070F 100%);
+      color: #F6E4B2;
+      border: 1px solid rgba(229, 197, 115, 0.55);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-maroon:hover:not(:disabled) {
+      background: linear-gradient(135deg, #5C131F 0%, #4A0D16 100%);
+      transform: translateY(-1px);
+    }
+
+    .admin-input {
+      width: 100%;
+      background-color: #FFFDF8;
+      border: 1px solid rgba(197, 155, 56, 0.55);
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.875rem;
+      color: #2B080D;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .admin-input:focus {
+      outline: none;
+      border-color: #4A0D16;
+      box-shadow: 0 0 0 3px rgba(229, 197, 115, 0.35);
+    }
+
+    .tab-btn {
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4A0D16 0%, #38070F 100%);
+      color: #F6E4B2;
+      border-color: #E5C573;
+      box-shadow: 0 8px 18px -8px rgba(56, 7, 15, 0.45);
+    }
+
+    .upload-zone {
+      border: 1.5px dashed rgba(197, 155, 56, 0.75);
+      background: rgba(250, 243, 232, 0.55);
+      transition: all 0.2s ease;
+    }
+
+    .upload-zone:hover,
+    .upload-zone.dragover {
+      border-color: #4A0D16;
+      background: rgba(246, 228, 178, 0.25);
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 9999px;
+      display: inline-block;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================================
+       TOAST NOTIFICATION CONTAINER
+       ========================================================================= -->
+  <div id="toastWrap" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
+
+  <!-- =========================================================================
+       CONFIG WARNING BANNER (ONLY SHOWN IF config.js KEYS ARE MISSING)
+       ========================================================================= -->
+  <div id="configWarning" class="hidden bg-amber-950 text-amber-100 border-b border-amber-400/50 px-4 py-3 text-center text-xs sm:text-sm">
+    <strong>Setup Incomplete:</strong> Please paste your Supabase Project URL and Anon Key inside <code class="bg-black/40 px-1.5 py-0.5 rounded">config.js</code> on GitHub before logging in.
+  </div>
+
+  <!-- =========================================================================
+       VIEW 1: SECURE LOGIN SCREEN
+       ========================================================================= -->
+  <section id="loginView" class="flex-1 flex items-center justify-center p-4 bg-[radial-gradient(circle_at_top,_#5C131F_0%,_#38070F_52%,_#260409_100%)]">
+    <div class="w-full max-w-md bg-[#FFFDF8] border-2 border-[#E5C573] rounded-3xl p-6 sm:p-8 shadow-[0_28px_70px_rgba(0,0,0,0.6)]">
+      <!-- Brand Crest -->
+      <div class="text-center mb-6">
+        <div class="w-16 h-16 mx-auto mb-3">
+          <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Crest">
+            <defs>
+              <linearGradient id="admGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F6E4B2" />
+                <stop offset="50%" stop-color="#E5C573" />
+                <stop offset="100%" stop-color="#C59B38" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="55" fill="#38070F" stroke="url(#admGold)" stroke-width="3" />
+            <circle cx="60" cy="60" r="47" fill="none" stroke="url(#admGold)" stroke-width="1" stroke-dasharray="2.5 3" />
+            <text x="60" y="72" text-anchor="middle" fill="url(#admGold)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="34">NBJ</text>
+          </svg>
+        </div>
+
+        <p class="text-[10.5px] uppercase tracking-[0.22em] text-[#C59B38] font-bold">New Baviskar Jewellers</p>
+        <h1 class="font-serif-display text-2xl sm:text-[26px] font-bold text-[#2B080D] mt-0.5">Master Admin Panel</h1>
+        <p class="text-xs text-[#683A42] mt-1">Authorized Showroom Administrator Only</p>
+      </div>
+
+      <!-- Security Status Pill -->
+      <div class="mb-5 flex items-center justify-center gap-2 bg-[#FAF3E8] border border-[#E5C573]/60 rounded-xl py-2 px-3 text-[11.5px] text-[#4A0D16] font-medium">
+        <svg class="w-4 h-4 text-[#C59B38] flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <span>Supabase Auth + Row-Level Security Active</span>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label for="loginEmail" class="block text-xs font-semibold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+            Admin Email
+          </label>
+          <input
+            id="loginEmail"
+            type="email"
+            required
+            autocomplete="username"
+            placeholder="admin@newbaviskarjewellers.com"
+            class="admin-input"
+          />
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs font-semibold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input
+              id="loginPassword"
+              type="password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter strong admin password"
+              class="admin-input pr-16"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility()"
+              id="togglePwdBtn"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#4A0D16] bg-[#FAF3E8] border border-[#E5C573]/60 px-2.5 py-1 rounded-md hover:bg-[#F6E4B2]/40"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <p id="loginError" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <button id="loginSubmitBtn" type="submit" class="btn-gold w-full py-3 rounded-xl font-bold text-sm tracking-wide flex items-center justify-center gap-2">
+          <span>Sign In Securely</span>
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="mt-6 pt-4 border-t border-[#E5C573]/35 flex items-center justify-between text-xs text-[#683A42]">
+        <a href="index.html" class="hover:text-[#4A0D16] font-semibold">← Back to Website</a>
+        <span>Auto-logout: 30m idle</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 2: AUTHENTICATED MASTER DASHBOARD
+       ========================================================================= -->
+  <div id="dashboardView" class="hidden flex-1 flex flex-col">
+
+    <!-- Top Executive Admin Navbar -->
+    <header class="sticky top-0 z-30 bg-[#38070F] text-[#FFF9EE] border-b border-[#E5C573]/40 shadow-lg">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-[#260409] border border-[#E5C573] flex items-center justify-center font-serif-display font-bold text-[#E5C573] text-sm">
+            NBJ
+          </div>
+          <div class="leading-tight">
+            <h1 class="font-serif-display text-base sm:text-lg font-bold text-[#F6E4B2]">Master Admin Panel</h1>
+            <p id="adminEmailLabel" class="text-[11px] text-[#FAF3E8]/75 truncate max-w-[160px] sm:max-w-xs">Logged in</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a
+            href="index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg border border-[#E5C573]/50 text-[#F6E4B2] hover:bg-[#5C131F] text-xs font-semibold transition-colors"
+          >
+            View Site ↗
+          </a>
+          <button
+            type="button"
+            onclick="handleLogout()"
+            class="px-3 py-1.5 rounded-lg bg-red-950/80 border border-red-400/40 text-red-200 hover:bg-red-900 text-xs font-semibold transition-colors"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+      <!-- Quick Overview Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="soft-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-[#683A42] font-semibold">Total Products</p>
+          <p id="statTotalProducts" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2B080D] mt-1">0</p>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-[#C59B38] font-semibold">Gold Jewellery</p>
+          <p id="statGoldProducts" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#4A0D16] mt-1">0</p>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-slate-600 font-semibold">Silver Jewellery</p>
+          <p id="statSilverProducts" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2B080D] mt-1">0</p>
+        </div>
+        <div class="soft-card rounded-2xl p-4">
+          <p class="text-[11px] uppercase tracking-wider text-[#683A42] font-semibold">Categories</p>
+          <p id="statTotalCategories" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#4A0D16] mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- 4-Tab Navigation Bar -->
+      <div class="flex flex-wrap gap-2 mb-6">
+        <button type="button" data-tab="products" onclick="switchTab('products')" class="tab-btn active px-4 py-2.5 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-sm font-bold">
+          1. Products
+        </button>
+        <button type="button" data-tab="categories" onclick="switchTab('categories')" class="tab-btn px-4 py-2.5 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-sm font-bold">
+          2. Categories
+        </button>
+        <button type="button" data-tab="banners" onclick="switchTab('banners')" class="tab-btn px-4 py-2.5 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-sm font-bold">
+          3. Homepage Banners
+        </button>
+        <button type="button" data-tab="rates" onclick="switchTab('rates')" class="tab-btn px-4 py-2.5 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-sm font-bold">
+          4. Live Rates
+        </button>
+      </div>
+
+      <!-- =====================================================================
+           TAB 1: PRODUCTS (ADD, REPLACE PHOTO, DELETE — NO PRICE FIELD)
+           ===================================================================== -->
+      <section id="tab-products" class="tab-panel space-y-6">
+
+        <!-- Add Product Form -->
+        <div class="soft-card rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div>
+              <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-[#2B080D]">Add New Jewellery Product</h2>
+              <p class="text-xs text-[#683A42] mt-0.5">No prices are shown on the website — customers enquire directly on WhatsApp.</p>
+            </div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FAF3E8] border border-[#E5C573]/60 text-[#4A0D16]">
+              Auto-syncs to Gold / Silver Pages
+            </span>
+          </div>
+
+          <form id="addProductForm" onsubmit="handleAddProduct(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Left Fields -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="prodMetal" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+                    Metal Type *
+                  </label>
+                  <select id="prodMetal" required onchange="populateProductCategoryDropdown()" class="admin-input">
+                    <option value="gold">Gold Jewellery</option>
+                    <option value="silver">Silver Jewellery</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="prodCategory" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+                    Category *
+                  </label>
+                  <select id="prodCategory" required class="admin-input">
+                    <option value="">Select category</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="prodName" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+                    Product Title *
+                  </label>
+                  <input id="prodName" type="text" required maxlength="100" placeholder="e.g., Royal Kundan Bridal Choker" class="admin-input" />
+                </div>
+
+                <div>
+                  <label for="prodPurity" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+                    Purity / Badge (Optional)
+                  </label>
+                  <input id="prodPurity" type="text" maxlength="40" placeholder="e.g., 22K BIS 916 HUID" class="admin-input" />
+                </div>
+              </div>
+
+              <div>
+                <label for="prodDesc" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+                  Short Details / Approx Weight (Optional)
+                </label>
+                <textarea id="prodDesc" rows="3" maxlength="300" placeholder="e.g., Handcrafted antique bridal necklace with ruby accents. Approx 35g." class="admin-input"></textarea>
+              </div>
+            </div>
+
+            <!-- Right Image Upload Box -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">
+                  Jewellery Photo * (JPG / PNG / WebP, max 5MB)
+                </label>
+                <label id="prodUploadZone" for="prodImage" class="upload-zone rounded-2xl p-4 flex flex-col items-center justify-center text-center cursor-pointer min-h-[195px] relative overflow-hidden">
+                  <input id="prodImage" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only" onchange="previewNewProductImage(event)" />
+
+                  <div id="prodPreviewPlaceholder" class="space-y-2">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-[#4A0D16] text-[#F6E4B2] flex items-center justify-center">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-[#2B080D]">Tap to Select Jewellery Photo</p>
+                    <p class="text-[11px] text-[#683A42]">Auto-optimized for fast mobile loading</p>
+                  </div>
+
+                  <img id="prodPreviewImg" src="" alt="Preview" class="hidden w-full h-44 object-cover rounded-xl" />
+                </label>
+              </div>
+
+              <button id="addProdBtn" type="submit" class="btn-gold w-full mt-4 py-3 rounded-xl font-bold text-sm tracking-wide flex items-center justify-center gap-2">
+                <span>Upload &amp; Add Product</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Products List -->
+        <div class="soft-card rounded-3xl p-5 sm:p-7">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+            <h2 class="font-serif-display text-xl font-bold text-[#2B080D]">Manage Live Products</h2>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="prodSearch"
+                type="search"
+                oninput="renderProductsList()"
+                placeholder="Search product..."
+                class="admin-input !w-44 sm:!w-52 !py-1.5 !text-xs"
+              />
+              <select id="prodListFilter" onchange="renderProductsList()" class="admin-input !w-auto !py-1.5 !text-xs">
+                <option value="all">All Metals</option>
+                <option value="gold">Gold Only</option>
+                <option value="silver">Silver Only</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="productsListGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 2: CATEGORIES (ADD / DELETE UNLIMITED GOLD & SILVER CATEGORIES)
+           ===================================================================== -->
+      <section id="tab-categories" class="tab-panel hidden space-y-6">
+        <div class="soft-card rounded-3xl p-5 sm:p-7">
+          <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-[#2B080D] mb-1">Add New Category</h2>
+          <p class="text-xs text-[#683A42] mb-5">Nayi category add karte hi Gold ya Silver page par uska filter button apne aap ban jayega.</p>
+
+          <form id="addCategoryForm" onsubmit="handleAddCategory(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-3">
+              <label for="catMetal" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Metal *</label>
+              <select id="catMetal" required class="admin-input">
+                <option value="gold">Gold Jewellery</option>
+                <option value="silver">Silver Jewellery</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-5">
+              <label for="catName" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Category Name *</label>
+              <input id="catName" type="text" required maxlength="50" placeholder="e.g., Bridal Sets, Mangalsutra, Coins" class="admin-input" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="catSort" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Order</label>
+              <input id="catSort" type="number" min="0" value="1" class="admin-input" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <button id="addCatBtn" type="submit" class="btn-gold w-full py-2.5 rounded-xl font-bold text-sm">
+                + Add
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="soft-card rounded-3xl p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#4A0D16] mb-4 flex items-center justify-between">
+              <span>Gold Categories</span>
+              <span id="goldCatCount" class="text-xs font-sans bg-[#FAF3E8] border border-[#E5C573] px-2.5 py-0.5 rounded-full">0</span>
+            </h3>
+            <div id="goldCategoriesList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="soft-card rounded-3xl p-5 sm:p-6">
+            <h3 class="font-serif-display text-lg font-bold text-[#2B080D] mb-4 flex items-center justify-between">
+              <span>Silver Categories</span>
+              <span id="silverCatCount" class="text-xs font-sans bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">0</span>
+            </h3>
+            <div id="silverCategoriesList" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 3: HOMEPAGE BANNERS (REPLACE WEBSITE PHOTOS DIRECTLY)
+           ===================================================================== -->
+      <section id="tab-banners" class="tab-panel hidden">
+        <div class="soft-card rounded-3xl p-5 sm:p-7">
+          <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-[#2B080D] mb-1">Homepage &amp; Showroom Photos</h2>
+          <p class="text-xs text-[#683A42] mb-6">Yahan se Hero Banner, Gold Card, Silver Card aur Showroom ki photo kabhi bhi replace kar sakte hain — bina GitHub khole.</p>
+
+          <div id="bannersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 4: LIVE GOLD & SILVER RATES CONTROL
+           ===================================================================== -->
+      <section id="tab-rates" class="tab-panel hidden">
+        <div class="soft-card rounded-3xl p-5 sm:p-7 max-w-2xl">
+          <h2 class="font-serif-display text-xl sm:text-2xl font-bold text-[#2B080D] mb-1">Today&apos;s Gold &amp; Silver Rates</h2>
+          <p class="text-xs text-[#683A42] mb-6">Ye rates Home Page aur Live Rates Page par turant update ho jate hain.</p>
+
+          <form id="ratesForm" onsubmit="handleSaveRates(event)" class="space-y-4">
+            <div>
+              <label for="rateMode" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Rate Display Mode</label>
+              <select id="rateMode" class="admin-input">
+                <option value="auto">Auto Live API (Falls back to below Showroom Rates if API not set)</option>
+                <option value="manual">Manual Showroom Rates Only (Always show rates entered below)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="rate24k" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">24K Gold (995) — Per 10g (₹) *</label>
+                <input id="rate24k" type="number" required min="1000" step="1" class="admin-input" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label for="rate22k" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16]">22K Gold (916) — Per 10g (₹) *</label>
+                  <button type="button" onclick="autoCalcKaratRates()" class="text-[10.5px] font-bold text-[#C59B38] hover:text-[#4A0D16] underline">
+                    Auto-calc from 24K
+                  </button>
+                </div>
+                <input id="rate22k" type="number" required min="1000" step="1" class="admin-input" />
+              </div>
+
+              <div>
+                <label for="rate18k" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">18K Gold — Per 10g (₹) *</label>
+                <input id="rate18k" type="number" required min="1000" step="1" class="admin-input" />
+              </div>
+
+              <div>
+                <label for="rateSilver" class="block text-xs font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">999 Pure Silver — Per 1 Kg (₹) *</label>
+                <input id="rateSilver" type="number" required min="1000" step="1" class="admin-input" />
+              </div>
+            </div>
+
+            <button id="saveRatesBtn" type="submit" class="btn-gold px-6 py-3 rounded-xl font-bold text-sm">
+              Save &amp; Publish Rates
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       CONFIRMATION MODAL (DELETE SAFETY)
+       ========================================================================= -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF8] border-2 border-[#E5C573] rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 id="confirmTitle" class="font-serif-display text-xl font-bold text-[#2B080D]">Confirm Delete</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-[#683A42] mt-2 leading-relaxed"></p>
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-[#E5C573]/70 text-xs font-bold text-[#4A0D16] hover:bg-[#FAF3E8]">
+          Cancel
+        </button>
+        <button id="confirmActionBtn" type="button" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold">
+          Yes, Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input used for replacing an existing product's image -->
+  <input id="replaceProductPhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleReplaceProductPhotoSelected(event)" />
+
+  <script>
+    // =========================================================================
+    // STATE & CONSTANTS
+    // =========================================================================
+    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5MB
+    const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
+    const IDLE_LOGOUT_MS = 30 * 60 * 1000; // 30 minutes
+
+    let sb = null;
+    let currentUser = null;
+    let categoriesData = [];
+    let productsData = [];
+    let settingsData = {};
+    let replacingProductId = null;
+    let confirmCallback = null;
+
+    // Brute-force login cooldown state
+    let failedAttempts = 0;
+    let lockedUntil = 0;
+    let idleTimer = null;
+
+    const BANNER_META = [
+      { key: "hero_image", title: "Hero Banner Photo", desc: "Top main jewellery photo on Home Page" },
+      { key: "gold_cover", title: "Gold Collection Cover", desc: "Gold Jewellery card photo on Home Page" },
+      { key: "silver_cover", title: "Silver Collection Cover", desc: "Silver Jewellery card photo on Home Page" },
+      { key: "showroom_image", title: "Showroom Photo", desc: "About Showroom section photo" }
+    ];
+
+    // =========================================================================
+    // HELPERS: ESCAPE HTML, TOASTS, IMAGE COMPRESSION
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message, type = "success") {
+      const wrap = document.getElementById("toastWrap");
+      const el = document.createElement("div");
+      const colors =
+        type === "error"
+          ? "bg-red-950 border-red-400/70 text-red-100"
+          : "bg-[#38070F] border-[#E5C573] text-[#FFF9EE]";
+      el.className = `pointer-events-auto border ${colors} px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium transition-all duration-300`;
+      el.textContent = message;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(8px)";
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function validateImageFile(file) {
+      if (!file) return "Please select an image file.";
+      if (!ALLOWED_TYPES.includes(file.type)) {
+        return "Only JPG, PNG, or WebP images are allowed.";
+      }
+      if (file.size > MAX_FILE_BYTES) {
+        return "Image size must be under 5 MB.";
+      }
+      return null;
+    }
+
+    // Optimize large phone camera images cleanly to max 1400px JPEG for fast site speed
+    async function optimizeImageFile(file) {
+      try {
+        const bitmap = await createImageBitmap(file);
+        const maxDim = 1400;
+        let { width, height } = bitmap;
+        if (width <= maxDim && height <= maxDim && file.size < 650 * 1024) {
+          bitmap.close();
+          return file;
+        }
+        const scale = Math.min(1, maxDim / Math.max(width, height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(width * scale);
+        canvas.height = Math.round(height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+
+        const blob = await new Promise((resolve) =>
+          canvas.toBlob(resolve, "image/jpeg", 0.86)
+        );
+        if (!blob) return file;
+        return new File([blob], file.name.replace(/\.\w+$/, ".jpg"), {
+          type: "image/jpeg"
+        });
+      } catch (e) {
+        return file;
+      }
+    }
+
+    async function uploadToBucket(file, folder) {
+      const optimized = await optimizeImageFile(file);
+      const ext = optimized.type === "image/png" ? "png" : optimized.type === "image/webp" ? "webp" : "jpg";
+      const rand = Math.random().toString(36).slice(2, 9);
+      const path = `${folder}/${Date.now()}-${rand}.${ext}`;
+      const bucket = window.NBJ_CONFIG.STORAGE_BUCKET;
+
+      const { error } = await sb.storage.from(bucket).upload(path, optimized, {
+        cacheControl: "31536000",
+        upsert: false,
+        contentType: optimized.type
+      });
+
+      if (error) throw error;
+
+      const { data } = sb.storage.from(bucket).getPublicUrl(path);
+      return { path, publicUrl: data.publicUrl };
+    }
+
+    function extractBucketPathFromUrl(url) {
+      const bucket = window.NBJ_CONFIG.STORAGE_BUCKET;
+      const marker = `/storage/v1/object/public/${bucket}/`;
+      const idx = (url || "").indexOf(marker);
+      if (idx === -1) return null;
+      return decodeURIComponent(url.slice(idx + marker.length));
+    }
+
+    async function removeFromBucket(path) {
+      if (!path) return;
+      try {
+        await sb.storage.from(window.NBJ_CONFIG.STORAGE_BUCKET).remove([path]);
+      } catch (e) {
+        console.warn("Storage cleanup note:", e);
+      }
+    }
+
+    // =========================================================================
+    // AUTHENTICATION & IDLE TIMEOUT SECURITY
+    // =========================================================================
+    function togglePasswordVisibility() {
+      const input = document.getElementById("loginPassword");
+      const btn = document.getElementById("togglePwdBtn");
+      const isHidden = input.type === "password";
+      input.type = isHidden ? "text" : "password";
+      btn.textContent = isHidden ? "Hide" : "Show";
+    }
+
+    function resetIdleTimer() {
+      if (!currentUser) return;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => {
+        showToast("Logged out automatically after 30 min inactivity.", "error");
+        handleLogout();
+      }, IDLE_LOGOUT_MS);
+    }
+
+    ["click", "keydown", "mousemove", "touchstart"].forEach((evt) => {
+      window.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
+
+    async function initAdmin() {
+      if (!window.NBJ_API || !window.NBJ_API.isConfigured()) {
+        document.getElementById("configWarning").classList.remove("hidden");
+        return;
+      }
+
+      sb = window.NBJ_API.getClient();
+      const { data } = await sb.auth.getSession();
+      if (data && data.session && data.session.user) {
+        enterDashboard(data.session.user);
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("loginError");
+      errBox.classList.add("hidden");
+
+      if (!sb) {
+        errBox.textContent = "Supabase is not configured in config.js yet.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const now = Date.now();
+      if (now < lockedUntil) {
+        const secs = Math.ceil((lockedUntil - now) / 1000);
+        errBox.textContent = `Too many failed attempts. Please wait ${secs} seconds.`;
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Verifying...</span>`;
+
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+
+        failedAttempts = 0;
+        document.getElementById("loginPassword").value = "";
+        enterDashboard(data.user);
+      } catch (err) {
+        failedAttempts += 1;
+        if (failedAttempts >= 5) {
+          lockedUntil = Date.now() + 60 * 1000;
+          failedAttempts = 0;
+          errBox.textContent = "5 failed logins detected. Login locked for 60 seconds.";
+        } else {
+          errBox.textContent = "Invalid email or password. Please check and try again.";
+        }
+        errBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Sign In Securely</span><span>→</span>`;
+      }
+    }
+
+    async function handleLogout() {
+      clearTimeout(idleTimer);
+      currentUser = null;
+      if (sb) {
+        await sb.auth.signOut();
+      }
+      document.getElementById("dashboardView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    async function enterDashboard(user) {
+      currentUser = user;
+      document.getElementById("adminEmailLabel").textContent = user.email;
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("dashboardView").classList.remove("hidden");
+      resetIdleTimer();
+      await loadAllData();
+    }
+
+    // =========================================================================
+    // LOAD DATA FROM SUPABASE
+    // =========================================================================
+    async function loadAllData() {
+      try {
+        const [catRes, prodRes, setRes] = await Promise.all([
+          sb.from("categories").select("*").order("sort_order", { ascending: true }).order("name", { ascending: true }),
+          sb.from("products").select("*").order("created_at", { ascending: false }),
+          sb.from("site_settings").select("key, value")
+        ]);
+
+        if (catRes.error) throw catRes.error;
+        if (prodRes.error) throw prodRes.error;
+        if (setRes.error) throw setRes.error;
+
+        categoriesData = catRes.data || [];
+        productsData = prodRes.data || [];
+        settingsData = { ...window.NBJ_CONFIG.DEFAULT_SETTINGS };
+        (setRes.data || []).forEach((row) => {
+          settingsData[row.key] = row.value;
+        });
+
+        updateStats();
+        populateProductCategoryDropdown();
+        renderProductsList();
+        renderCategoriesLists();
+        renderBannersGrid();
+        populateRatesForm();
+      } catch (err) {
+        showToast("Could not load database: " + err.message, "error");
+      }
+    }
+
+    function updateStats() {
+      const goldCount = productsData.filter((p) => p.metal === "gold").length;
+      const silverCount = productsData.filter((p) => p.metal === "silver").length;
+      document.getElementById("statTotalProducts").textContent = productsData.length;
+      document.getElementById("statGoldProducts").textContent = goldCount;
+      document.getElementById("statSilverProducts").textContent = silverCount;
+      document.getElementById("statTotalCategories").textContent = categoriesData.length;
+    }
+
+    // =========================================================================
+    // TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+    }
+
+    // =========================================================================
+    // TAB 1: PRODUCTS (ADD, REPLACE PHOTO, DELETE)
+    // =========================================================================
+    function populateProductCategoryDropdown() {
+      const metal = document.getElementById("prodMetal").value;
+      const select = document.getElementById("prodCategory");
+      const filtered = categoriesData.filter((c) => c.metal === metal);
+
+      if (filtered.length === 0) {
+        select.innerHTML = `<option value="">No ${metal} categories yet — add one in Categories tab</option>`;
+        return;
+      }
+
+      select.innerHTML = filtered
+        .map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`)
+        .join("");
+    }
+
+    function previewNewProductImage(e) {
+      const file = e.target.files[0];
+      const err = validateImageFile(file);
+      if (err) {
+        showToast(err, "error");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = document.getElementById("prodPreviewImg");
+        img.src = ev.target.result;
+        img.classList.remove("hidden");
+        document.getElementById("prodPreviewPlaceholder").classList.add("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function handleAddProduct(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("prodImage");
+      const file = fileInput.files[0];
+      const fileErr = validateImageFile(file);
+      if (fileErr) {
+        showToast(fileErr, "error");
+        return;
+      }
+
+      const metal = document.getElementById("prodMetal").value;
+      const category_id = document.getElementById("prodCategory").value || null;
+      const name = document.getElementById("prodName").value.trim();
+      const purity = document.getElementById("prodPurity").value.trim();
+      const description = document.getElementById("prodDesc").value.trim();
+
+      if (!category_id) {
+        showToast("Please create/select a category first.", "error");
+        return;
+      }
+
+      const btn = document.getElementById("addProdBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner"></span><span>Uploading Photo...</span>`;
+
+      let uploaded = null;
+      try {
+        uploaded = await uploadToBucket(file, `products/${metal}`);
+
+        const { error } = await sb.from("products").insert([
+          {
+            name,
+            metal,
+            category_id,
+            purity,
+            description,
+            image_url: uploaded.publicUrl,
+            image_path: uploaded.path
+          }
+        ]);
+
+        if (error) throw error;
+
+        document.getElementById("addProductForm").reset();
+        document.getElementById("prodPreviewImg").classList.add("hidden");
+        document.getElementById("prodPreviewPlaceholder").classList.remove("hidden");
+        populateProductCategoryDropdown();
+
+        showToast("Product uploaded and live on website!");
+        await loadAllData();
+      } catch (err) {
+        if (uploaded && uploaded.path) await removeFromBucket(uploaded.path);
+        showToast("Upload failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Upload &amp; Add Product</span>`;
+      }
+    }
+
+    function renderProductsList() {
+      const grid = document.getElementById("productsListGrid");
+      const q = (document.getElementById("prodSearch").value || "").trim().toLowerCase();
+      const filter = document.getElementById("prodListFilter").value;
+
+      const catMap = {};
+      categoriesData.forEach((c) => {
+        catMap[c.id] = c.name;
+      });
+
+      const list = productsData.filter((p) => {
+        const matchMetal = filter === "all" || p.metal === filter;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          (p.purity || "").toLowerCase().includes(q) ||
+          (catMap[p.category_id] || "").toLowerCase().includes(q);
+        return matchMetal && matchQuery;
+      });
+
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-10 text-sm text-[#683A42] bg-[#FAF3E8]/70 rounded-2xl border border-dashed border-[#E5C573]">
+            No products found. Upload your first Gold or Silver jewellery piece above!
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list
+        .map((p) => {
+          const catName = catMap[p.category_id] || "Uncategorized";
+          const metalBadge =
+            p.metal === "gold"
+              ? "bg-[#4A0D16] text-[#F6E4B2]"
+              : "bg-slate-800 text-slate-100";
+
+          return `
+            <article class="rounded-2xl overflow-hidden bg-[#FFFDF8] border border-[#E5C573]/55 shadow-sm flex flex-col">
+              <div class="relative aspect-[4/3] bg-[#38070F] overflow-hidden">
+                <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover" />
+                <span class="absolute top-2.5 left-2.5 ${metalBadge} text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
+                  ${escapeHtml(p.metal)}
+                </span>
+                ${
+                  p.purity
+                    ? `<span class="absolute top-2.5 right-2.5 bg-black/75 text-[#F6E4B2] border border-[#E5C573]/50 text-[10px] font-semibold px-2 py-0.5 rounded-full">${escapeHtml(p.purity)}</span>`
+                    : ""
+                }
+              </div>
+
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-[#C59B38]">${escapeHtml(catName)}</p>
+                  <h3 class="font-serif-display text-base font-bold text-[#2B080D] mt-0.5 leading-snug">${escapeHtml(p.name)}</h3>
+                  ${
+                    p.description
+                      ? `<p class="text-xs text-[#683A42] mt-1 line-clamp-2">${escapeHtml(p.description)}</p>`
+                      : ""
+                  }
+                </div>
+
+                <div class="mt-3.5 pt-2.5 border-t border-[#E5C573]/30 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="triggerReplaceProductPhoto('${p.id}')"
+                    class="flex-1 py-1.5 px-2.5 rounded-lg bg-[#FAF3E8] border border-[#E5C573] text-[#4A0D16] hover:bg-[#F6E4B2]/45 text-[11.5px] font-bold transition-colors"
+                  >
+                    Replace Photo
+                  </button>
+                  <button
+                    type="button"
+                    onclick="confirmDeleteProduct('${p.id}')"
+                    class="py-1.5 px-3 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-700 hover:text-white text-[11.5px] font-bold transition-colors"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function triggerReplaceProductPhoto(productId) {
+      replacingProductId = productId;
+      const input = document.getElementById("replaceProductPhotoInput");
+      input.value = "";
+      input.click();
+    }
+
+    async function handleReplaceProductPhotoSelected(e) {
+      const file = e.target.files[0];
+      const product = productsData.find((p) => p.id === replacingProductId);
+      if (!product || !file) return;
+
+      const fileErr = validateImageFile(file);
+      if (fileErr) {
+        showToast(fileErr, "error");
+        return;
+      }
+
+      showToast("Uploading replacement photo...");
+      let uploaded = null;
+      try {
+        uploaded = await uploadToBucket(file, `products/${product.metal}`);
+        const { error } = await sb
+          .from("products")
+          .update({ image_url: uploaded.publicUrl, image_path: uploaded.path })
+          .eq("id", product.id);
+
+        if (error) throw error;
+
+        // Clean up old storage photo so storage never fills up
+        if (product.image_path) {
+          await removeFromBucket(product.image_path);
+        }
+
+        showToast("Product photo replaced successfully!");
+        await loadAllData();
+      } catch (err) {
+        if (uploaded && uploaded.path) await removeFromBucket(uploaded.path);
+        showToast("Replace failed: " + err.message, "error");
+      } finally {
+        replacingProductId = null;
+      }
+    }
+
+    function confirmDeleteProduct(productId) {
+      const product = productsData.find((p) => p.id === productId);
+      if (!product) return;
+
+      openConfirmModal(
+        "Delete Product?",
+        `"${product.name}" aur iski photo permanently delete ho jayegi.`,
+        async () => {
+          try {
+            const { error } = await sb.from("products").delete().eq("id", product.id);
+            if (error) throw error;
+            if (product.image_path) {
+              await removeFromBucket(product.image_path);
+            }
+            showToast("Product & photo deleted!");
+            await loadAllData();
+          } catch (err) {
+            showToast("Delete failed: " + err.message, "error");
+          }
+        }
+      );
+    }
+
+    // =========================================================================
+    // TAB 2: CATEGORIES (ADD / DELETE)
+    // =========================================================================
+    async function handleAddCategory(e) {
+      e.preventDefault();
+      const metal = document.getElementById("catMetal").value;
+      const name = document.getElementById("catName").value.trim();
+      const sort_order = parseInt(document.getElementById("catSort").value, 10) || 1;
+      const btn = document.getElementById("addCatBtn");
+
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const { error } = await sb
+          .from("categories")
+          .insert([{ name, metal, sort_order }]);
+        if (error) throw error;
+
+        document.getElementById("catName").value = "";
+        showToast(`"${name}" category added!`);
+        await loadAllData();
+      } catch (err) {
+        showToast("Could not add category: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Add";
+      }
+    }
+
+    function renderCategoriesLists() {
+      const goldCats = categoriesData.filter((c) => c.metal === "gold");
+      const silverCats = categoriesData.filter((c) => c.metal === "silver");
+
+      document.getElementById("goldCatCount").textContent = goldCats.length;
+      document.getElementById("silverCatCount").textContent = silverCats.length;
+
+      const buildRows = (cats) => {
+        if (cats.length === 0) {
+          return `<p class="text-xs text-[#683A42] italic py-3">No categories yet.</p>`;
+        }
+        return cats
+          .map((c) => {
+            const count = productsData.filter((p) => p.category_id === c.id).length;
+            return `
+              <div class="flex items-center justify-between gap-3 bg-[#FAF3E8]/80 border border-[#E5C573]/50 rounded-xl px-3.5 py-2.5">
+                <div>
+                  <p class="font-semibold text-sm text-[#2B080D]">${escapeHtml(c.name)}</p>
+                  <p class="text-[11px] text-[#683A42]">${count} product${count === 1 ? "" : "s"} • Order ${c.sort_order}</p>
+                </div>
+                <button
+                  type="button"
+                  onclick="confirmDeleteCategory('${c.id}')"
+                  class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-700 hover:text-white text-xs font-bold transition-colors"
+                >
+                  Delete
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      };
+
+      document.getElementById("goldCategoriesList").innerHTML = buildRows(goldCats);
+      document.getElementById("silverCategoriesList").innerHTML = buildRows(silverCats);
+    }
+
+    function confirmDeleteCategory(catId) {
+      const cat = categoriesData.find((c) => c.id === catId);
+      if (!cat) return;
+
+      openConfirmModal(
+        "Delete Category?",
+        `"${cat.name}" category delete ho jayegi. Iske andar ke products safe rahenge (sirf uncategorized ho jayenge).`,
+        async () => {
+          try {
+            const { error } = await sb.from("categories").delete().eq("id", cat.id);
+            if (error) throw error;
+            showToast("Category deleted!");
+            await loadAllData();
+          } catch (err) {
+            showToast("Delete failed: " + err.message, "error");
+          }
+        }
+      );
+    }
+
+    // =========================================================================
+    // TAB 3: HOMEPAGE BANNERS (UPLOAD / REPLACE / RESET)
+    // =========================================================================
+    function renderBannersGrid() {
+      const grid = document.getElementById("bannersGrid");
+      grid.innerHTML = BANNER_META.map((b) => {
+        const imgUrl = settingsData[b.key] || window.NBJ_CONFIG.DEFAULT_SETTINGS[b.key];
+        return `
+          <div class="rounded-2xl overflow-hidden border border-[#E5C573]/60 bg-[#FAF3E8]/50 flex flex-col">
+            <div class="aspect-[16/9] bg-[#38070F] overflow-hidden">
+              <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(b.title)}" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="font-serif-display text-base font-bold text-[#2B080D]">${escapeHtml(b.title)}</h3>
+                <p class="text-xs text-[#683A42] mt-0.5">${escapeHtml(b.desc)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="btn-maroon flex-1 py-2 px-3 rounded-xl text-center text-xs font-bold cursor-pointer">
+                  <span>Upload New Photo</span>
+                  <input type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleBannerUpload(event, '${b.key}')" />
+                </label>
+                <button
+                  type="button"
+                  onclick="resetBannerDefault('${b.key}')"
+                  class="px-3 py-2 rounded-xl border border-[#E5C573]/70 text-[#4A0D16] hover:bg-[#FAF3E8] text-xs font-bold"
+                >
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function handleBannerUpload(e, key) {
+      const file = e.target.files[0];
+      const err = validateImageFile(file);
+      if (err) {
+        showToast(err, "error");
+        return;
+      }
+
+      showToast("Uploading new banner photo...");
+      const oldUrl = settingsData[key];
+      let uploaded = null;
+      try {
+        uploaded = await uploadToBucket(file, "banners");
+
+        const { error } = await sb.from("site_settings").upsert(
+          [{ key, value: uploaded.publicUrl, updated_at: new Date().toISOString() }],
+          { onConflict: "key" }
+        );
+        if (error) throw error;
+
+        const oldPath = extractBucketPathFromUrl(oldUrl);
+        if (oldPath) await removeFromBucket(oldPath);
+
+        showToast("Banner updated live on website!");
+        await loadAllData();
+      } catch (uploadErr) {
+        if (uploaded && uploaded.path) await removeFromBucket(uploaded.path);
+        showToast("Banner upload failed: " + uploadErr.message, "error");
+      }
+    }
+
+    async function resetBannerDefault(key) {
+      const defaultUrl = window.NBJ_CONFIG.DEFAULT_SETTINGS[key];
+      const oldPath = extractBucketPathFromUrl(settingsData[key]);
+      try {
+        const { error } = await sb.from("site_settings").upsert(
+          [{ key, value: defaultUrl, updated_at: new Date().toISOString() }],
+          { onConflict: "key" }
+        );
+        if (error) throw error;
+        if (oldPath) await removeFromBucket(oldPath);
+        showToast("Banner reset to default.");
+        await loadAllData();
+      } catch (err) {
+        showToast("Reset failed: " + err.message, "error");
+      }
+    }
+
+    // =========================================================================
+    // TAB 4: LIVE RATES CONTROL
+    // =========================================================================
+    function populateRatesForm() {
+      document.getElementById("rateMode").value = settingsData.rate_mode || "auto";
+      document.getElementById("rate24k").value = settingsData.rate_24k || "125649";
+      document.getElementById("rate22k").value = settingsData.rate_22k || "115178";
+      document.getElementById("rate18k").value = settingsData.rate_18k || "94237";
+      document.getElementById("rateSilver").value = settingsData.rate_silver || "112500";
+    }
+
+    function autoCalcKaratRates() {
+      const r24 = Number(document.getElementById("rate24k").value) || 0;
+      if (!r24) return;
+      document.getElementById("rate22k").value = Math.round(r24 * 0.916);
+      document.getElementById("rate18k").value = Math.round(r24 * 0.75);
+      showToast("22K (91.6%) & 18K (75%) calculated!");
+    }
+
+    async function handleSaveRates(e) {
+      e.preventDefault();
+      const btn = document.getElementById("saveRatesBtn");
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+
+      const now = new Date().toISOString();
+      const rows = [
+        { key: "rate_mode", value: document.getElementById("rateMode").value, updated_at: now },
+        { key: "rate_24k", value: String(Math.round(Number(document.getElementById("rate24k").value))), updated_at: now },
+        { key: "rate_22k", value: String(Math.round(Number(document.getElementById("rate22k").value))), updated_at: now },
+        { key: "rate_18k", value: String(Math.round(Number(document.getElementById("rate18k").value))), updated_at: now },
+        { key: "rate_silver", value: String(Math.round(Number(document.getElementById("rateSilver").value))), updated_at: now }
+      ];
+
+      try {
+        const { error } = await sb.from("site_settings").upsert(rows, { onConflict: "key" });
+        if (error) throw error;
+        showToast("Today's Gold & Silver rates published live!");
+        await loadAllData();
+      } catch (err) {
+        showToast("Rate save failed: " + err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save & Publish Rates";
+      }
+    }
+
+    // =========================================================================
+    // CONFIRMATION MODAL
+    // =========================================================================
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.add("hidden");
+      confirmCallback = null;
+    }
+
+    document.getElementById("confirmActionBtn").addEventListener("click", async () => {
+      const fn = confirmCallback;
+      closeConfirmModal();
+      if (fn) await fn();
+    });
+
+    // Boot Admin Panel
+    initAdmin();
+  </script>
+</body>
+</html>
