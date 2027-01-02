@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Admin Portal | New Baviskar Jewellers</title>
+  <title>Master Admin Panel | New Baviskar Jewellers — Royal Ivory</title>
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Clean Modern Luxury Fonts: Lora (Headings) + Inter (Body & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS v2 CDN & Central Site Configuration -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,846 +17,1004 @@
 
   <style>
     /* =========================================================================
-       1. ROYAL VELVET MAROON, WARM IVORY & METALLIC GOLD DESIGN TOKENS
+       1. ROYAL IVORY DESIGN TOKENS (100% MATCHED WITH STOREFRONT PAGES)
        ========================================================================= */
     :root {
-      --maroon-deepest: #210308;
-      --maroon-dark: #35060E;
-      --maroon-primary: #4A0D16;
-      --cream-canvas: #FAF3E8;
-      --silk-surface: #FFFDF8;
-      --gold-light: #F8E8BC;
-      --gold-champagne: #E5C573;
-      --gold-antique: #B88E2F;
-      --text-espresso: #2B080D;
-      --text-muted: #683A42;
+      --ivory: #f7f2e8;
+      --champagne: #d8c3a5;
+      --gold: #b69549;
+      --gold-soft: #d9bf82;
+      --maroon: #541b27;
+      --maroon-dark: #3b1019;
+      --maroon-light: #6d2635;
+      --ink: #24211e;
+      --muted: #6e6152;
+      --white: #fffdf8;
+      --line: #ded4c4;
+      --shadow-soft: 0 14px 34px -14px rgba(84, 27, 39, 0.14), 0 4px 14px -6px rgba(182, 149, 73, 0.14);
+      --shadow-lift: 0 22px 44px -14px rgba(84, 27, 39, 0.22), 0 8px 20px -8px rgba(182, 149, 73, 0.22);
     }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--cream-canvas);
-      background-image:
-        radial-gradient(circle at 10% 10%, rgba(229, 197, 115, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(74, 13, 22, 0.05) 0%, transparent 45%);
-      color: var(--text-espresso);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.55;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, h4, .serif, .num {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      margin: 0;
+    }
+    p { margin: 0; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. SILKY SMOOTH ELEVATION, BUTTONS & MICRO-ANIMATIONS
+       2. SURFACES, CARDS & CONTROLS
        ========================================================================= */
-    .soft-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
-      border: 1px solid rgba(229, 197, 115, 0.58);
-      box-shadow:
-        0 12px 28px -10px rgba(56, 7, 15, 0.1),
-        0 4px 12px -6px rgba(184, 142, 47, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.24s ease;
+    .surface-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
     }
-    .soft-card-hover:hover {
-      transform: translateY(-3px);
-      border-color: rgba(197, 155, 56, 0.95);
-      box-shadow:
-        0 20px 36px -12px rgba(56, 7, 15, 0.16),
-        0 6px 16px -6px rgba(212, 175, 85, 0.22);
+    .surface-card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(182, 149, 73, 0.72);
+      box-shadow: var(--shadow-lift);
     }
-
-    .soft-card-dark {
-      background: linear-gradient(145deg, #35060E 0%, #4E0E18 55%, #210308 100%);
-      border: 1px solid rgba(229, 197, 115, 0.62);
-      box-shadow:
-        0 18px 40px -12px rgba(33, 3, 8, 0.38),
-        inset 0 1px 0 rgba(248, 232, 188, 0.2);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    .surface-dark {
+      background: radial-gradient(circle at 85% 15%, #672130 0%, var(--maroon) 58%, var(--maroon-dark) 100%);
+      border: 1px solid rgba(217, 191, 130, 0.55);
+      border-radius: 22px;
+      color: #fffdf8;
+      box-shadow: var(--shadow-lift);
     }
 
-    .btn-gold {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #FAF0D1 0%, #E7C879 48%, #C49935 100%);
-      color: #2B080D;
-      border: 1px solid #FFF5D8;
-      box-shadow: 0 8px 18px -6px rgba(33, 3, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-gold::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -135%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.55) 50%, transparent 100%);
-      transform: skewX(-22deg);
-      transition: left 0.6s ease;
-      pointer-events: none;
-    }
-    .btn-gold:hover::after { left: 165%; }
-    .btn-gold:hover { transform: translateY(-1.5px); filter: brightness(1.04); }
-    .btn-gold:active { transform: scale(0.97); }
-    .btn-gold:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-
-    .btn-maroon {
-      background: linear-gradient(135deg, #4A0D16 0%, #35060E 100%);
-      color: #F8E8BC;
-      border: 1px solid rgba(229, 197, 115, 0.65);
-      transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-maroon:hover {
-      background: linear-gradient(135deg, #5C131F 0%, #4A0D16 100%);
-      box-shadow: 0 8px 18px -6px rgba(56, 7, 15, 0.35);
-      transform: translateY(-1px);
-    }
-    .btn-maroon:active { transform: scale(0.97); }
-
-    .admin-input {
-      width: 100%;
-      background-color: #FFFDF8;
-      border: 1px solid rgba(197, 155, 56, 0.62);
-      border-radius: 0.75rem;
-      padding: 0.6rem 0.85rem;
-      font-size: 0.85rem;
-      color: #2B080D;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    }
-    .admin-input:focus {
-      outline: none;
-      background-color: #FFFFFF;
-      border-color: #4A0D16;
-      box-shadow: 0 0 0 3px rgba(229, 197, 115, 0.35);
-    }
-
-    .nav-tab {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: #fffdf8;
+      border: 1px solid var(--maroon);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
       white-space: nowrap;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .nav-tab:active { transform: scale(0.96); }
-    .nav-tab.active {
-      background: linear-gradient(135deg, #4A0D16 0%, #35060E 100%);
-      color: #F8E8BC;
-      border-color: #E5C573;
-      box-shadow: 0 8px 18px -6px rgba(33, 3, 8, 0.4);
+    .btn:hover:not(:disabled) {
+      background: var(--maroon-light);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px -8px rgba(84, 27, 39, 0.4);
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.outline {
+      background: transparent;
+      color: var(--maroon);
+      border-color: #9e7e46;
+    }
+    .btn.outline:hover:not(:disabled) {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .btn.light {
+      background: var(--white);
+      color: var(--maroon);
+      border-color: var(--white);
+    }
+    .btn.light:hover:not(:disabled) { background: var(--ivory); }
+    .btn.sm { min-height: 34px; padding: 6px 14px; font-size: 12px; }
+    .btn.danger {
+      background: #fff5f5;
+      color: #9b1c1c;
+      border-color: #f3c2c2;
+    }
+    .btn.danger:hover:not(:disabled) {
+      background: #9b1c1c;
+      color: #fff;
+      border-color: #9b1c1c;
     }
 
-    .tab-panel { animation: panelFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes panelFadeIn {
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+    .input-ctrl {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 13.5px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .input-ctrl:focus {
+      outline: none;
+      border-color: var(--maroon);
+      background: #fff;
+    }
+
+    .upload-dropzone {
+      border: 1.5px dashed rgba(182, 149, 73, 0.75);
+      background: linear-gradient(180deg, #fffdf8 0%, #f7f2e8 100%);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      min-height: 168px;
+      transition: all 0.22s ease;
+    }
+    .upload-dropzone:hover {
+      border-color: var(--maroon);
+      background: #fdf9f0;
+    }
+
+    /* =========================================================================
+       3. LOGIN SCREEN
+       ========================================================================= */
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle at 20% 20%, #672130 0%, var(--maroon) 52%, var(--maroon-dark) 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 34px 30px;
+      box-shadow: 0 32px 72px rgba(20, 4, 8, 0.55);
+      animation: panelIn 0.28s ease;
+    }
+    .login-crest {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: var(--maroon);
+      color: var(--gold-soft);
+      font-family: 'Lora', Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    /* =========================================================================
+       4. TOP HEADER, STATS & EXECUTIVE TABS
+       ========================================================================= */
+    .admin-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.95);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .admin-header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 4%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .admin-logo-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--maroon);
+      color: #f6e7cc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 600;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .admin-logo-box.has-logo {
+      width: auto;
+      min-width: 48px;
+      max-width: 76px;
+      background: transparent;
+    }
+    .admin-logo-box img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      display: none;
+    }
+
+    .admin-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 4% 64px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      padding: 20px;
+      border-radius: 18px;
+    }
+    .stat-box small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #846833;
+    }
+    .stat-box .num {
+      display: block;
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--maroon);
+      margin-top: 4px;
+      line-height: 1.15;
+    }
+    .stat-box.dark small { color: var(--gold-soft); }
+    .stat-box.dark .num { color: #fffdf8; font-size: 22px; margin-top: 8px; }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs-scroll {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs-scroll::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--maroon);
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover { border-color: var(--gold); }
+    .tab-btn.active {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+      box-shadow: 0 8px 18px -6px rgba(84, 27, 39, 0.35);
+    }
+
+    .tab-panel { animation: panelIn 0.24s ease; }
+    @keyframes panelIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .modal-pop { animation: modalPopIn 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
-    @keyframes modalPopIn {
-      from { opacity: 0; transform: scale(0.95) translateY(10px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
+    /* =========================================================================
+       5. PRODUCT & BANNER GRIDS
+       ========================================================================= */
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
     }
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .prod-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+    .prod-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #e6d8c5;
+      overflow: hidden;
+    }
+    .prod-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .prod-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--maroon);
+      color: #f6e7cc;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .prod-badge.silver { background: #2d343d; color: #f1f5f9; }
 
-    .upload-zone {
-      border: 1.5px dashed rgba(184, 142, 47, 0.72);
-      background: linear-gradient(180deg, #FFFDF8 0%, #FAF3E8 100%);
-      transition: all 0.22s ease;
+    .banner-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
     }
-    .upload-zone:hover {
-      border-color: #4A0D16;
-      background: #FFF9EC;
+    .banner-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
     }
+    .banner-thumb {
+      aspect-ratio: 4 / 3;
+      background: #e6d8c5;
+      overflow: hidden;
+    }
+    .banner-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* =========================================================================
+       6. MODALS & TOAST
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(36, 25, 26, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 28px 64px rgba(20, 4, 8, 0.42);
+      animation: panelIn 0.22s ease;
+    }
+    .toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--maroon-dark);
+      border: 1px solid var(--gold-soft);
+      color: #fffdf8;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lift);
+      display: none;
+      max-width: 360px;
+    }
+    .toast-box.show { display: block; }
 
     .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background: #4ADE80;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2f9e59;
       display: inline-block;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
-      animation: livePulse 2s infinite;
+      animation: pulseDot 2s infinite;
     }
-    @keyframes livePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      50% { transform: scale(1.2); box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(47, 158, 89, 0); }
     }
 
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (max-width: 1080px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prod-grid, .banner-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .prod-grid, .banner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .admin-main { padding: 20px 4% 48px; }
+    }
   </style>
 </head>
+<body>
 
-<body class="min-h-screen flex flex-col selection:bg-[#4A0D16] selection:text-[#F8E8BC]">
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
-  <!-- Toast Notification -->
-  <div id="toastEl" class="fixed bottom-4 right-4 z-[90] hidden max-w-sm px-4 py-3 rounded-2xl shadow-2xl border text-xs sm:text-sm font-medium transition-all"></div>
-
-  <!-- Hidden File Inputs for 1-Click Photo Replacement -->
-  <input id="replaceProductFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleReplaceProductPhotoSelected(event)" />
-  <input id="replaceBannerFileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" onchange="handleReplaceBannerPhotoSelected(event)" />
+  <!-- Hidden File Inputs for 1-Click Replace -->
+  <input id="replaceProductFileInput" type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleReplaceProductPhotoSelected(event)" />
+  <input id="replaceBannerFileInput" type="file" accept="image/jpeg,image/png,image/webp" style="display:none;" onchange="handleReplaceBannerPhotoSelected(event)" />
 
   <!-- =========================================================================
-       VIEW 1: CLEAN MINIMAL LUXURY LOGIN SCREEN
+       01. ROYAL IVORY ADMIN LOGIN VIEW
        ========================================================================= -->
-  <section id="loginView" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#210308] via-[#4A0D16] to-[#2B050B]">
-    <div class="w-full max-w-[400px] modal-pop">
-      <div class="rounded-3xl bg-[#FFFDF8] border border-[#E5C573]/80 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.65)] p-7 sm:p-9">
-        <!-- Brand Crest -->
-        <div class="text-center mb-7">
-          <div class="w-16 h-16 mx-auto mb-3.5 rounded-full overflow-hidden flex items-center justify-center">
-            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Crest">
-              <defs>
-                <linearGradient id="loginGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F8E8BC" />
-                  <stop offset="50%" stop-color="#E5C573" />
-                  <stop offset="100%" stop-color="#B88E2F" />
-                </linearGradient>
-              </defs>
-              <circle cx="60" cy="60" r="55" fill="#210308" stroke="url(#loginGold)" stroke-width="2.5" />
-              <circle cx="60" cy="60" r="48" fill="none" stroke="url(#loginGold)" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.9" />
-              <text x="60" y="72" text-anchor="middle" fill="url(#loginGold)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="35">NBJ</text>
-            </svg>
-          </div>
-          <h1 class="font-serif-display text-2xl font-bold text-[#2B080D] tracking-wide">New Baviskar Jewellers</h1>
-          <p class="text-xs text-[#683A42] mt-1 tracking-wide">Showroom Management Portal</p>
+  <section id="loginView" class="login-shell">
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="login-crest">NBJ</div>
+        <h1 class="serif" style="font-size:24px;color:var(--maroon);">New Baviskar Jewellers</h1>
+        <p style="font-size:12.5px;color:var(--muted);margin-top:4px;">Master Admin Portal · Royal Ivory</p>
+      </div>
+
+      <div id="loginErrorBox" style="display:none;margin-bottom:14px;padding:10px 14px;border-radius:12px;background:#fff5f5;border:1px solid #f3c2c2;color:#9b1c1c;font-size:12.5px;font-weight:600;"></div>
+
+      <form onsubmit="handleLogin(event)" style="display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <label for="loginEmail" class="field-label">Admin Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@newbaviskarjewellers.com" class="input-ctrl" />
         </div>
-
-        <!-- Inline Error Box -->
-        <div id="loginErrorBox" class="hidden mb-4 rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700 font-medium"></div>
-
-        <!-- Clean Login Form -->
-        <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
-          <div>
-            <label for="loginEmail" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Email</label>
-            <input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@newbaviskarjewellers.com" class="admin-input" />
+        <div>
+          <label for="loginPassword" class="field-label">Password</label>
+          <div style="position:relative;">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" class="input-ctrl" style="padding-right:64px;" />
+            <button type="button" onclick="toggleLoginPassword()" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:11.5px;font-weight:700;color:var(--maroon);">Show</button>
           </div>
-
-          <div>
-            <label for="loginPassword" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Password</label>
-            <div class="relative">
-              <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password" class="admin-input pr-12" />
-              <button type="button" onclick="toggleLoginPassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[11px] font-bold text-[#683A42] hover:text-[#4A0D16]">
-                <span id="togglePwdLabel">Show</span>
-              </button>
-            </div>
-          </div>
-
-          <button id="loginSubmitBtn" type="submit" class="btn-gold w-full py-3 rounded-xl font-bold text-sm tracking-wide mt-2">
-            Sign In
-          </button>
-        </form>
-
-        <!-- Preview-Only Button (Automatically Hidden when live Supabase config.js is present) -->
-        <div id="previewDemoLoginWrap" class="hidden mt-4 pt-4 border-t border-[#E5C573]/35 text-center">
-          <button type="button" onclick="enterPreviewDemoMode()" class="w-full py-2.5 rounded-xl border border-[#4A0D16]/30 bg-[#FAF3E8] text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] text-xs font-bold transition-colors">
-            Open Interactive Preview Dashboard →
-          </button>
         </div>
+        <button id="loginSubmitBtn" type="submit" class="btn" style="width:100%;margin-top:6px;">Sign In to Admin Panel →</button>
+      </form>
 
-        <div class="mt-6 text-center">
-          <a href="index.html" class="text-xs font-semibold text-[#683A42] hover:text-[#4A0D16] transition-colors">
-            ← Return to Website
-          </a>
-        </div>
+      <div id="previewDemoLoginWrap" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);">
+        <button type="button" onclick="enterPreviewDemoMode()" class="btn outline" style="width:100%;">Open Interactive Preview Dashboard →</button>
+      </div>
+
+      <div style="text-align:center;margin-top:18px;">
+        <a href="index.html" style="font-size:12.5px;font-weight:600;color:var(--muted);">← Return to Storefront</a>
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       VIEW 2: MASTER ADMIN DASHBOARD
+       02. MASTER ADMIN DASHBOARD
        ========================================================================= -->
-  <div id="dashboardView" class="hidden min-h-screen flex flex-col">
+  <div id="dashboardView" style="display:none;">
 
-    <!-- Top Executive Header -->
-    <header class="sticky top-0 z-40 bg-[#4A0D16]/95 backdrop-blur-xl border-b border-[#E5C573]/40 shadow-[0_8px_24px_rgba(33,3,8,0.28)]">
-      <div class="max-w-7xl mx-auto px-3.5 sm:px-6 h-[64px] flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div class="w-10 h-10 rounded-full bg-[#210308] border border-[#E5C573] flex items-center justify-center flex-shrink-0">
-            <span class="font-serif-display text-sm font-bold text-[#F8E8BC]">NBJ</span>
+    <!-- Top Header -->
+    <header class="admin-header">
+      <div class="admin-header-inner">
+        <div class="admin-brand">
+          <div id="adminLogoBox" class="admin-logo-box">
+            <img id="adminLogoImg" alt="Brand Logo" />
+            <span id="adminLogoText">NBJ</span>
           </div>
-          <div class="leading-tight truncate">
-            <p class="font-serif-display text-[15px] sm:text-[17px] font-bold tracking-wide text-[#FFF9EE] truncate">New Baviskar Jewellers</p>
-            <p id="adminEmailLabel" class="text-[10.5px] text-[#E5C573] truncate">Showroom Admin</p>
+          <div>
+            <div class="serif" style="font-size:17px;font-weight:600;color:var(--maroon);line-height:1.15;">NEW BAVISKAR JEWELLERS</div>
+            <div id="adminEmailLabel" style="font-size:11px;color:#846833;font-weight:600;">Showroom Admin</div>
           </div>
         </div>
 
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openLivePreviewModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#210308]/80 border border-[#E5C573]/55 text-[#F8E8BC] hover:bg-[#35060E] text-xs font-bold transition-colors">
-            <span>Live Preview ↗</span>
-          </button>
-          <a href="index.html" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl border border-[#E5C573]/45 text-[#FFF9EE] hover:text-[#F8E8BC] text-xs font-semibold transition-colors">
-            <span>View Site</span>
-          </a>
-          <button type="button" onclick="handleLogout()" class="px-3.5 py-1.5 rounded-xl bg-red-950/80 border border-red-400/45 text-red-100 hover:bg-red-900 text-xs font-bold transition-colors">
-            Sign Out
-          </button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn outline sm" onclick="openLivePreviewModal()">Live Preview ↗</button>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">View Site</a>
+          <button type="button" class="btn danger sm" onclick="handleLogout()">Sign Out</button>
         </div>
       </div>
     </header>
 
-    <!-- Main Dashboard Container -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7">
-
-      <!-- Overview Stat Cards (Clean Client-Ready Labels) -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 mb-5">
-        <div class="soft-card soft-card-hover rounded-2xl p-3.5 sm:p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] sm:text-[10.5px] uppercase tracking-wider text-[#683A42] font-bold">Total Catalogue</p>
-            <span class="w-7 h-7 rounded-lg bg-[#FAF3E8] border border-[#E5C573]/60 text-[#B88E2F] flex items-center justify-center text-xs">✦</span>
-          </div>
-          <p id="statTotalProducts" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2B080D] mt-1 tabular-nums">0</p>
-          <p class="text-[10.5px] text-[#683A42] mt-0.5">Live on storefront</p>
+    <main class="admin-main">
+      <!-- KPI Overview Cards -->
+      <div class="stats-grid">
+        <div class="surface-card surface-card-hover stat-box">
+          <small>Total Designs</small>
+          <span class="num tabular-nums" id="statTotalProducts">0</span>
+          <span style="font-size:11.5px;color:var(--muted);">Synced with Gold &amp; Silver pages</span>
         </div>
-
-        <div class="soft-card soft-card-hover rounded-2xl p-3.5 sm:p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] sm:text-[10.5px] uppercase tracking-wider text-[#B88E2F] font-bold">Gold Collection</p>
-            <a href="gold.html" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#4A0D16] hover:text-[#B88E2F]">View ↗</a>
-          </div>
-          <p id="statGoldProducts" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#4A0D16] mt-1 tabular-nums">0</p>
-          <p class="text-[10.5px] text-[#683A42] mt-0.5">22K BIS 916 Designs</p>
+        <div class="surface-card surface-card-hover stat-box">
+          <small>Gold Collection</small>
+          <span class="num tabular-nums" id="statGoldProducts">0</span>
+          <span style="font-size:11.5px;color:var(--muted);">22K BIS 916 HUID</span>
         </div>
-
-        <div class="soft-card soft-card-hover rounded-2xl p-3.5 sm:p-4">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] sm:text-[10.5px] uppercase tracking-wider text-slate-600 font-bold">Silver Collection</p>
-            <a href="silver.html" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-[#4A0D16] hover:text-[#B88E2F]">View ↗</a>
-          </div>
-          <p id="statSilverProducts" class="font-serif-display text-2xl sm:text-3xl font-bold text-[#2B080D] mt-1 tabular-nums">0</p>
-          <p class="text-[10.5px] text-[#683A42] mt-0.5">925 &amp; 999 Silver Designs</p>
+        <div class="surface-card surface-card-hover stat-box">
+          <small>Silver Collection</small>
+          <span class="num tabular-nums" id="statSilverProducts">0</span>
+          <span style="font-size:11.5px;color:var(--muted);">925 Sterling &amp; 999 Pure</span>
         </div>
-
-        <div class="soft-card-dark soft-card-hover rounded-2xl p-3.5 sm:p-4 text-[#FFF9EE]">
-          <div class="flex items-center justify-between">
-            <p class="text-[10px] sm:text-[10.5px] uppercase tracking-wider text-[#E5C573] font-bold">Bullion Pricing</p>
+        <div class="surface-dark stat-box dark">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <small>Bullion Pricing</small>
             <span class="live-dot"></span>
           </div>
-          <p id="statRateMode" class="font-serif-display text-lg sm:text-xl font-bold text-white mt-1.5">Auto Live Rates</p>
-          <p id="statQuick22k" class="text-[10.5px] text-[#F8E8BC]/90 mt-0.5 tabular-nums">22K: Syncing...</p>
+          <span class="num" id="statRateMode">Auto Live Rates</span>
+          <span id="statQuick22k" class="tabular-nums" style="font-size:11.5px;color:#e6d5bc;">22K: Syncing...</span>
         </div>
       </div>
 
-      <!-- Clean Executive Tab Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-2.5 pb-2 mb-5 border-b border-[#E5C573]/35">
-        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" data-tab="products" onclick="switchTab('products')" class="nav-tab active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-[13px] font-bold">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
-            <span>Products</span>
-          </button>
-          <button type="button" data-tab="categories" onclick="switchTab('categories')" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-[13px] font-bold">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" /></svg>
-            <span>Categories</span>
-          </button>
-          <button type="button" data-tab="rates" onclick="switchTab('rates')" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-[13px] font-bold">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-            <span>Live Rates</span>
-          </button>
-          <button type="button" data-tab="homepage" onclick="switchTab('homepage')" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-[13px] font-bold">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <span>Storefront &amp; Reviews</span>
-          </button>
-          <button type="button" data-tab="security" onclick="switchTab('security')" class="nav-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E5C573]/60 bg-[#FFFDF8] text-[#4A0D16] text-xs sm:text-[13px] font-bold">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-            <span>Settings</span>
-          </button>
+      <!-- Executive Tabs -->
+      <div class="tabs-bar">
+        <div class="tabs-scroll" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="products" onclick="switchTab('products')">Products</button>
+          <button type="button" class="tab-btn" data-tab="categories" onclick="switchTab('categories')">Categories</button>
+          <button type="button" class="tab-btn" data-tab="branding" onclick="switchTab('branding')">Logo &amp; Photos</button>
+          <button type="button" class="tab-btn" data-tab="rates" onclick="switchTab('rates')">Live Rates</button>
+          <button type="button" class="tab-btn" data-tab="storefront" onclick="switchTab('storefront')">Sections &amp; Reviews</button>
+          <button type="button" class="tab-btn" data-tab="backup" onclick="switchTab('backup')">Backup &amp; Security</button>
         </div>
-
-        <button type="button" onclick="openLivePreviewModal()" class="sm:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#35060E] border border-[#E5C573]/60 text-[#F8E8BC] text-[11px] font-bold">
-          <span>Preview Site ↗</span>
-        </button>
       </div>
 
       <!-- =====================================================================
-           TAB 1: PRODUCTS MANAGER (COLLAPSIBLE ADD + COMPACT 2-5 COL CATALOGUE)
+           TAB 1: PRODUCTS MANAGER
            ===================================================================== -->
-      <section id="tab-products" class="tab-panel space-y-5">
-
-        <!-- Collapsible Add New Product Card -->
-        <div class="soft-card rounded-2xl overflow-hidden">
-          <div class="px-4 sm:px-6 py-3.5 sm:py-4 flex items-center justify-between gap-3 bg-[#FFFDF8] border-b border-[#E5C573]/30">
+      <section id="tab-products" class="tab-panel" style="display:flex;flex-direction:column;gap:22px;">
+        <div class="surface-card" style="padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
             <div>
-              <h2 class="font-serif-display text-lg sm:text-xl font-bold text-[#2B080D]">Add New Jewellery Design</h2>
-              <p class="text-[11.5px] text-[#683A42]">Upload a photo, choose Collection &amp; Category — publishes live instantly.</p>
+              <h2 class="serif" style="font-size:21px;color:var(--maroon);">Add New Jewellery Design</h2>
+              <p style="font-size:12.5px;color:var(--muted);">Latest uploaded designs appear first on Home Page (10 previews) and Gold/Silver pages.</p>
             </div>
-            <button type="button" id="toggleAddProdBtn" onclick="toggleAddProductForm()" class="btn-maroon px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 flex-shrink-0">
-              <span id="toggleAddProdText">Hide Form</span>
-            </button>
+            <button type="button" id="toggleAddProdBtn" class="btn outline sm" onclick="toggleAddProductForm()">Hide Form</button>
           </div>
 
-          <div id="addProductFormWrap" class="p-4 sm:p-6">
-            <form id="addProductForm" onsubmit="handleAddProduct(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              <div class="lg:col-span-7 space-y-3.5">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label for="prodMetal" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Collection *</label>
-                    <select id="prodMetal" required onchange="populateCategorySelect('prodMetal', 'prodCategory')" class="admin-input">
-                      <option value="gold">Gold Collection</option>
-                      <option value="silver">Silver Collection</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="prodCategory" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Category *</label>
-                    <select id="prodCategory" required class="admin-input">
-                      <option value="">Select category</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  <div>
-                    <label for="prodName" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Design Title *</label>
-                    <input id="prodName" type="text" required maxlength="100" placeholder="e.g., Royal Bridal Kundan Choker" class="admin-input" />
-                  </div>
-
-                  <div>
-                    <label for="prodPurity" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Purity Badge (Optional)</label>
-                    <input id="prodPurity" type="text" maxlength="40" placeholder="e.g., 22K BIS 916 / 925 Silver" class="admin-input" />
-                  </div>
-                </div>
-
+          <form id="addProductForm" onsubmit="handleAddProduct(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
-                  <label for="prodDesc" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Short Details / Approx. Weight (Optional)</label>
-                  <textarea id="prodDesc" rows="2" maxlength="300" placeholder="e.g., Handcrafted bridal necklace with antique nakshi finish. Approx 35g." class="admin-input"></textarea>
+                  <label for="prodMetal" class="field-label">Collection *</label>
+                  <select id="prodMetal" required onchange="populateCategorySelect('prodMetal','prodCategory')" class="input-ctrl">
+                    <option value="gold">Gold Collection</option>
+                    <option value="silver">Silver Collection</option>
+                  </select>
                 </div>
-              </div>
-
-              <div class="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <label class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Jewellery Photo * (JPG / PNG / WebP)</label>
-                  <label for="prodImage" class="upload-zone rounded-2xl p-3.5 flex flex-col items-center justify-center text-center cursor-pointer min-h-[155px] relative overflow-hidden">
-                    <input id="prodImage" type="file" accept="image/jpeg,image/png,image/webp" required class="sr-only" onchange="previewUploadImage(event, 'prodPreviewImg', 'prodPreviewPlaceholder')" />
-
-                    <div id="prodPreviewPlaceholder" class="space-y-1.5">
-                      <div class="w-10 h-10 mx-auto rounded-full bg-[#4A0D16] text-[#F8E8BC] flex items-center justify-center">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                        </svg>
-                      </div>
-                      <p class="text-xs font-bold text-[#2B080D]">Tap to Upload Photo</p>
-                      <p class="text-[10.5px] text-[#683A42]">Auto-optimized for fast loading</p>
-                    </div>
-
-                    <img id="prodPreviewImg" src="" alt="Preview" class="hidden w-full h-36 object-cover rounded-xl" />
-                  </label>
+                  <label for="prodCategory" class="field-label">Category *</label>
+                  <select id="prodCategory" required class="input-ctrl"></select>
                 </div>
-
-                <button id="addProdBtn" type="submit" class="btn-gold w-full mt-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2">
-                  <span>Publish Design Live →</span>
-                </button>
               </div>
-            </form>
-          </div>
-        </div>
-
-        <!-- Compact Manage Live Products Catalogue (Scales Cleanly to 100+ Products) -->
-        <div class="soft-card rounded-2xl p-4 sm:p-6">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-4 pb-3.5 border-b border-[#E5C573]/30">
-            <div class="flex items-center gap-2.5">
-              <h2 class="font-serif-display text-lg sm:text-xl font-bold text-[#2B080D]">Catalogue Manager</h2>
-              <span id="filteredProdCount" class="text-[11px] font-bold bg-[#FAF3E8] border border-[#E5C573]/70 text-[#4A0D16] px-2.5 py-0.5 rounded-full tabular-nums">0 items</span>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <input id="prodSearch" type="search" oninput="renderProductsList()" placeholder="Search designs..." class="admin-input !w-full sm:!w-44 !py-1.5 !px-3 !text-xs" />
-
-              <select id="prodListFilter" onchange="populateProdListCategoryFilter(); renderProductsList();" class="admin-input !w-auto !py-1.5 !px-2.5 !text-xs font-semibold">
-                <option value="all">All Collections</option>
-                <option value="gold">Gold Only</option>
-                <option value="silver">Silver Only</option>
-              </select>
-
-              <select id="prodListCatFilter" onchange="renderProductsList()" class="admin-input !w-auto !py-1.5 !px-2.5 !text-xs font-semibold">
-                <option value="all">All Categories</option>
-              </select>
-
-              <div class="inline-flex rounded-xl border border-[#E5C573]/65 bg-[#FAF3E8] p-0.5">
-                <button type="button" id="viewModeGridBtn" onclick="setProdViewMode('grid')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#4A0D16] text-[#F8E8BC]">Grid</button>
-                <button type="button" id="viewModeListBtn" onclick="setProdViewMode('list')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#4A0D16]">List</button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div>
+                  <label for="prodName" class="field-label">Design Title *</label>
+                  <input id="prodName" type="text" required maxlength="100" placeholder="e.g., Bridal Kundan Haar" class="input-ctrl" />
+                </div>
+                <div>
+                  <label for="prodPurity" class="field-label">Purity Tag</label>
+                  <input id="prodPurity" type="text" maxlength="40" placeholder="e.g., 22K BIS 916" class="input-ctrl" />
+                </div>
+              </div>
+              <div>
+                <label for="prodDesc" class="field-label">Details / Approx. Weight</label>
+                <textarea id="prodDesc" rows="2" maxlength="300" placeholder="Craftsmanship, finish, approx weight..." class="input-ctrl"></textarea>
               </div>
             </div>
-          </div>
 
-          <div id="productsListGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3"></div>
-        </div>
-      </section>
-
-      <!-- =====================================================================
-           TAB 2: CATEGORIES & POSITION ORDER MANAGER (COMPACT 2-COL LAYOUT)
-           ===================================================================== -->
-      <section id="tab-categories" class="tab-panel hidden space-y-5">
-        <div class="soft-card rounded-2xl p-4 sm:p-6">
-          <h2 class="font-serif-display text-lg sm:text-xl font-bold text-[#2B080D] mb-0.5">Add New Category</h2>
-          <p class="text-xs text-[#683A42] mb-4">Categories appear automatically as filter tabs on your Gold and Silver storefront pages.</p>
-
-          <form id="addCategoryForm" onsubmit="handleAddCategory(event)" class="grid grid-cols-2 sm:grid-cols-12 gap-2.5 items-end">
-            <div class="col-span-2 sm:col-span-3">
-              <label for="catMetal" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Collection *</label>
-              <select id="catMetal" required class="admin-input !py-2">
-                <option value="gold">Gold Collection</option>
-                <option value="silver">Silver Collection</option>
-              </select>
-            </div>
-
-            <div class="col-span-2 sm:col-span-5">
-              <label for="catName" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Category Name *</label>
-              <input id="catName" type="text" required maxlength="50" placeholder="e.g., Bridal Sets, Mangalsutra, Coins" class="admin-input !py-2" />
-            </div>
-
-            <div class="col-span-1 sm:col-span-2">
-              <label for="catSort" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">Order</label>
-              <input id="catSort" type="number" min="0" value="1" class="admin-input !py-2" />
-            </div>
-
-            <div class="col-span-1 sm:col-span-2">
-              <button id="addCatBtn" type="submit" class="btn-gold w-full py-2 rounded-xl font-bold text-xs sm:text-sm">+ Add</button>
+            <div style="display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+              <label for="prodImage" class="upload-dropzone">
+                <input id="prodImage" type="file" accept="image/jpeg,image/png,image/webp" required style="display:none;" onchange="previewUploadImage(event,'prodPreviewImg','prodPreviewPlaceholder')" />
+                <div id="prodPreviewPlaceholder">
+                  <div style="font-weight:700;color:var(--maroon);font-size:13px;">Tap to Upload Square Photo</div>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">JPG, PNG, WebP · Auto-compressed</div>
+                </div>
+                <img id="prodPreviewImg" alt="Preview" style="display:none;width:100%;height:142px;object-fit:cover;border-radius:10px;" />
+              </label>
+              <button id="addProdBtn" type="submit" class="btn" style="width:100%;">Publish Design Live →</button>
             </div>
           </form>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="soft-card rounded-2xl p-4 sm:p-5">
-            <h3 class="font-serif-display text-base sm:text-lg font-bold text-[#4A0D16] mb-3.5 flex items-center justify-between border-b border-[#E5C573]/30 pb-2.5">
-              <span>Gold Categories</span>
-              <span id="goldCatCount" class="text-[11px] font-sans font-bold bg-[#FAF3E8] border border-[#E5C573] px-2.5 py-0.5 rounded-full">0</span>
-            </h3>
-            <div id="goldCategoriesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div class="surface-card" style="padding:24px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line);">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <h2 class="serif" style="font-size:21px;color:var(--maroon);">Catalogue Manager</h2>
+              <span id="filteredProdCount" class="tabular-nums" style="font-size:11.5px;font-weight:700;color:var(--maroon);background:var(--ivory);border:1px solid var(--line);padding:3px 10px;border-radius:999px;">0 items</span>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <input id="prodSearch" type="search" oninput="renderProductsList()" placeholder="Search designs..." class="input-ctrl" style="width:180px;padding:7px 12px;font-size:12.5px;" />
+              <select id="prodListFilter" onchange="populateProdListCategoryFilter();renderProductsList();" class="input-ctrl" style="width:auto;padding:7px 12px;font-size:12.5px;font-weight:600;">
+                <option value="all">All Metals</option>
+                <option value="gold">Gold Only</option>
+                <option value="silver">Silver Only</option>
+              </select>
+              <select id="prodListCatFilter" onchange="renderProductsList()" class="input-ctrl" style="width:auto;padding:7px 12px;font-size:12.5px;font-weight:600;">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
           </div>
 
-          <div class="soft-card rounded-2xl p-4 sm:p-5">
-            <h3 class="font-serif-display text-base sm:text-lg font-bold text-[#2B080D] mb-3.5 flex items-center justify-between border-b border-[#E5C573]/30 pb-2.5">
-              <span>Silver Categories</span>
-              <span id="silverCatCount" class="text-[11px] font-sans font-bold bg-slate-100 border border-slate-300 px-2.5 py-0.5 rounded-full">0</span>
-            </h3>
-            <div id="silverCategoriesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          <div id="productsListGrid" class="prod-grid"></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           TAB 2: CATEGORIES MANAGER
+           ===================================================================== -->
+      <section id="tab-categories" class="tab-panel" style="display:none;flex-direction:column;gap:22px;">
+        <div class="surface-card" style="padding:24px;">
+          <h2 class="serif" style="font-size:21px;color:var(--maroon);margin-bottom:4px;">Add Jewellery Category</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Categories automatically appear as filter buttons on Home, Gold, and Silver pages.</p>
+
+          <form onsubmit="handleAddCategory(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end;">
+            <div>
+              <label for="catMetal" class="field-label">Collection</label>
+              <select id="catMetal" class="input-ctrl">
+                <option value="gold">Gold Collection</option>
+                <option value="silver">Silver Collection</option>
+              </select>
+            </div>
+            <div>
+              <label for="catName" class="field-label">Category Name *</label>
+              <input id="catName" type="text" required maxlength="50" placeholder="e.g., Bridal Sets, Payal" class="input-ctrl" />
+            </div>
+            <div>
+              <label for="catSort" class="field-label">Sort Order</label>
+              <input id="catSort" type="number" min="0" value="1" class="input-ctrl" />
+            </div>
+            <button id="addCatBtn" type="submit" class="btn">+ Add Category</button>
+          </form>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
+          <div class="surface-card" style="padding:22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);">
+              <h3 class="serif" style="font-size:18px;color:var(--maroon);">Gold Categories</h3>
+              <span id="goldCatCount" class="tabular-nums" style="font-size:11.5px;font-weight:700;background:var(--ivory);border:1px solid var(--line);padding:2px 10px;border-radius:999px;">0</span>
+            </div>
+            <div id="goldCategoriesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+
+          <div class="surface-card" style="padding:22px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);">
+              <h3 class="serif" style="font-size:18px;color:var(--maroon);">Silver Categories</h3>
+              <span id="silverCatCount" class="tabular-nums" style="font-size:11.5px;font-weight:700;background:var(--ivory);border:1px solid var(--line);padding:2px 10px;border-radius:999px;">0</span>
+            </div>
+            <div id="silverCategoriesList" style="display:flex;flex-direction:column;gap:8px;"></div>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 3: LIVE PRICING & RATES CONTROL
-           ===================================================================== -->
-      <section id="tab-rates" class="tab-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+           TAB 3: BRAND LOGO & STOREFRONT PHOTOS CONTROL
+           ========================================================================= -->
+      <section id="tab-branding" class="tab-panel" style="display:none;flex-direction:column;gap:22px;">
+        <div class="surface-card" style="padding:24px;">
+          <h2 class="serif" style="font-size:21px;color:var(--maroon);margin-bottom:4px;">Brand Logo &amp; Master Photos</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">
+            Uploading <strong>Brand Logo</strong> here automatically updates the borderless logo across <strong>index.html, gold.html, silver.html, rates.html, scheme.html, contact.html</strong>, and this Admin Panel.
+          </p>
+          <div id="bannersGrid" class="banner-grid"></div>
+        </div>
+      </section>
 
-          <!-- Left: Rate Control Form -->
-          <div class="lg:col-span-7 soft-card rounded-2xl p-4 sm:p-6">
-            <h2 class="font-serif-display text-lg sm:text-2xl font-bold text-[#2B080D] mb-1">Gold &amp; Silver Pricing Control</h2>
-            <p class="text-xs text-[#683A42] mb-5">Updates Home Page, Collections, Live Rates Board &amp; 3% GST Calculator simultaneously.</p>
+      <!-- =====================================================================
+           TAB 4: LIVE RATES CONTROL
+           ========================================================================= -->
+      <section id="tab-rates" class="tab-panel" style="display:none;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start;">
+          <div class="surface-card" style="padding:26px;">
+            <h2 class="serif" style="font-size:22px;color:var(--maroon);margin-bottom:4px;">Gold &amp; Silver Pricing Control</h2>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:18px;">Controls Live Rates Bar, Rate Board, 3% GST Calculator &amp; 12+1 Scheme Estimator.</p>
 
-            <form id="ratesForm" onsubmit="handleSaveRates(event)" class="space-y-4">
+            <form onsubmit="handleSaveRates(event)" style="display:flex;flex-direction:column;gap:14px;">
               <div>
-                <label for="rateMode" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Pricing Mode</label>
-                <select id="rateMode" class="admin-input">
-                  <option value="auto">Auto Live Market Rates (Updates automatically every 15 min)</option>
-                  <option value="manual">Manual Showroom Rates Only (Always display exact prices entered below)</option>
+                <label for="rateMode" class="field-label">Pricing Mode</label>
+                <select id="rateMode" class="input-ctrl">
+                  <option value="auto">Auto Live Market Rates (Every 15 min)</option>
+                  <option value="manual">Manual Showroom Rates Only</option>
                 </select>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
-                  <label for="rate24k" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">24K Gold (Per 10g ₹)</label>
-                  <input id="rate24k" type="number" required min="1000" step="1" class="admin-input font-bold tabular-nums" />
+                  <label for="rate24k" class="field-label">24K Gold (Per 10g ₹)</label>
+                  <input id="rate24k" type="number" required min="1000" class="input-ctrl tabular-nums" style="font-weight:700;" />
                 </div>
                 <div>
-                  <label for="rate22k" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">22K BIS 916 Gold (Per 10g ₹)</label>
-                  <input id="rate22k" type="number" required min="1000" step="1" class="admin-input font-bold tabular-nums" />
+                  <label for="rate22k" class="field-label">22K BIS 916 (Per 10g ₹)</label>
+                  <input id="rate22k" type="number" required min="1000" class="input-ctrl tabular-nums" style="font-weight:700;" />
                 </div>
                 <div>
-                  <label for="rate18k" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">18K Gold (Per 10g ₹)</label>
-                  <input id="rate18k" type="number" required min="1000" step="1" class="admin-input font-bold tabular-nums" />
+                  <label for="rate18k" class="field-label">18K Gold (Per 10g ₹)</label>
+                  <input id="rate18k" type="number" required min="1000" class="input-ctrl tabular-nums" style="font-weight:700;" />
                 </div>
                 <div>
-                  <label for="rateSilver" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1">999 Pure Silver (Per 1 Kg ₹)</label>
-                  <input id="rateSilver" type="number" required min="1000" step="1" class="admin-input font-bold tabular-nums" />
+                  <label for="rateSilver" class="field-label">999 Silver (Per 1 Kg ₹)</label>
+                  <input id="rateSilver" type="number" required min="1000" class="input-ctrl tabular-nums" style="font-weight:700;" />
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center gap-2.5 pt-2">
-                <button id="saveRatesBtn" type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
-                  Publish Pricing Across Site →
-                </button>
-                <button type="button" onclick="autoFillFrom24k()" class="px-4 py-2.5 rounded-xl bg-[#FAF3E8] border border-[#E5C573] text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] text-xs font-bold transition-colors">
-                  Auto-Calc 22K &amp; 18K
-                </button>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+                <button id="saveRatesBtn" type="submit" class="btn">Publish Pricing Across Site →</button>
+                <button type="button" class="btn outline" onclick="autoFillFrom24k()">Auto-Calc 22K &amp; 18K</button>
               </div>
             </form>
           </div>
 
-          <!-- Right: Real-Time Market Monitor -->
-          <div class="lg:col-span-5 soft-card-dark rounded-2xl p-4 sm:p-6 text-[#FFF9EE]">
-            <div class="flex items-center justify-between mb-3">
-              <div class="flex items-center gap-2">
+          <div class="surface-dark" style="padding:26px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <div style="display:flex;align-items:center;gap:8px;">
                 <span class="live-dot"></span>
-                <h3 class="font-serif-display text-lg font-bold text-[#F8E8BC]">Live India Market Monitor</h3>
+                <h3 class="serif" style="font-size:19px;color:var(--gold-soft);">Live India Market Monitor</h3>
               </div>
-              <button type="button" onclick="fetchLiveApiPreview()" class="text-[11px] font-bold text-[#E5C573] hover:text-white underline">
-                Refresh
-              </button>
+              <button type="button" onclick="fetchLiveApiPreview()" style="background:none;border:0;color:var(--gold-soft);font-size:12px;font-weight:700;text-decoration:underline;">Refresh</button>
             </div>
-            <p id="liveApiStatusText" class="text-[11.5px] text-[#FAF3E8]/75 mb-4">Syncing live bullion prices...</p>
+            <p id="liveApiStatusText" style="font-size:12px;color:#e6d5bc;margin-bottom:16px;">Syncing live bullion prices...</p>
 
-            <div class="space-y-2.5 text-sm">
-              <div class="flex items-center justify-between bg-[#210308]/80 border border-[#E5C573]/30 rounded-xl px-3.5 py-2.5">
-                <span class="text-[#E5C573] text-xs font-semibold">24K Gold (10g)</span>
-                <span id="liveMon24k" class="font-serif-display font-bold tabular-nums">—</span>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;">
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,253,248,0.08);">
+                <span style="color:#f3e6d0;">24K Gold (10g)</span>
+                <strong id="liveMon24k" class="tabular-nums">—</strong>
               </div>
-              <div class="flex items-center justify-between bg-[#210308]/80 border border-[#E5C573]/30 rounded-xl px-3.5 py-2.5">
-                <span class="text-[#F8E8BC] text-xs font-semibold">22K Gold (10g)</span>
-                <span id="liveMon22k" class="font-serif-display font-bold tabular-nums text-[#F8E8BC]">—</span>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,253,248,0.08);">
+                <span style="color:var(--gold-soft);">22K BIS 916 (10g)</span>
+                <strong id="liveMon22k" class="tabular-nums" style="color:var(--gold-soft);">—</strong>
               </div>
-              <div class="flex items-center justify-between bg-[#210308]/80 border border-[#E5C573]/30 rounded-xl px-3.5 py-2.5">
-                <span class="text-[#E5C573] text-xs font-semibold">18K Gold (10g)</span>
-                <span id="liveMon18k" class="font-serif-display font-bold tabular-nums">—</span>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,253,248,0.08);">
+                <span style="color:#f3e6d0;">18K Gold (10g)</span>
+                <strong id="liveMon18k" class="tabular-nums">—</strong>
               </div>
-              <div class="flex items-center justify-between bg-[#210308]/80 border border-[#E5C573]/30 rounded-xl px-3.5 py-2.5">
-                <span class="text-slate-200 text-xs font-semibold">999 Silver (1 Kg)</span>
-                <span id="liveMonSilver" class="font-serif-display font-bold tabular-nums">—</span>
+              <div style="display:flex;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(255,253,248,0.08);">
+                <span style="color:#f3e6d0;">999 Silver (1 Kg)</span>
+                <strong id="liveMonSilver" class="tabular-nums">—</strong>
               </div>
             </div>
 
-            <button type="button" onclick="copyLiveRatesToForm()" class="btn-gold w-full mt-4 py-2.5 rounded-xl text-xs font-bold">
-              Copy Live Rates into Manual Form ↓
-            </button>
+            <button type="button" class="btn light" style="width:100%;margin-top:16px;" onclick="copyLiveRatesToForm()">Copy Live Rates into Manual Form ↓</button>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 4: STOREFRONT PHOTOS, SHOWROOM INFO & GOOGLE REVIEWS
+           TAB 5: SECTIONS VISIBILITY, SHOWROOM INFO & REVIEWS
            ===================================================================== -->
-      <section id="tab-homepage" class="tab-panel hidden space-y-5">
-
-        <!-- Visual Photos Manager -->
-        <div class="soft-card rounded-2xl p-4 sm:p-6">
-          <h2 class="font-serif-display text-lg sm:text-xl font-bold text-[#2B080D] mb-0.5">Storefront Banners &amp; Photos</h2>
-          <p class="text-xs text-[#683A42] mb-4">Tap any image card to replace your Hero Banner, Gold/Silver Collection covers, Showroom photo, or Brand Logo.</p>
-          <div id="bannersGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
-        </div>
-
-        <!-- Home Page Text & Showroom Details -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 soft-card rounded-2xl p-4 sm:p-6">
-            <h2 class="font-serif-display text-lg sm:text-xl font-bold text-[#2B080D] mb-4">Home Page Content &amp; Contact Details</h2>
-            <form id="homepageContentForm" onsubmit="handleSaveHomepageContent(event)" class="space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <section id="tab-storefront" class="tab-panel" style="display:none;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start;">
+          <div class="surface-card" style="padding:26px;">
+            <h2 class="serif" style="font-size:21px;color:var(--maroon);margin-bottom:14px;">Home Page Sections, Copy &amp; Showroom</h2>
+            <form onsubmit="handleSaveHomepageContent(event)" style="display:flex;flex-direction:column;gap:12px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
-                  <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Hero Headline Line 1</label>
-                  <input id="hpHero1" type="text" class="admin-input" />
+                  <label class="field-label">Hero Headline Line 1</label>
+                  <input id="hpHero1" type="text" class="input-ctrl" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Hero Headline Line 2</label>
-                  <input id="hpHero2" type="text" class="admin-input" />
+                  <label class="field-label">Hero Headline Line 2</label>
+                  <input id="hpHero2" type="text" class="input-ctrl" />
                 </div>
               </div>
-
               <div>
-                <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Heritage / About Description</label>
-                <textarea id="hpAboutPara" rows="2" class="admin-input"></textarea>
+                <label class="field-label">Heritage / Bridal Copy</label>
+                <textarea id="hpAboutPara" rows="2" class="input-ctrl"></textarea>
               </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
-                  <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Showroom Helpline</label>
-                  <input id="hpPhone" type="text" class="admin-input" />
+                  <label class="field-label">Showroom Phone</label>
+                  <input id="hpPhone" type="text" class="input-ctrl" />
                 </div>
                 <div>
-                  <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">WhatsApp Number (with 91)</label>
-                  <input id="hpWhatsapp" type="text" class="admin-input" />
+                  <label class="field-label">WhatsApp (with 91)</label>
+                  <input id="hpWhatsapp" type="text" class="input-ctrl" />
+                </div>
+              </div>
+              <div>
+                <label class="field-label">Showroom Address</label>
+                <input id="hpAddress" type="text" class="input-ctrl" />
+              </div>
+              <div>
+                <label class="field-label">Showroom Timings</label>
+                <input id="hpTimings" type="text" class="input-ctrl" />
+              </div>
+
+              <div style="padding-top:10px;border-top:1px solid var(--line);">
+                <label class="field-label">Homepage Sections (Show / Hide)</label>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;font-size:12.5px;font-weight:600;">
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secRates" type="checkbox" checked style="accent-color:var(--maroon);" /> Live Rates Bar</label>
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secCollections" type="checkbox" checked style="accent-color:var(--maroon);" /> Collections Grid</label>
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secBridal" type="checkbox" checked style="accent-color:var(--maroon);" /> Bridal Feature</label>
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secScheme" type="checkbox" checked style="accent-color:var(--maroon);" /> 12+1 Scheme</label>
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secTrust" type="checkbox" checked style="accent-color:var(--maroon);" /> Trust Pillars</label>
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secReviews" type="checkbox" checked style="accent-color:var(--maroon);" /> Customer Reviews</label>
+                  <label style="display:flex;align-items:center;gap:8px;background:var(--ivory);border:1px solid var(--line);border-radius:12px;padding:9px 12px;cursor:pointer;"><input id="secVisit" type="checkbox" checked style="accent-color:var(--maroon);" /> Visit Showroom</label>
                 </div>
               </div>
 
-              <div>
-                <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Showroom Address</label>
-                <input id="hpAddress" type="text" class="admin-input" />
-              </div>
-
-              <div>
-                <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Showroom Timings</label>
-                <input id="hpTimings" type="text" class="admin-input" />
-              </div>
-
-              <button id="saveHpBtn" type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
-                Save Storefront Content →
-              </button>
+              <button id="saveHpBtn" type="submit" class="btn" style="margin-top:6px;">Save Storefront Settings →</button>
             </form>
           </div>
 
-          <!-- Google Reviews Manager -->
-          <div class="lg:col-span-5 soft-card rounded-2xl p-4 sm:p-6 flex flex-col justify-between gap-4">
-            <div>
-              <h2 class="font-serif-display text-lg sm:text-xl font-bold text-[#2B080D] mb-1">Customer Reviews</h2>
-              <p class="text-xs text-[#683A42] mb-3.5">Displayed on your Home Page auto-slider.</p>
+          <div class="surface-card" style="padding:26px;">
+            <h2 class="serif" style="font-size:21px;color:var(--maroon);margin-bottom:4px;">Customer Reviews Slider</h2>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">Add or remove verified Google reviews shown on the Home Page.</p>
 
-              <form onsubmit="handleAddReview(event)" class="space-y-2.5 mb-4 p-3.5 rounded-xl bg-[#FAF3E8] border border-[#E5C573]/55">
-                <div class="grid grid-cols-2 gap-2">
-                  <input id="revName" type="text" required placeholder="Customer Name" class="admin-input !py-1.5 !text-xs" />
-                  <input id="revTime" type="text" placeholder="e.g., 1 week ago" class="admin-input !py-1.5 !text-xs" />
-                </div>
-                <textarea id="revText" rows="2" required placeholder="Write verified customer review..." class="admin-input !py-1.5 !text-xs"></textarea>
-                <button type="submit" class="btn-maroon w-full py-2 rounded-lg text-xs font-bold">+ Add Customer Review</button>
-              </form>
+            <form onsubmit="handleAddReview(event)" style="display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:var(--ivory);border:1px solid var(--line);margin-bottom:14px;">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <input id="revName" type="text" required placeholder="Customer Name" class="input-ctrl" style="background:#fff;padding:8px 11px;font-size:12.5px;" />
+                <input id="revTime" type="text" placeholder="e.g., 2 weeks ago" class="input-ctrl" style="background:#fff;padding:8px 11px;font-size:12.5px;" />
+              </div>
+              <textarea id="revText" rows="2" required placeholder="Write verified review..." class="input-ctrl" style="background:#fff;padding:8px 11px;font-size:12.5px;"></textarea>
+              <button type="submit" class="btn sm">+ Add Customer Review</button>
+            </form>
 
-              <div id="reviewsAdminList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
-            </div>
+            <div id="reviewsAdminList" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;"></div>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           TAB 5: ACCOUNT SETTINGS & STOREFRONT SHORTCUTS
+           TAB 6: BACKUP (JSON EXPORT) & PASSWORD SECURITY
            ===================================================================== -->
-      <section id="tab-security" class="tab-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-
-          <!-- Change Admin Password -->
-          <div class="lg:col-span-6 soft-card rounded-2xl p-5 sm:p-6">
-            <h2 class="font-serif-display text-xl font-bold text-[#2B080D] mb-1">Change Admin Password</h2>
-            <p class="text-xs text-[#683A42] mb-5">Use a strong 10+ character password with uppercase, lowercase, numbers &amp; symbols.</p>
-
-            <form id="changePwdForm" onsubmit="handleChangePassword(event)" class="space-y-4">
+      <section id="tab-backup" class="tab-panel" style="display:none;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start;">
+          <div class="surface-card" style="padding:26px;">
+            <h2 class="serif" style="font-size:21px;color:var(--maroon);margin-bottom:4px;">Change Admin Password</h2>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Use a strong 10+ character password.</p>
+            <form onsubmit="handleChangePassword(event)" style="display:flex;flex-direction:column;gap:12px;">
               <div>
-                <label for="newPwd1" class="block text-xs font-bold uppercase text-[#4A0D16] mb-1.5">New Strong Password *</label>
-                <input id="newPwd1" type="password" required minlength="10" placeholder="Minimum 10 characters" class="admin-input" />
+                <label for="newPwd1" class="field-label">New Password *</label>
+                <input id="newPwd1" type="password" required minlength="10" placeholder="Minimum 10 characters" class="input-ctrl" />
               </div>
               <div>
-                <label for="newPwd2" class="block text-xs font-bold uppercase text-[#4A0D16] mb-1.5">Confirm New Password *</label>
-                <input id="newPwd2" type="password" required minlength="10" placeholder="Re-enter new password" class="admin-input" />
+                <label for="newPwd2" class="field-label">Confirm Password *</label>
+                <input id="newPwd2" type="password" required minlength="10" placeholder="Re-enter password" class="input-ctrl" />
               </div>
-              <button id="changePwdBtn" type="submit" class="btn-gold px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold">
-                Update Password
-              </button>
+              <button id="changePwdBtn" type="submit" class="btn">Update Password</button>
             </form>
           </div>
 
-          <!-- Storefront Quick Shortcuts (Zero .html jargon) -->
-          <div class="lg:col-span-6 soft-card rounded-2xl p-5 sm:p-6 space-y-4">
-            <div>
-              <h2 class="font-serif-display text-xl font-bold text-[#2B080D] mb-1">Storefront Quick Links</h2>
-              <p class="text-xs text-[#683A42] mb-4">Open any live page of your showroom website directly in a new tab.</p>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs font-bold">
-                <a href="index.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-[#FAF3E8] border border-[#E5C573]/65 rounded-xl px-3.5 py-2.5 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
-                  <span>Home Page</span><span>↗</span>
-                </a>
-                <a href="gold.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-[#FAF3E8] border border-[#E5C573]/65 rounded-xl px-3.5 py-2.5 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
-                  <span>Gold Collection</span><span>↗</span>
-                </a>
-                <a href="silver.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-[#FAF3E8] border border-[#E5C573]/65 rounded-xl px-3.5 py-2.5 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
-                  <span>Silver Collection</span><span>↗</span>
-                </a>
-                <a href="rates.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-[#FAF3E8] border border-[#E5C573]/65 rounded-xl px-3.5 py-2.5 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
-                  <span>Live Bullion Rates</span><span>↗</span>
-                </a>
-                <a href="contact.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between bg-[#FAF3E8] border border-[#E5C573]/65 rounded-xl px-3.5 py-2.5 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors sm:col-span-2">
-                  <span>Contact &amp; Showroom</span><span>↗</span>
-                </a>
-              </div>
+          <div class="surface-card" style="padding:26px;">
+            <h2 class="serif" style="font-size:21px;color:var(--maroon);margin-bottom:4px;">Catalogue Backup &amp; Storefront Pages</h2>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:16px;">Download a JSON snapshot of your categories, products, and settings anytime.</p>
+            <button type="button" class="btn outline" style="width:100%;margin-bottom:18px;" onclick="exportCatalogueBackup()">Download JSON Backup</button>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;font-weight:600;">
+              <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">Home Page ↗</a>
+              <a href="gold.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">Gold Page ↗</a>
+              <a href="silver.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">Silver Page ↗</a>
+              <a href="rates.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">Live Rates ↗</a>
+              <a href="scheme.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">12+1 Scheme ↗</a>
+              <a href="contact.html" target="_blank" rel="noopener noreferrer" class="btn outline sm">Contact Page ↗</a>
             </div>
           </div>
         </div>
       </section>
-
     </main>
   </div>
 
-  <!-- =========================================================================
-       MODAL 1: EDIT EXISTING PRODUCT
-       ========================================================================= -->
-  <div id="editProductModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="modal-pop bg-[#FFFDF8] border-2 border-[#E5C573] rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif-display text-xl font-bold text-[#2B080D]">Edit Design Details</h3>
-        <button type="button" onclick="closeEditProductModal()" class="w-8 h-8 rounded-full bg-[#4A0D16] text-[#F8E8BC] flex items-center justify-center">✕</button>
+  <!-- Edit Product Modal -->
+  <div id="editProductModal" class="modal-backdrop" onclick="if(event.target===this)closeEditProductModal()">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <h3 class="serif" style="font-size:21px;color:var(--maroon);">Edit Design Details</h3>
+        <button type="button" class="btn outline sm" onclick="closeEditProductModal()">✕</button>
       </div>
-
-      <form id="editProductForm" onsubmit="handleUpdateProduct(event)" class="space-y-3.5">
+      <form onsubmit="handleUpdateProduct(event)" style="display:flex;flex-direction:column;gap:12px;">
         <input type="hidden" id="editProdId" />
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Collection</label>
-            <select id="editProdMetal" onchange="populateCategorySelect('editProdMetal', 'editProdCategory')" class="admin-input">
+            <label class="field-label">Collection</label>
+            <select id="editProdMetal" onchange="populateCategorySelect('editProdMetal','editProdCategory')" class="input-ctrl">
               <option value="gold">Gold Collection</option>
               <option value="silver">Silver Collection</option>
             </select>
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Category</label>
-            <select id="editProdCategory" required class="admin-input"></select>
+            <label class="field-label">Category</label>
+            <select id="editProdCategory" required class="input-ctrl"></select>
           </div>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Design Title *</label>
-            <input id="editProdName" type="text" required class="admin-input" />
+            <label class="field-label">Design Title *</label>
+            <input id="editProdName" type="text" required class="input-ctrl" />
           </div>
           <div>
-            <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Purity Badge</label>
-            <input id="editProdPurity" type="text" class="admin-input" />
+            <label class="field-label">Purity Tag</label>
+            <input id="editProdPurity" type="text" class="input-ctrl" />
           </div>
         </div>
-
         <div>
-          <label class="block text-[11px] font-bold uppercase text-[#4A0D16] mb-1">Description</label>
-          <textarea id="editProdDesc" rows="3" class="admin-input"></textarea>
+          <label class="field-label">Description</label>
+          <textarea id="editProdDesc" rows="3" class="input-ctrl"></textarea>
         </div>
-
-        <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" onclick="closeEditProductModal()" class="px-4 py-2 rounded-xl border border-[#E5C573] text-xs font-bold text-[#4A0D16]">Cancel</button>
-          <button id="saveEditProdBtn" type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs font-bold">Save Changes</button>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" class="btn outline sm" onclick="closeEditProductModal()">Cancel</button>
+          <button id="saveEditProdBtn" type="submit" class="btn sm">Save Changes</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL 2: LIVE STOREFRONT PREVIEW (DESKTOP / MOBILE TOGGLE)
-       ========================================================================= -->
-  <div id="livePreviewModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex flex-col p-3 sm:p-5">
-    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 text-[#FFF9EE]">
-      <div class="flex items-center gap-2">
-        <span class="font-serif-display text-lg font-bold text-[#F8E8BC]">Live Storefront Preview</span>
-        <select id="previewPageSelect" onchange="reloadPreviewIframe()" class="rounded-lg bg-[#35060E] border border-[#E5C573]/60 px-2.5 py-1 text-xs text-[#FFF9EE]">
-          <option value="index.html">Home Page</option>
-          <option value="gold.html">Gold Collection</option>
-          <option value="silver.html">Silver Collection</option>
-          <option value="rates.html">Live Rates</option>
-          <option value="contact.html">Contact &amp; Showroom</option>
-        </select>
+  <!-- Live Storefront Preview Modal -->
+  <div id="livePreviewModal" class="modal-backdrop" style="padding:14px;" onclick="if(event.target===this)closeLivePreviewModal()">
+    <div style="width:100%;height:94vh;max-width:1360px;display:flex;flex-direction:column;gap:10px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#fffdf8;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <strong class="serif" style="font-size:18px;color:var(--gold-soft);">Live Storefront Preview</strong>
+          <select id="previewPageSelect" onchange="reloadPreviewIframe()" class="input-ctrl" style="width:auto;padding:6px 12px;font-size:12px;">
+            <option value="index.html">Home Page</option>
+            <option value="gold.html">Gold Collection</option>
+            <option value="silver.html">Silver Collection</option>
+            <option value="rates.html">Live Rates</option>
+            <option value="scheme.html">12+1 Scheme</option>
+            <option value="contact.html">Contact Us</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button type="button" class="btn light sm" onclick="setPreviewDevice('desktop')">Desktop</button>
+          <button type="button" class="btn light sm" onclick="setPreviewDevice('mobile')">Mobile</button>
+          <button type="button" class="btn danger sm" onclick="closeLivePreviewModal()">✕ Close</button>
+        </div>
       </div>
-
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="setPreviewDevice('desktop')" class="px-3 py-1 rounded-lg bg-[#35060E] border border-[#E5C573]/55 text-xs font-semibold hover:bg-[#4A0D16]">Desktop</button>
-        <button type="button" onclick="setPreviewDevice('mobile')" class="px-3 py-1 rounded-lg bg-[#35060E] border border-[#E5C573]/55 text-xs font-semibold hover:bg-[#4A0D16]">Mobile</button>
-        <button type="button" onclick="closeLivePreviewModal()" class="w-8 h-8 rounded-full bg-[#4A0D16] border border-[#E5C573] text-[#F8E8BC] font-bold">✕</button>
+      <div style="flex:1;display:flex;justify-content:center;overflow:hidden;">
+        <iframe id="livePreviewIframe" title="Storefront Preview" style="width:100%;height:100%;border:2px solid var(--gold);border-radius:18px;background:var(--ivory);transition:width 0.25s ease;"></iframe>
       </div>
-    </div>
-
-    <div class="flex-1 flex items-center justify-center overflow-hidden">
-      <iframe id="livePreviewIframe" src="" title="Live Storefront Preview" class="w-full h-full rounded-2xl border-2 border-[#E5C573]/70 bg-[#FAF3E8] shadow-2xl transition-all duration-300"></iframe>
     </div>
   </div>
 
-  <!-- =========================================================================
-       MODAL 3: CUSTOM CONFIRMATION DIALOG (ZERO BROWSER confirm() / alert())
-       ========================================================================= -->
-  <div id="confirmModal" class="hidden fixed inset-0 z-[70] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="modal-pop bg-[#FFFDF8] border-2 border-[#E5C573] rounded-3xl max-w-sm w-full p-6 shadow-2xl">
-      <h3 id="confirmTitle" class="font-serif-display text-xl font-bold text-[#2B080D]">Confirm Action</h3>
-      <p id="confirmBody" class="text-xs sm:text-sm text-[#683A42] mt-2 leading-relaxed"></p>
-      <div class="mt-5 flex items-center justify-end gap-2.5">
-        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-[#E5C573] text-xs font-bold text-[#4A0D16]">Cancel</button>
-        <button id="confirmOkBtn" type="button" onclick="executeConfirmAction()" class="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold">Confirm Delete</button>
+  <!-- Custom Confirm Modal -->
+  <div id="confirmModal" class="modal-backdrop" onclick="if(event.target===this)closeConfirmModal()">
+    <div class="modal-card" style="max-width:390px;">
+      <h3 id="confirmTitle" class="serif" style="font-size:21px;color:var(--maroon);">Confirm Action</h3>
+      <p id="confirmBody" style="font-size:13.5px;color:var(--muted);margin-top:8px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+        <button type="button" class="btn outline sm" onclick="closeConfirmModal()">Cancel</button>
+        <button type="button" class="btn danger sm" onclick="executeConfirmAction()">Confirm Delete</button>
       </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. INITIALIZATION, SECURITY GUARDS & STATE
-    // =========================================================================
-    const API = window.NBJ_API || {
-      isConfigured: () => false,
-      getClient: () => null,
-      formatINR: (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN")
-    };
+    const API = window.NBJ_API || { isConfigured: () => false, getClient: () => null };
     const BUCKET = (window.NBJ_CONFIG && window.NBJ_CONFIG.STORAGE_BUCKET) || "jewellery-images";
 
     let sb = null;
@@ -872,102 +1027,79 @@
     let replacingProductId = null;
     let replacingBannerKey = null;
     let confirmCallback = null;
-    let prodViewMode = "grid";
-
-    // Silent Brute-Force & 30-Minute Idle Auto-Logout Guards
     let failedAttempts = 0;
     let lockUntilMs = 0;
     let idleTimer = null;
 
-    const DEFAULT_REVIEWS = [
-      { name: "Snehal Deshmukh", avatarBg: "#7B1E3A", timeAgo: "2 weeks ago", text: "Purchased my bridal gold choker and antique bangles here. BIS 916 HUID hallmark transparency and warm service." },
-      { name: "Rajesh Kulkarni", avatarBg: "#1A73E8", timeAgo: "3 weeks ago", text: "Received 100% fair valuation on old gold exchange with karat-meter testing right in front of us." }
-    ];
-
     const BANNER_SLOTS = [
-      { key: "hero_image", label: "Hero Banner", fallback: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" },
-      { key: "gold_cover", label: "Gold Cover", fallback: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=600&q=80" },
-      { key: "silver_cover", label: "Silver Cover", fallback: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
-      { key: "showroom_image", label: "Showroom Photo", fallback: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80" },
-      { key: "brand_logo", label: "Brand Logo", fallback: "https://placehold.co/400x400/210308/E5C573?text=NBJ+Logo" }
+      { key: "brand_logo", label: "Brand Logo (All Pages)", fallback: "https://placehold.co/400x400/541b27/d9bf82?text=NBJ+Logo" },
+      { key: "hero_image", label: "Hero Model Banner", fallback: "https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=600&q=80" },
+      { key: "gold_cover", label: "Gold Box Cover", fallback: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" },
+      { key: "silver_cover", label: "Silver Box Cover", fallback: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
+      { key: "showroom_image", label: "Bridal Feature Photo", fallback: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=600&q=80" }
     ];
 
-    function formatINR(n) {
-      return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+    function formatINR(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
+    function escapeHtml(s) {
+      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
     }
 
-    function escapeHtml(str) {
-      return String(str == null ? "" : str)
-        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-    }
-
-    function showToast(msg, type = "success") {
-      const el = document.getElementById("toastEl");
-      el.textContent = msg;
-      el.className =
-        type === "error"
-          ? "fixed bottom-4 right-4 z-[90] max-w-sm px-4 py-3 rounded-2xl shadow-2xl border bg-[#35060E] border-red-400 text-red-100 text-xs sm:text-sm font-medium"
-          : "fixed bottom-4 right-4 z-[90] max-w-sm px-4 py-3 rounded-2xl shadow-2xl border bg-[#35060E] border-[#E5C573] text-[#F8E8BC] text-xs sm:text-sm font-medium";
-      el.classList.remove("hidden");
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => el.classList.add("hidden"), 3800);
+    function showToast(msg, isErr = false) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.style.borderColor = isErr ? "#f87171" : "var(--gold-soft)";
+      box.classList.add("show");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.remove("show"), 3600);
     }
 
     function resetIdleTimer() {
       if (isDemoPreview) return;
       clearTimeout(idleTimer);
       idleTimer = setTimeout(() => {
-        if (!document.getElementById("dashboardView").classList.contains("hidden")) {
+        if (document.getElementById("dashboardView").style.display !== "none") {
           handleLogout();
-          showToast("Signed out after 30 minutes of inactivity.", "error");
+          showToast("Signed out after 30 minutes of inactivity.", true);
         }
       }, 30 * 60 * 1000);
     }
+    ["click","keydown","mousemove","touchstart"].forEach((ev) => window.addEventListener(ev, resetIdleTimer, { passive: true }));
 
-    ["click", "keydown", "mousemove", "touchstart"].forEach((evt) => {
-      window.addEventListener(evt, resetIdleTimer, { passive: true });
-    });
-
-    // =========================================================================
-    // 2. AUTHENTICATION (SUPABASE AUTH + PREVIEW FALLBACK)
-    // =========================================================================
-    function toggleLoginPassword() {
-      const inp = document.getElementById("loginPassword");
-      const lbl = document.getElementById("togglePwdLabel");
-      const isPwd = inp.type === "password";
-      inp.type = isPwd ? "text" : "password";
-      lbl.textContent = isPwd ? "Hide" : "Show";
+    function syncAdminHeaderLogo() {
+      const url = settingsData.brand_logo || (homeConfigObj.brand && homeConfigObj.brand.logoUrl) || "";
+      const box = document.getElementById("adminLogoBox");
+      const img = document.getElementById("adminLogoImg");
+      const txt = document.getElementById("adminLogoText");
+      if (!url) return;
+      const probe = new Image();
+      probe.onload = () => {
+        box.classList.add("has-logo");
+        img.src = url;
+        img.style.display = "block";
+        txt.style.display = "none";
+      };
+      probe.src = url;
     }
 
-    function showLoginError(msg) {
-      const box = document.getElementById("loginErrorBox");
-      box.textContent = msg;
-      box.classList.remove("hidden");
+    function toggleLoginPassword() {
+      const inp = document.getElementById("loginPassword");
+      inp.type = inp.type === "password" ? "text" : "password";
     }
 
     async function handleLogin(e) {
       e.preventDefault();
-      const box = document.getElementById("loginErrorBox");
-      box.classList.add("hidden");
-
+      const errBox = document.getElementById("loginErrorBox");
+      errBox.style.display = "none";
       if (Date.now() < lockUntilMs) {
-        const secs = Math.ceil((lockUntilMs - Date.now()) / 1000);
-        showLoginError(`Too many attempts. Please try again in ${secs}s.`);
+        errBox.textContent = `Too many attempts. Try again in ${Math.ceil((lockUntilMs - Date.now()) / 1000)}s.`;
+        errBox.style.display = "block";
         return;
       }
-
-      if (!sb) {
-        enterPreviewDemoMode();
-        return;
-      }
-
+      if (!sb) { enterPreviewDemoMode(); return; }
       const email = document.getElementById("loginEmail").value.trim();
       const password = document.getElementById("loginPassword").value;
       const btn = document.getElementById("loginSubmitBtn");
-      btn.disabled = true;
-      btn.textContent = "Signing in...";
-
+      btn.disabled = true; btn.textContent = "Signing in...";
       try {
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         if (error) throw error;
@@ -975,227 +1107,149 @@
         openDashboard(data.user);
       } catch (err) {
         failedAttempts += 1;
-        if (failedAttempts >= 5) {
-          lockUntilMs = Date.now() + 60 * 1000;
-          failedAttempts = 0;
-          showLoginError("Temporarily locked for 60 seconds due to multiple failed attempts.");
-        } else {
-          showLoginError(err.message || "Invalid email or password.");
-        }
+        if (failedAttempts >= 5) { lockUntilMs = Date.now() + 60000; failedAttempts = 0; }
+        errBox.textContent = err.message || "Invalid email or password.";
+        errBox.style.display = "block";
       } finally {
-        btn.disabled = false;
-        btn.textContent = "Sign In";
+        btn.disabled = false; btn.textContent = "Sign In to Admin Panel →";
       }
     }
 
     async function handleLogout() {
-      if (sb && !isDemoPreview) {
-        try { await sb.auth.signOut(); } catch (e) {}
-      }
+      if (sb && !isDemoPreview) { try { await sb.auth.signOut(); } catch (e) {} }
       isDemoPreview = false;
-      document.getElementById("dashboardView").classList.add("hidden");
-      document.getElementById("loginView").classList.remove("hidden");
+      document.getElementById("dashboardView").style.display = "none";
+      document.getElementById("loginView").style.display = "flex";
       document.getElementById("loginPassword").value = "";
     }
 
+    function enterPreviewDemoMode() {
+      isDemoPreview = true;
+      categoriesData = [
+        { id: "c1", name: "Necklaces", metal: "gold", sort_order: 1 },
+        { id: "c2", name: "Bangles", metal: "gold", sort_order: 2 },
+        { id: "c3", name: "Payal", metal: "silver", sort_order: 1 },
+        { id: "c4", name: "Silver Coins", metal: "silver", sort_order: 2 }
+      ];
+      productsData = [
+        { id: "p1", name: "Bridal Kundan Necklace", metal: "gold", category_id: "c1", purity: "22K BIS 916", description: "Handcrafted Maharashtrian bridal necklace.", image_url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80", image_path: "" },
+        { id: "p2", name: "Bridal Ghungroo Payal", metal: "silver", category_id: "c3", purity: "925 Sterling", description: "Traditional pure silver payal.", image_url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80", image_path: "" }
+      ];
+      settingsData = { rate_mode: "auto", rate_24k: "122885", rate_22k: "112645", rate_18k: "92164", rate_silver: "144240" };
+      homeConfigObj = {
+        hero: { headlineLine1: "Jewellery for your", headlineLine2: "cherished moments." },
+        about: { para1: "Established in 2001 at Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar." },
+        showroom: { phone: "7972131775", whatsapp: "917972131775", address: "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar", timings: "10:30 AM – 8:30 PM · Open All Days" },
+        reviews: { items: [{ name: "Snehal Deshmukh", timeAgo: "2 weeks ago", text: "100% BIS 916 HUID transparency and warm family service." }] }
+      };
+      openDashboard({ email: "Preview Mode" });
+    }
+
     function openDashboard(user) {
-      document.getElementById("loginView").classList.add("hidden");
-      document.getElementById("dashboardView").classList.remove("hidden");
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("dashboardView").style.display = "block";
       document.getElementById("adminEmailLabel").textContent = (user && user.email) || "Showroom Admin";
       resetIdleTimer();
       loadAllData();
       fetchLiveApiPreview();
     }
 
-    function enterPreviewDemoMode() {
-      isDemoPreview = true;
-      categoriesData = [
-        { id: "c1", name: "Necklaces & Sets", metal: "gold", sort_order: 1 },
-        { id: "c2", name: "Bangles & Kadas", metal: "gold", sort_order: 2 },
-        { id: "c3", name: "Rings", metal: "gold", sort_order: 3 },
-        { id: "c4", name: "Earrings & Jhumkas", metal: "gold", sort_order: 4 },
-        { id: "c5", name: "Silver Payal", metal: "silver", sort_order: 1 },
-        { id: "c6", name: "Silver Coins & Gifts", metal: "silver", sort_order: 2 }
-      ];
-      productsData = [
-        { id: "p1", name: "Royal Bridal Kundan Choker", metal: "gold", category_id: "c1", purity: "22K BIS 916", description: "Handcrafted antique bridal choker.", image_url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80", image_path: "" },
-        { id: "p2", name: "Antique Carved Gold Bangles", metal: "gold", category_id: "c2", purity: "22K BIS 916", description: "Traditional bridal bangle pair.", image_url: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=600&q=80", image_path: "" },
-        { id: "p3", name: "Heritage Floral Ruby Ring", metal: "gold", category_id: "c3", purity: "22K HUID", description: "Festive ruby gold ring.", image_url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=600&q=80", image_path: "" },
-        { id: "p4", name: "Traditional Ghungroo Payal", metal: "silver", category_id: "c5", purity: "925 Silver", description: "Handcrafted pure silver bridal anklets.", image_url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80", image_path: "" }
-      ];
-      settingsData = {
-        rate_mode: "auto",
-        rate_24k: "122885",
-        rate_22k: "112645",
-        rate_18k: "92164",
-        rate_silver: "144240"
-      };
-      homeConfigObj = {
-        hero: { headlineLine1: "Jewellery for", headlineLine2: "every occasion" },
-        about: { para1: "Established in 2001 at Gajanan Mandir Chowk, Garkheda, New Baviskar Jewellers is a trusted family showroom in Chhatrapati Sambhajinagar." },
-        showroom: { phone: "7972131775", whatsapp: "917972131775", address: "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar", timings: "10:30 AM – 8:30 PM • Open All Days" },
-        reviews: { items: DEFAULT_REVIEWS }
-      };
-      openDashboard({ email: "Preview Mode (Live on Vercel)" });
-    }
-
-    // =========================================================================
-    // 3. TAB NAVIGATION & DATA LOADING
-    // =========================================================================
-    function switchTab(tabName) {
-      document.querySelectorAll(".tab-panel").forEach((el) => el.classList.add("hidden"));
-      const target = document.getElementById(`tab-${tabName}`);
-      if (target) target.classList.remove("hidden");
-      document.querySelectorAll(".nav-tab").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
+    function switchTab(name) {
+      document.querySelectorAll(".tab-panel").forEach((el) => { el.style.display = "none"; });
+      const target = document.getElementById(`tab-${name}`);
+      if (target) target.style.display = "flex";
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
     }
 
     async function loadAllData() {
-      if (isDemoPreview) {
-        refreshAllUI();
-        return;
-      }
+      if (isDemoPreview) { refreshAllUI(); return; }
       try {
         const [catRes, prodRes, setRes] = await Promise.all([
           sb.from("categories").select("*").order("sort_order", { ascending: true }).order("name", { ascending: true }),
           sb.from("products").select("*").order("created_at", { ascending: false }),
           sb.from("site_settings").select("key, value")
         ]);
-
         if (catRes.error) throw catRes.error;
         if (prodRes.error) throw prodRes.error;
         if (setRes.error) throw setRes.error;
-
         categoriesData = catRes.data || [];
         productsData = prodRes.data || [];
         settingsData = {};
         (setRes.data || []).forEach((r) => { settingsData[r.key] = r.value; });
-
-        try {
-          homeConfigObj = settingsData.homepage_config ? JSON.parse(settingsData.homepage_config) : {};
-        } catch (e) {
-          homeConfigObj = {};
-        }
+        try { homeConfigObj = settingsData.homepage_config ? JSON.parse(settingsData.homepage_config) : {}; } catch (e) { homeConfigObj = {}; }
         refreshAllUI();
-      } catch (err) {
-        showToast("Unable to load data: " + err.message, "error");
-      }
+      } catch (err) { showToast("Load error: " + err.message, true); }
     }
 
     function refreshAllUI() {
-      updateStats();
-      populateCategorySelect("prodMetal", "prodCategory");
-      populateProdListCategoryFilter();
-      renderProductsList();
-      renderCategoriesLists();
-      populateRatesForm();
-      renderBannersGrid();
-      populateHomepageForm();
-    }
-
-    function updateStats() {
+      syncAdminHeaderLogo();
       document.getElementById("statTotalProducts").textContent = productsData.length;
       document.getElementById("statGoldProducts").textContent = productsData.filter((p) => p.metal === "gold").length;
       document.getElementById("statSilverProducts").textContent = productsData.filter((p) => p.metal === "silver").length;
       const isManual = settingsData.rate_mode === "manual";
-      document.getElementById("statRateMode").textContent = isManual ? "Manual Showroom" : "Auto Live Rates";
-      if (isManual) {
-        document.getElementById("statQuick22k").textContent = `22K: ${formatINR(settingsData.rate_22k)} / 10g`;
-      }
+      document.getElementById("statRateMode").textContent = isManual ? "Manual Rates" : "Auto Live Rates";
+      if (isManual) document.getElementById("statQuick22k").textContent = `22K: ${formatINR(settingsData.rate_22k)} / 10g`;
+
+      populateCategorySelect("prodMetal", "prodCategory");
+      populateProdListCategoryFilter();
+      renderProductsList();
+      renderCategoriesLists();
+      renderBannersGrid();
+      populateRatesForm();
+      populateHomepageForm();
     }
 
     function toggleAddProductForm() {
-      const wrap = document.getElementById("addProductFormWrap");
-      const lbl = document.getElementById("toggleAddProdText");
-      const isHidden = wrap.classList.toggle("hidden");
-      lbl.textContent = isHidden ? "+ Add Design" : "Hide Form";
+      const form = document.getElementById("addProductForm");
+      const btn = document.getElementById("toggleAddProdBtn");
+      const hidden = form.style.display === "none";
+      form.style.display = hidden ? "grid" : "none";
+      btn.textContent = hidden ? "Hide Form" : "+ Add Design";
     }
 
-    function setProdViewMode(mode) {
-      prodViewMode = mode;
-      const gBtn = document.getElementById("viewModeGridBtn");
-      const lBtn = document.getElementById("viewModeListBtn");
-      if (mode === "grid") {
-        gBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#4A0D16] text-[#F8E8BC]";
-        lBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#4A0D16]";
-      } else {
-        lBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#4A0D16] text-[#F8E8BC]";
-        gBtn.className = "px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#4A0D16]";
-      }
-      renderProductsList();
-    }
-
-    function populateCategorySelect(metalSelectId, catSelectId, selectedCatId = "") {
-      const metal = document.getElementById(metalSelectId).value;
-      const select = document.getElementById(catSelectId);
+    function populateCategorySelect(metalId, catId, selectedId = "") {
+      const metal = document.getElementById(metalId).value;
+      const sel = document.getElementById(catId);
       const list = categoriesData.filter((c) => c.metal === metal);
-      if (list.length === 0) {
-        select.innerHTML = `<option value="">Add a ${metal} category first</option>`;
-        return;
-      }
-      select.innerHTML = list.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
-      if (selectedCatId && list.some((c) => c.id === selectedCatId)) {
-        select.value = selectedCatId;
-      }
+      sel.innerHTML = list.length ? list.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("") : `<option value="">Add a ${metal} category first</option>`;
+      if (selectedId && list.some((c) => c.id === selectedId)) sel.value = selectedId;
     }
 
     function populateProdListCategoryFilter() {
-      const metalFilter = document.getElementById("prodListFilter").value;
-      const catSelect = document.getElementById("prodListCatFilter");
-      const prevVal = catSelect.value;
-      const list = metalFilter === "all" ? categoriesData : categoriesData.filter((c) => c.metal === metalFilter);
-      catSelect.innerHTML = `<option value="all">All Categories</option>` + list
-        .map((c) => `<option value="${c.id}">${escapeHtml(c.name)}${metalFilter === "all" ? ` (${c.metal === "gold" ? "Gold" : "Silver"})` : ""}</option>`)
-        .join("");
-      if ([...catSelect.options].some((o) => o.value === prevVal)) {
-        catSelect.value = prevVal;
-      }
+      const metal = document.getElementById("prodListFilter").value;
+      const sel = document.getElementById("prodListCatFilter");
+      const prev = sel.value;
+      const list = metal === "all" ? categoriesData : categoriesData.filter((c) => c.metal === metal);
+      sel.innerHTML = `<option value="all">All Categories</option>` + list.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+      if ([...sel.options].some((o) => o.value === prev)) sel.value = prev;
     }
 
-    // =========================================================================
-    // 4. IMAGE COMPRESSION & SUPABASE STORAGE HELPERS
-    // =========================================================================
-    function previewUploadImage(event, imgId, placeholderId) {
-      const file = event.target.files && event.target.files[0];
+    function previewUploadImage(e, imgId, phId) {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       const img = document.getElementById(imgId);
-      const ph = document.getElementById(placeholderId);
+      const ph = document.getElementById(phId);
       img.src = URL.createObjectURL(file);
-      img.classList.remove("hidden");
-      if (ph) ph.classList.add("hidden");
+      img.style.display = "block";
+      if (ph) ph.style.display = "none";
     }
 
     function compressImageFile(file, maxDim = 1200, quality = 0.84) {
       return new Promise((resolve) => {
-        if (!file || !file.type.startsWith("image/") || file.size < 350 * 1024) {
-          resolve(file);
-          return;
-        }
+        if (!file || !file.type.startsWith("image/") || file.size < 350 * 1024) { resolve(file); return; }
         const img = new Image();
         const url = URL.createObjectURL(file);
         img.onload = () => {
           URL.revokeObjectURL(url);
           let { width, height } = img;
           if (width > maxDim || height > maxDim) {
-            if (width >= height) {
-              height = Math.round((height * maxDim) / width);
-              width = maxDim;
-            } else {
-              width = Math.round((width * maxDim) / height);
-              height = maxDim;
-            }
+            if (width >= height) { height = Math.round((height * maxDim) / width); width = maxDim; }
+            else { width = Math.round((width * maxDim) / height); height = maxDim; }
           }
           const canvas = document.createElement("canvas");
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
-          canvas.toBlob(
-            (blob) => resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file),
-            "image/jpeg",
-            quality
-          );
+          canvas.width = width; canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          canvas.toBlob((blob) => resolve(blob ? new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" }) : file), "image/jpeg", quality);
         };
         img.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
         img.src = url;
@@ -1217,9 +1271,6 @@
       try { await sb.storage.from(BUCKET).remove([path]); } catch (e) {}
     }
 
-    // =========================================================================
-    // 5. PRODUCTS CRUD (ADD, EDIT, REPLACE PHOTO, DELETE)
-    // =========================================================================
     async function handleAddProduct(e) {
       e.preventDefault();
       const metal = document.getElementById("prodMetal").value;
@@ -1227,55 +1278,33 @@
       const name = document.getElementById("prodName").value.trim();
       const purity = document.getElementById("prodPurity").value.trim();
       const description = document.getElementById("prodDesc").value.trim();
-      const fileInput = document.getElementById("prodImage");
-      const file = fileInput.files && fileInput.files[0];
-
-      if (!category_id) { showToast("Please add/select a category first.", "error"); return; }
-      if (!file) { showToast("Please choose a photo.", "error"); return; }
+      const file = document.getElementById("prodImage").files[0];
+      if (!category_id || !file) { showToast("Select category and photo.", true); return; }
 
       if (isDemoPreview) {
-        productsData.unshift({
-          id: "demo-" + Date.now(),
-          name, metal, category_id, purity, description,
-          image_url: URL.createObjectURL(file),
-          image_path: ""
-        });
+        productsData.unshift({ id: "d-" + Date.now(), name, metal, category_id, purity, description, image_url: URL.createObjectURL(file), image_path: "" });
         document.getElementById("addProductForm").reset();
-        document.getElementById("prodPreviewImg").classList.add("hidden");
-        document.getElementById("prodPreviewPlaceholder").classList.remove("hidden");
-        refreshAllUI();
-        showToast(`"${name}" added in Preview Mode!`);
-        return;
+        document.getElementById("prodPreviewImg").style.display = "none";
+        document.getElementById("prodPreviewPlaceholder").style.display = "block";
+        refreshAllUI(); showToast(`"${name}" added in Preview Mode!`); return;
       }
 
       const btn = document.getElementById("addProdBtn");
-      btn.disabled = true;
-      btn.innerHTML = `<span>Uploading...</span>`;
+      btn.disabled = true; btn.textContent = "Uploading...";
       let uploaded = null;
-
       try {
         uploaded = await uploadToBucket(file, metal);
-        const { error } = await sb.from("products").insert([{
-          name, metal, category_id, purity, description,
-          image_url: uploaded.url,
-          image_path: uploaded.path
-        }]);
+        const { error } = await sb.from("products").insert([{ name, metal, category_id, purity, description, image_url: uploaded.url, image_path: uploaded.path }]);
         if (error) throw error;
-
         document.getElementById("addProductForm").reset();
-        document.getElementById("prodPreviewImg").classList.add("hidden");
-        document.getElementById("prodPreviewPlaceholder").classList.remove("hidden");
-        populateCategorySelect("prodMetal", "prodCategory");
-
-        showToast(`"${name}" published live in ${metal === "gold" ? "Gold" : "Silver"} Collection!`);
+        document.getElementById("prodPreviewImg").style.display = "none";
+        document.getElementById("prodPreviewPlaceholder").style.display = "block";
+        showToast(`"${name}" published live!`);
         await loadAllData();
       } catch (err) {
         if (uploaded && uploaded.path) await removeFromBucket(uploaded.path);
-        showToast("Upload failed: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<span>Publish Design Live →</span>`;
-      }
+        showToast("Upload failed: " + err.message, true);
+      } finally { btn.disabled = false; btn.textContent = "Publish Design Live →"; }
     }
 
     function renderProductsList() {
@@ -1283,79 +1312,40 @@
       const q = (document.getElementById("prodSearch").value || "").trim().toLowerCase();
       const metalFilter = document.getElementById("prodListFilter").value;
       const catFilter = document.getElementById("prodListCatFilter").value;
-
       const catMap = {};
       categoriesData.forEach((c) => { catMap[c.id] = c.name; });
 
-      const list = productsData.filter((p) => {
-        const matchMetal = metalFilter === "all" || p.metal === metalFilter;
-        const matchCat = catFilter === "all" || p.category_id === catFilter;
-        const matchQ = !q || p.name.toLowerCase().includes(q) || (p.purity || "").toLowerCase().includes(q) || (catMap[p.category_id] || "").toLowerCase().includes(q);
-        return matchMetal && matchCat && matchQ;
-      });
-
+      const list = productsData.filter((p) =>
+        (metalFilter === "all" || p.metal === metalFilter) &&
+        (catFilter === "all" || p.category_id === catFilter) &&
+        (!q || p.name.toLowerCase().includes(q) || (catMap[p.category_id] || "").toLowerCase().includes(q))
+      );
       document.getElementById("filteredProdCount").textContent = `${list.length} item${list.length === 1 ? "" : "s"}`;
 
-      if (list.length === 0) {
-        grid.className = "block";
-        grid.innerHTML = `<div class="text-center py-10 text-xs sm:text-sm text-[#683A42] bg-[#FAF3E8]/80 rounded-2xl border border-dashed border-[#E5C573]">No matching designs found. Upload your first Gold or Silver design above!</div>`;
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;">No matching designs found.</div>`;
         return;
       }
 
-      if (prodViewMode === "list") {
-        grid.className = "space-y-2";
-        grid.innerHTML = list.map((p) => {
-          const catName = catMap[p.category_id] || "Uncategorized";
-          const badge = p.metal === "gold" ? "bg-[#4A0D16] text-[#F8E8BC]" : "bg-slate-800 text-slate-100";
-          return `
-            <article class="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-[#FFFDF8] border border-[#E5C573]/50 hover:border-[#C59B38] transition-colors">
-              <div class="flex items-center gap-3 min-w-0">
-                <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-12 h-12 rounded-lg object-cover bg-[#35060E] flex-shrink-0 border border-[#E5C573]/40" />
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="${badge} text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${escapeHtml(p.metal)}</span>
-                    <span class="text-[10.5px] font-bold text-[#B88E2F] truncate">${escapeHtml(catName)}</span>
-                    ${p.purity ? `<span class="text-[10px] text-[#683A42] hidden sm:inline">• ${escapeHtml(p.purity)}</span>` : ""}
-                  </div>
-                  <h3 class="font-serif-display text-sm font-bold text-[#2B080D] truncate mt-0.5">${escapeHtml(p.name)}</h3>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button type="button" onclick="openEditProductModal('${p.id}')" class="py-1.5 px-2.5 rounded-lg bg-[#FAF3E8] border border-[#E5C573] text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] text-[11px] font-bold">Edit</button>
-                <button type="button" onclick="triggerReplaceProductPhoto('${p.id}')" class="py-1.5 px-2.5 rounded-lg bg-[#FAF3E8] border border-[#E5C573] text-[#4A0D16] hover:bg-[#F8E8BC]/50 text-[11px] font-bold">Photo</button>
-                <button type="button" onclick="confirmDeleteProduct('${p.id}')" class="py-1.5 px-2.5 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-700 hover:text-white text-[11px] font-bold">Del</button>
-              </div>
-            </article>
-          `;
-        }).join("");
-        return;
-      }
-
-      grid.className = "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3.5";
-      grid.innerHTML = list.map((p) => {
-        const catName = catMap[p.category_id] || "Uncategorized";
-        const badge = p.metal === "gold" ? "bg-[#4A0D16] text-[#F8E8BC]" : "bg-slate-800 text-slate-100";
-        return `
-          <article class="soft-card soft-card-hover rounded-xl overflow-hidden bg-[#FFFDF8] flex flex-col">
-            <div class="relative aspect-square bg-[#35060E] overflow-hidden group">
-              <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              <span class="absolute top-2 left-2 ${badge} text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">${escapeHtml(p.metal)}</span>
-              ${p.purity ? `<span class="absolute bottom-2 left-2 bg-black/75 text-[#F8E8BC] border border-[#E5C573]/45 text-[9px] font-semibold px-2 py-0.5 rounded-full max-w-[85%] truncate">${escapeHtml(p.purity)}</span>` : ""}
+      grid.innerHTML = list.map((p) => `
+        <article class="prod-card">
+          <div class="prod-thumb">
+            <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <span class="prod-badge ${p.metal === "silver" ? "silver" : ""}">${escapeHtml(p.metal)}</span>
+          </div>
+          <div style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:8px;">
+            <div>
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#846833;">${escapeHtml(catMap[p.category_id] || "Jewellery")}</div>
+              <div class="serif" style="font-size:13.5px;color:var(--maroon);font-weight:600;margin-top:2px;">${escapeHtml(p.name)}</div>
             </div>
-            <div class="p-2.5 flex-1 flex flex-col justify-between">
-              <div>
-                <p class="text-[9.5px] font-bold uppercase tracking-wider text-[#B88E2F] truncate">${escapeHtml(catName)}</p>
-                <h3 class="font-serif-display text-[13px] font-bold text-[#2B080D] mt-0.5 leading-snug line-clamp-2">${escapeHtml(p.name)}</h3>
-              </div>
-              <div class="mt-2.5 pt-2 border-t border-[#E5C573]/30 grid grid-cols-3 gap-1">
-                <button type="button" onclick="openEditProductModal('${p.id}')" class="py-1 px-1 rounded-md bg-[#FAF3E8] border border-[#E5C573]/80 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] text-[10px] font-bold">Edit</button>
-                <button type="button" onclick="triggerReplaceProductPhoto('${p.id}')" class="py-1 px-1 rounded-md bg-[#FAF3E8] border border-[#E5C573]/80 text-[#4A0D16] hover:bg-[#F8E8BC]/50 text-[10px] font-bold">Photo</button>
-                <button type="button" onclick="confirmDeleteProduct('${p.id}')" class="py-1 px-1 rounded-md bg-red-50 border border-red-200 text-red-700 hover:bg-red-700 hover:text-white text-[10px] font-bold">Del</button>
-              </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;">
+              <button type="button" class="btn outline sm" style="padding:4px;font-size:10.5px;min-height:30px;" onclick="openEditProductModal('${p.id}')">Edit</button>
+              <button type="button" class="btn outline sm" style="padding:4px;font-size:10.5px;min-height:30px;" onclick="triggerReplaceProductPhoto('${p.id}')">Photo</button>
+              <button type="button" class="btn danger sm" style="padding:4px;font-size:10.5px;min-height:30px;" onclick="confirmDeleteProduct('${p.id}')">Del</button>
             </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+        </article>
+      `).join("");
     }
 
     function openEditProductModal(id) {
@@ -1367,189 +1357,133 @@
       document.getElementById("editProdName").value = p.name;
       document.getElementById("editProdPurity").value = p.purity || "";
       document.getElementById("editProdDesc").value = p.description || "";
-      document.getElementById("editProductModal").classList.remove("hidden");
+      document.getElementById("editProductModal").classList.add("open");
     }
-
-    function closeEditProductModal() {
-      document.getElementById("editProductModal").classList.add("hidden");
-    }
+    function closeEditProductModal() { document.getElementById("editProductModal").classList.remove("open"); }
 
     async function handleUpdateProduct(e) {
       e.preventDefault();
       const id = document.getElementById("editProdId").value;
-      const metal = document.getElementById("editProdMetal").value;
-      const category_id = document.getElementById("editProdCategory").value;
-      const name = document.getElementById("editProdName").value.trim();
-      const purity = document.getElementById("editProdPurity").value.trim();
-      const description = document.getElementById("editProdDesc").value.trim();
-
+      const payload = {
+        metal: document.getElementById("editProdMetal").value,
+        category_id: document.getElementById("editProdCategory").value,
+        name: document.getElementById("editProdName").value.trim(),
+        purity: document.getElementById("editProdPurity").value.trim(),
+        description: document.getElementById("editProdDesc").value.trim()
+      };
       if (isDemoPreview) {
-        const idx = productsData.findIndex((p) => p.id === id);
-        if (idx >= 0) productsData[idx] = { ...productsData[idx], metal, category_id, name, purity, description };
-        closeEditProductModal();
-        refreshAllUI();
-        showToast("Design updated in Preview Mode!");
-        return;
+        const i = productsData.findIndex((p) => p.id === id);
+        if (i >= 0) productsData[i] = { ...productsData[i], ...payload };
+        closeEditProductModal(); refreshAllUI(); showToast("Updated in Preview Mode!"); return;
       }
-
       const btn = document.getElementById("saveEditProdBtn");
       btn.disabled = true;
-      btn.textContent = "Saving...";
       try {
-        const { error } = await sb.from("products").update({ metal, category_id, name, purity, description }).eq("id", id);
+        const { error } = await sb.from("products").update(payload).eq("id", id);
         if (error) throw error;
-        closeEditProductModal();
-        showToast("Design updated live!");
-        await loadAllData();
-      } catch (err) {
-        showToast("Update failed: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Save Changes";
-      }
+        closeEditProductModal(); showToast("Design updated live!"); await loadAllData();
+      } catch (err) { showToast("Update failed: " + err.message, true); }
+      finally { btn.disabled = false; }
     }
 
-    function triggerReplaceProductPhoto(id) {
-      replacingProductId = id;
-      const inp = document.getElementById("replaceProductFileInput");
-      inp.value = "";
-      inp.click();
-    }
-
+    function triggerReplaceProductPhoto(id) { replacingProductId = id; const i = document.getElementById("replaceProductFileInput"); i.value = ""; i.click(); }
     async function handleReplaceProductPhotoSelected(e) {
       const file = e.target.files && e.target.files[0];
-      if (!file || !replacingProductId) return;
       const prod = productsData.find((p) => p.id === replacingProductId);
-      if (!prod) return;
-
-      if (isDemoPreview) {
-        prod.image_url = URL.createObjectURL(file);
-        refreshAllUI();
-        showToast("Photo replaced in Preview Mode!");
-        return;
-      }
-
-      showToast("Uploading new photo...");
+      if (!file || !prod) return;
+      if (isDemoPreview) { prod.image_url = URL.createObjectURL(file); refreshAllUI(); showToast("Photo replaced!"); return; }
+      showToast("Replacing photo...");
       try {
-        const uploaded = await uploadToBucket(file, prod.metal);
-        const { error } = await sb.from("products").update({ image_url: uploaded.url, image_path: uploaded.path }).eq("id", prod.id);
+        const up = await uploadToBucket(file, prod.metal);
+        const { error } = await sb.from("products").update({ image_url: up.url, image_path: up.path }).eq("id", prod.id);
         if (error) throw error;
         if (prod.image_path) await removeFromBucket(prod.image_path);
-        showToast("Photo replaced & old image cleaned!");
-        await loadAllData();
-      } catch (err) {
-        showToast("Photo replace failed: " + err.message, "error");
-      } finally {
-        replacingProductId = null;
-      }
+        showToast("Photo replaced live!"); await loadAllData();
+      } catch (err) { showToast("Replace failed: " + err.message, true); }
+      finally { replacingProductId = null; }
     }
 
     function confirmDeleteProduct(id) {
       const p = productsData.find((x) => x.id === id);
       if (!p) return;
-      openConfirmModal("Delete Design?", `Remove "${p.name}" permanently from your storefront?`, async () => {
-        if (isDemoPreview) {
-          productsData = productsData.filter((x) => x.id !== id);
-          refreshAllUI();
-          showToast("Design deleted in Preview Mode.");
-          return;
-        }
-        try {
-          const { error } = await sb.from("products").delete().eq("id", id);
-          if (error) throw error;
-          if (p.image_path) await removeFromBucket(p.image_path);
-          showToast(`"${p.name}" deleted from storefront.`);
-          await loadAllData();
-        } catch (err) {
-          showToast("Delete failed: " + err.message, "error");
-        }
+      openConfirmModal("Delete Design?", `Remove "${p.name}" permanently?`, async () => {
+        if (isDemoPreview) { productsData = productsData.filter((x) => x.id !== id); refreshAllUI(); showToast("Deleted."); return; }
+        const { error } = await sb.from("products").delete().eq("id", id);
+        if (error) { showToast(error.message, true); return; }
+        if (p.image_path) await removeFromBucket(p.image_path);
+        showToast("Deleted from storefront."); await loadAllData();
       });
     }
 
-    // =========================================================================
-    // 6. CATEGORIES CRUD
-    // =========================================================================
     async function handleAddCategory(e) {
       e.preventDefault();
       const metal = document.getElementById("catMetal").value;
       const name = document.getElementById("catName").value.trim();
       const sort_order = parseInt(document.getElementById("catSort").value, 10) || 0;
-      if (!name) return;
-
-      if (isDemoPreview) {
-        categoriesData.push({ id: "c-" + Date.now(), name, metal, sort_order });
-        document.getElementById("catName").value = "";
-        refreshAllUI();
-        showToast(`"${name}" added in Preview Mode!`);
-        return;
-      }
-
-      const btn = document.getElementById("addCatBtn");
-      btn.disabled = true;
-      try {
-        const { error } = await sb.from("categories").insert([{ name, metal, sort_order }]);
-        if (error) throw error;
-        document.getElementById("catName").value = "";
-        showToast(`"${name}" added to ${metal === "gold" ? "Gold" : "Silver"} Collection!`);
-        await loadAllData();
-      } catch (err) {
-        showToast("Could not add category: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-      }
+      if (isDemoPreview) { categoriesData.push({ id: "c-" + Date.now(), name, metal, sort_order }); document.getElementById("catName").value = ""; refreshAllUI(); showToast("Category added!"); return; }
+      const { error } = await sb.from("categories").insert([{ name, metal, sort_order }]);
+      if (error) { showToast(error.message, true); return; }
+      document.getElementById("catName").value = ""; showToast(`"${name}" added!`); await loadAllData();
     }
 
     function renderCategoriesLists() {
-      const goldCats = categoriesData.filter((c) => c.metal === "gold");
-      const silverCats = categoriesData.filter((c) => c.metal === "silver");
-      document.getElementById("goldCatCount").textContent = goldCats.length;
-      document.getElementById("silverCatCount").textContent = silverCats.length;
-
-      const build = (cats) => cats.length === 0
-        ? `<p class="col-span-full text-xs text-[#683A42] italic py-3">No categories yet.</p>`
-        : cats.map((c) => {
-            const count = productsData.filter((p) => p.category_id === c.id).length;
-            return `
-              <div class="flex items-center justify-between gap-2 bg-[#FAF3E8]/90 border border-[#E5C573]/55 hover:border-[#C59B38] rounded-xl px-3 py-2 transition-colors">
-                <div class="min-w-0">
-                  <p class="font-bold text-xs sm:text-[13px] text-[#2B080D] truncate">${escapeHtml(c.name)}</p>
-                  <p class="text-[10.5px] text-[#683A42]">${count} design${count === 1 ? "" : "s"} • #${c.sort_order}</p>
-                </div>
-                <button type="button" onclick="confirmDeleteCategory('${c.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-700 hover:text-white text-[10.5px] font-bold flex-shrink-0">
-                  Delete
-                </button>
-              </div>
-            `;
-          }).join("");
-
-      document.getElementById("goldCategoriesList").innerHTML = build(goldCats);
-      document.getElementById("silverCategoriesList").innerHTML = build(silverCats);
+      const gold = categoriesData.filter((c) => c.metal === "gold");
+      const silver = categoriesData.filter((c) => c.metal === "silver");
+      document.getElementById("goldCatCount").textContent = gold.length;
+      document.getElementById("silverCatCount").textContent = silver.length;
+      const build = (arr) => arr.length ? arr.map((c) => `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--ivory);border:1px solid var(--line);">
+          <div><strong style="font-size:13px;color:var(--maroon);">${escapeHtml(c.name)}</strong><div style="font-size:11px;color:var(--muted);">Order #${c.sort_order}</div></div>
+          <button type="button" class="btn danger sm" onclick="confirmDeleteCategory('${c.id}')">Delete</button>
+        </div>
+      `).join("") : `<p style="font-size:12.5px;color:var(--muted);">No categories yet.</p>`;
+      document.getElementById("goldCategoriesList").innerHTML = build(gold);
+      document.getElementById("silverCategoriesList").innerHTML = build(silver);
     }
 
     function confirmDeleteCategory(id) {
       const c = categoriesData.find((x) => x.id === id);
       if (!c) return;
-      openConfirmModal("Delete Category?", `Remove "${c.name}" category? Existing designs in this category will remain safe.`, async () => {
-        if (isDemoPreview) {
-          categoriesData = categoriesData.filter((x) => x.id !== id);
-          refreshAllUI();
-          showToast("Category removed in Preview Mode.");
-          return;
-        }
-        try {
-          const { error } = await sb.from("categories").delete().eq("id", id);
-          if (error) throw error;
-          showToast(`"${c.name}" deleted.`);
-          await loadAllData();
-        } catch (err) {
-          showToast("Delete failed: " + err.message, "error");
-        }
+      openConfirmModal("Delete Category?", `Remove "${c.name}"?`, async () => {
+        if (isDemoPreview) { categoriesData = categoriesData.filter((x) => x.id !== id); refreshAllUI(); return; }
+        const { error } = await sb.from("categories").delete().eq("id", id);
+        if (error) { showToast(error.message, true); return; }
+        showToast("Category deleted."); await loadAllData();
       });
     }
 
-    // =========================================================================
-    // 7. LIVE RATES & PRICING CONTROL
-    // =========================================================================
+    function renderBannersGrid() {
+      document.getElementById("bannersGrid").innerHTML = BANNER_SLOTS.map((slot) => `
+        <div class="banner-card">
+          <div class="banner-thumb"><img src="${escapeHtml(settingsData[slot.key] || slot.fallback)}" alt="${escapeHtml(slot.label)}" /></div>
+          <div style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--maroon);">${escapeHtml(slot.label)}</span>
+            <button type="button" class="btn outline sm" onclick="triggerReplaceBanner('${slot.key}')">Change</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function triggerReplaceBanner(key) { replacingBannerKey = key; const i = document.getElementById("replaceBannerFileInput"); i.value = ""; i.click(); }
+    async function handleReplaceBannerPhotoSelected(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !replacingBannerKey) return;
+      if (isDemoPreview) { settingsData[replacingBannerKey] = URL.createObjectURL(file); refreshAllUI(); showToast("Updated in Preview Mode!"); return; }
+      showToast("Uploading photo...");
+      try {
+        const up = await uploadToBucket(file, "branding");
+        const rows = [{ key: replacingBannerKey, value: up.url }];
+        if (replacingBannerKey === "brand_logo") {
+          homeConfigObj.brand = { ...(homeConfigObj.brand || {}), logoUrl: up.url };
+          rows.push({ key: "homepage_config", value: JSON.stringify(homeConfigObj) });
+        }
+        const { error } = await sb.from("site_settings").upsert(rows, { onConflict: "key" });
+        if (error) throw error;
+        showToast("Logo / photo published live across all pages!"); await loadAllData();
+      } catch (err) { showToast("Upload failed: " + err.message, true); }
+      finally { replacingBannerKey = null; }
+    }
+
     function populateRatesForm() {
       document.getElementById("rateMode").value = settingsData.rate_mode === "manual" ? "manual" : "auto";
       document.getElementById("rate24k").value = settingsData.rate_24k || "122885";
@@ -1557,19 +1491,16 @@
       document.getElementById("rate18k").value = settingsData.rate_18k || "92164";
       document.getElementById("rateSilver").value = settingsData.rate_silver || "144240";
     }
-
     function autoFillFrom24k() {
       const r24 = Number(document.getElementById("rate24k").value) || 0;
       if (!r24) return;
       document.getElementById("rate22k").value = Math.round(r24 * (22 / 24));
       document.getElementById("rate18k").value = Math.round(r24 * (18 / 24));
-      showToast("22K & 18K calculated from 24K rate!");
+      showToast("22K & 18K calculated!");
     }
 
     async function fetchLiveApiPreview() {
       const statusEl = document.getElementById("liveApiStatusText");
-      statusEl.textContent = "Syncing live bullion prices...";
-
       let live = null;
       try {
         const res = await fetch("/api/rates", { cache: "no-store" });
@@ -1578,29 +1509,18 @@
           if (json && json.isLive && json.gold24k) live = json;
         }
       } catch (e) {}
-
       if (!live) {
         try {
-          const [gRes, sRes] = await Promise.all([
-            fetch("https://api.gold-api.com/price/XAU/INR"),
-            fetch("https://api.gold-api.com/price/XAG/INR")
-          ]);
+          const [gRes, sRes] = await Promise.all([fetch("https://api.gold-api.com/price/XAU/INR"), fetch("https://api.gold-api.com/price/XAG/INR")]);
           const oz = 31.1034768;
           const gJson = gRes.ok ? await gRes.json() : null;
           const sJson = sRes.ok ? await sRes.json() : null;
           if (gJson && gJson.price) {
             const g24 = Math.round(((Number(gJson.price) / oz) * 1.157) * 10);
-            live = {
-              gold24k: g24,
-              gold22k: Math.round(g24 * (22 / 24)),
-              gold18k: Math.round(g24 * (18 / 24)),
-              silver1kg: sJson && sJson.price ? Math.round(((Number(sJson.price) / oz) * 1.182) * 1000) : 144240,
-              updatedAt: "Live India Benchmark"
-            };
+            live = { gold24k: g24, gold22k: Math.round(g24 * (22/24)), gold18k: Math.round(g24 * (18/24)), silver1kg: sJson && sJson.price ? Math.round(((Number(sJson.price) / oz) * 1.182) * 1000) : 144240, updatedAt: "Live India Benchmark" };
           }
         } catch (e) {}
       }
-
       if (live) {
         liveApiRatesCache = live;
         document.getElementById("liveMon24k").textContent = formatINR(live.gold24k);
@@ -1608,21 +1528,17 @@
         document.getElementById("liveMon18k").textContent = formatINR(live.gold18k);
         document.getElementById("liveMonSilver").textContent = formatINR(live.silver1kg);
         statusEl.textContent = live.updatedAt || "Live India Benchmark";
-        if (settingsData.rate_mode !== "manual") {
-          document.getElementById("statQuick22k").textContent = `22K: ${formatINR(live.gold22k)} / 10g`;
-        }
-      } else {
-        statusEl.textContent = "Using showroom rates";
-      }
+        if (settingsData.rate_mode !== "manual") document.getElementById("statQuick22k").textContent = `22K: ${formatINR(live.gold22k)} / 10g`;
+      } else { statusEl.textContent = "Using showroom verified rates"; }
     }
 
     function copyLiveRatesToForm() {
-      if (!liveApiRatesCache) { showToast("Live rates still syncing...", "error"); return; }
+      if (!liveApiRatesCache) { showToast("Live rates still syncing...", true); return; }
       document.getElementById("rate24k").value = liveApiRatesCache.gold24k;
       document.getElementById("rate22k").value = liveApiRatesCache.gold22k;
       document.getElementById("rate18k").value = liveApiRatesCache.gold18k;
       document.getElementById("rateSilver").value = liveApiRatesCache.silver1kg;
-      showToast("Live rates copied to form! Click Publish to save.");
+      showToast("Live rates copied into form!");
     }
 
     async function handleSaveRates(e) {
@@ -1634,155 +1550,59 @@
         { key: "rate_18k", value: String(document.getElementById("rate18k").value) },
         { key: "rate_silver", value: String(document.getElementById("rateSilver").value) }
       ];
-
-      if (isDemoPreview) {
-        rows.forEach((r) => { settingsData[r.key] = r.value; });
-        updateStats();
-        showToast("Rates saved in Preview Mode!");
-        return;
-      }
-
-      const btn = document.getElementById("saveRatesBtn");
-      btn.disabled = true;
-      btn.textContent = "Publishing...";
-      try {
-        const { error } = await sb.from("site_settings").upsert(rows, { onConflict: "key" });
-        if (error) throw error;
-        showToast("Pricing updated across your entire website!");
-        await loadAllData();
-      } catch (err) {
-        showToast("Could not save rates: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Publish Pricing Across Site →";
-      }
-    }
-
-    // =========================================================================
-    // 8. STOREFRONT PHOTOS, CONTENT & REVIEWS MANAGER
-    // =========================================================================
-    function renderBannersGrid() {
-      const grid = document.getElementById("bannersGrid");
-      grid.innerHTML = BANNER_SLOTS.map((slot) => {
-        const url = settingsData[slot.key] || slot.fallback;
-        return `
-          <div class="rounded-xl overflow-hidden border border-[#E5C573]/55 bg-[#FFFDF8] flex flex-col">
-            <div class="aspect-[4/3] bg-[#35060E] overflow-hidden">
-              <img src="${escapeHtml(url)}" alt="${escapeHtml(slot.label)}" class="w-full h-full object-cover" />
-            </div>
-            <div class="p-2.5 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-[#2B080D] truncate">${escapeHtml(slot.label)}</span>
-              <button type="button" onclick="triggerReplaceBanner('${slot.key}')" class="px-2.5 py-1 rounded-lg bg-[#FAF3E8] border border-[#E5C573] text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] text-[10px] font-bold">
-                Change
-              </button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function triggerReplaceBanner(key) {
-      replacingBannerKey = key;
-      const inp = document.getElementById("replaceBannerFileInput");
-      inp.value = "";
-      inp.click();
-    }
-
-    async function handleReplaceBannerPhotoSelected(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !replacingBannerKey) return;
-
-      if (isDemoPreview) {
-        settingsData[replacingBannerKey] = URL.createObjectURL(file);
-        renderBannersGrid();
-        showToast("Banner updated in Preview Mode!");
-        return;
-      }
-
-      showToast("Uploading storefront photo...");
-      try {
-        const uploaded = await uploadToBucket(file, "banners");
-        const updates = [{ key: replacingBannerKey, value: uploaded.url }];
-        if (replacingBannerKey === "brand_logo") {
-          homeConfigObj.brand = { ...(homeConfigObj.brand || {}), logoUrl: uploaded.url };
-          updates.push({ key: "homepage_config", value: JSON.stringify(homeConfigObj) });
-        }
-        const { error } = await sb.from("site_settings").upsert(updates, { onConflict: "key" });
-        if (error) throw error;
-        showToast("Storefront photo published live!");
-        await loadAllData();
-      } catch (err) {
-        showToast("Upload failed: " + err.message, "error");
-      } finally {
-        replacingBannerKey = null;
-      }
+      if (isDemoPreview) { rows.forEach((r) => { settingsData[r.key] = r.value; }); refreshAllUI(); showToast("Rates saved!"); return; }
+      const { error } = await sb.from("site_settings").upsert(rows, { onConflict: "key" });
+      if (error) { showToast(error.message, true); return; }
+      showToast("Pricing published across site!"); await loadAllData();
     }
 
     function populateHomepageForm() {
-      const h = homeConfigObj.hero || {};
-      const a = homeConfigObj.about || {};
-      const s = homeConfigObj.showroom || {};
-      document.getElementById("hpHero1").value = h.headlineLine1 || "Jewellery for";
-      document.getElementById("hpHero2").value = h.headlineLine2 || "every occasion";
-      document.getElementById("hpAboutPara").value = a.para1 || "Established in 2001 at Gajanan Mandir Chowk, Garkheda, New Baviskar Jewellers is a trusted family showroom in Chhatrapati Sambhajinagar for pure 22K BIS 916 HUID hallmarked gold and finest 925 silver ornaments.";
+      const h = homeConfigObj.hero || {}, a = homeConfigObj.about || {}, s = homeConfigObj.showroom || {}, sec = homeConfigObj.sections || {};
+      document.getElementById("hpHero1").value = h.headlineLine1 || "Jewellery for your";
+      document.getElementById("hpHero2").value = h.headlineLine2 || "cherished moments.";
+      document.getElementById("hpAboutPara").value = a.para1 || "Established in 2001 at Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar.";
       document.getElementById("hpPhone").value = s.phone || "7972131775";
       document.getElementById("hpWhatsapp").value = s.whatsapp || "917972131775";
       document.getElementById("hpAddress").value = s.address || "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar";
-      document.getElementById("hpTimings").value = s.timings || "10:30 AM – 8:30 PM • Open All Days";
+      document.getElementById("hpTimings").value = s.timings || "10:30 AM – 8:30 PM · Open All Days";
+      document.getElementById("secRates").checked = sec.rates !== false;
+      document.getElementById("secCollections").checked = sec.collections !== false;
+      document.getElementById("secBridal").checked = sec.bridal !== false;
+      document.getElementById("secScheme").checked = sec.scheme !== false;
+      document.getElementById("secTrust").checked = sec.trust !== false;
+      document.getElementById("secReviews").checked = sec.reviews !== false;
+      document.getElementById("secVisit").checked = sec.visit !== false;
       renderReviewsAdminList();
     }
 
     async function handleSaveHomepageContent(e) {
       e.preventDefault();
-      homeConfigObj.hero = {
-        ...(homeConfigObj.hero || {}),
-        headlineLine1: document.getElementById("hpHero1").value.trim(),
-        headlineLine2: document.getElementById("hpHero2").value.trim()
+      homeConfigObj.hero = { ...(homeConfigObj.hero || {}), headlineLine1: document.getElementById("hpHero1").value.trim(), headlineLine2: document.getElementById("hpHero2").value.trim() };
+      homeConfigObj.about = { ...(homeConfigObj.about || {}), para1: document.getElementById("hpAboutPara").value.trim() };
+      homeConfigObj.showroom = { ...(homeConfigObj.showroom || {}), phone: document.getElementById("hpPhone").value.trim(), whatsapp: document.getElementById("hpWhatsapp").value.trim(), address: document.getElementById("hpAddress").value.trim(), timings: document.getElementById("hpTimings").value.trim() };
+      homeConfigObj.sections = {
+        rates: document.getElementById("secRates").checked,
+        collections: document.getElementById("secCollections").checked,
+        bridal: document.getElementById("secBridal").checked,
+        scheme: document.getElementById("secScheme").checked,
+        trust: document.getElementById("secTrust").checked,
+        reviews: document.getElementById("secReviews").checked,
+        visit: document.getElementById("secVisit").checked
       };
-      homeConfigObj.about = {
-        ...(homeConfigObj.about || {}),
-        para1: document.getElementById("hpAboutPara").value.trim()
-      };
-      homeConfigObj.showroom = {
-        ...(homeConfigObj.showroom || {}),
-        phone: document.getElementById("hpPhone").value.trim(),
-        whatsapp: document.getElementById("hpWhatsapp").value.trim(),
-        address: document.getElementById("hpAddress").value.trim(),
-        timings: document.getElementById("hpTimings").value.trim()
-      };
-
-      if (isDemoPreview) {
-        showToast("Storefront content saved in Preview Mode!");
-        return;
-      }
-
-      const btn = document.getElementById("saveHpBtn");
-      btn.disabled = true;
-      btn.textContent = "Saving...";
-      try {
-        const { error } = await sb.from("site_settings").upsert([{ key: "homepage_config", value: JSON.stringify(homeConfigObj) }], { onConflict: "key" });
-        if (error) throw error;
-        showToast("Storefront content published live!");
-      } catch (err) {
-        showToast("Save failed: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Save Storefront Content →";
-      }
+      if (isDemoPreview) { showToast("Saved in Preview Mode!"); return; }
+      const { error } = await sb.from("site_settings").upsert([{ key: "homepage_config", value: JSON.stringify(homeConfigObj) }], { onConflict: "key" });
+      if (error) { showToast(error.message, true); return; }
+      showToast("Storefront settings published live!");
     }
 
     function renderReviewsAdminList() {
-      const items = (homeConfigObj.reviews && homeConfigObj.reviews.items) || DEFAULT_REVIEWS;
-      const box = document.getElementById("reviewsAdminList");
-      box.innerHTML = items.map((rev, idx) => `
-        <div class="p-3 rounded-xl bg-[#FFFDF8] border border-[#E5C573]/50 flex items-start justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs font-bold text-[#2B080D]">${escapeHtml(rev.name)} <span class="font-normal text-[#683A42]">• ${escapeHtml(rev.timeAgo || "Verified")}</span></p>
-            <p class="text-[11.5px] text-[#683A42] mt-0.5 line-clamp-2">&ldquo;${escapeHtml(rev.text)}&rdquo;</p>
-          </div>
-          <button type="button" onclick="deleteReviewAt(${idx})" class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 hover:bg-red-700 hover:text-white text-[10px] font-bold flex-shrink-0">Del</button>
+      const items = (homeConfigObj.reviews && homeConfigObj.reviews.items) || [];
+      document.getElementById("reviewsAdminList").innerHTML = items.map((r, i) => `
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--ivory);border:1px solid var(--line);">
+          <div><strong style="font-size:12.5px;color:var(--maroon);">${escapeHtml(r.name)}</strong> <span style="font-size:11px;color:var(--muted);">· ${escapeHtml(r.timeAgo || "Verified")}</span><p style="font-size:12px;color:#4d4135;margin-top:2px;">&ldquo;${escapeHtml(r.text)}&rdquo;</p></div>
+          <button type="button" class="btn danger sm" onclick="deleteReviewAt(${i})">Del</button>
         </div>
-      `).join("");
+      `).join("") || `<p style="font-size:12.5px;color:var(--muted);">No reviews yet.</p>`;
     }
 
     async function handleAddReview(e) {
@@ -1790,134 +1610,68 @@
       const name = document.getElementById("revName").value.trim();
       const timeAgo = document.getElementById("revTime").value.trim() || "Recently";
       const text = document.getElementById("revText").value.trim();
-      if (!name || !text) return;
-
-      const current = (homeConfigObj.reviews && homeConfigObj.reviews.items) ? [...homeConfigObj.reviews.items] : [...DEFAULT_REVIEWS];
-      const colors = ["#7B1E3A", "#1A73E8", "#0F9D58", "#B06000", "#8E24AA", "#00796B"];
-      current.unshift({ name, timeAgo, text, avatarBg: colors[current.length % colors.length] });
-      homeConfigObj.reviews = { ...(homeConfigObj.reviews || {}), items: current };
-
-      document.getElementById("revName").value = "";
-      document.getElementById("revTime").value = "";
-      document.getElementById("revText").value = "";
+      const cur = (homeConfigObj.reviews && homeConfigObj.reviews.items) ? [...homeConfigObj.reviews.items] : [];
+      cur.unshift({ name, timeAgo, text });
+      homeConfigObj.reviews = { ...(homeConfigObj.reviews || {}), items: cur };
+      document.getElementById("revName").value = ""; document.getElementById("revTime").value = ""; document.getElementById("revText").value = "";
       renderReviewsAdminList();
-
-      if (isDemoPreview) { showToast("Review added in Preview Mode!"); return; }
-      try {
-        const { error } = await sb.from("site_settings").upsert([{ key: "homepage_config", value: JSON.stringify(homeConfigObj) }], { onConflict: "key" });
-        if (error) throw error;
-        showToast("Customer review published live!");
-      } catch (err) {
-        showToast("Save failed: " + err.message, "error");
-      }
+      if (!isDemoPreview) await sb.from("site_settings").upsert([{ key: "homepage_config", value: JSON.stringify(homeConfigObj) }], { onConflict: "key" });
+      showToast("Review published!");
     }
 
-    async function deleteReviewAt(idx) {
-      const current = (homeConfigObj.reviews && homeConfigObj.reviews.items) ? [...homeConfigObj.reviews.items] : [...DEFAULT_REVIEWS];
-      current.splice(idx, 1);
-      homeConfigObj.reviews = { ...(homeConfigObj.reviews || {}), items: current };
+    async function deleteReviewAt(i) {
+      const cur = (homeConfigObj.reviews && homeConfigObj.reviews.items) ? [...homeConfigObj.reviews.items] : [];
+      cur.splice(i, 1);
+      homeConfigObj.reviews = { ...(homeConfigObj.reviews || {}), items: cur };
       renderReviewsAdminList();
-      if (isDemoPreview) { showToast("Review removed."); return; }
-      try {
-        const { error } = await sb.from("site_settings").upsert([{ key: "homepage_config", value: JSON.stringify(homeConfigObj) }], { onConflict: "key" });
-        if (error) throw error;
-        showToast("Customer review deleted.");
-      } catch (err) {
-        showToast("Delete failed: " + err.message, "error");
-      }
+      if (!isDemoPreview) await sb.from("site_settings").upsert([{ key: "homepage_config", value: JSON.stringify(homeConfigObj) }], { onConflict: "key" });
+      showToast("Review removed.");
     }
 
-    // =========================================================================
-    // 9. PASSWORD CHANGE, LIVE PREVIEW MODAL & CONFIRM DIALOG
-    // =========================================================================
     async function handleChangePassword(e) {
       e.preventDefault();
-      const p1 = document.getElementById("newPwd1").value;
-      const p2 = document.getElementById("newPwd2").value;
-      if (p1 !== p2) { showToast("Passwords do not match.", "error"); return; }
-      if (isDemoPreview) { showToast("Password change works on your live site."); return; }
-
-      const btn = document.getElementById("changePwdBtn");
-      btn.disabled = true;
-      btn.textContent = "Updating...";
-      try {
-        const { error } = await sb.auth.updateUser({ password: p1 });
-        if (error) throw error;
-        document.getElementById("changePwdForm").reset();
-        showToast("Admin password updated successfully!");
-      } catch (err) {
-        showToast("Could not update password: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Update Password";
-      }
+      const p1 = document.getElementById("newPwd1").value, p2 = document.getElementById("newPwd2").value;
+      if (p1 !== p2) { showToast("Passwords do not match.", true); return; }
+      if (isDemoPreview) { showToast("Available on live site."); return; }
+      const { error } = await sb.auth.updateUser({ password: p1 });
+      if (error) { showToast(error.message, true); return; }
+      document.getElementById("newPwd1").value = ""; document.getElementById("newPwd2").value = "";
+      showToast("Password updated!");
     }
 
-    function openLivePreviewModal() {
-      document.getElementById("livePreviewModal").classList.remove("hidden");
-      setPreviewDevice("desktop");
-      reloadPreviewIframe();
+    function exportCatalogueBackup() {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), categories: categoriesData, products: productsData, settings: settingsData }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `nbj-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("Backup JSON downloaded!");
     }
 
-    function closeLivePreviewModal() {
-      document.getElementById("livePreviewModal").classList.add("hidden");
-      document.getElementById("livePreviewIframe").src = "";
-    }
+    function openLivePreviewModal() { document.getElementById("livePreviewModal").classList.add("open"); setPreviewDevice("desktop"); reloadPreviewIframe(); }
+    function closeLivePreviewModal() { document.getElementById("livePreviewModal").classList.remove("open"); document.getElementById("livePreviewIframe").src = ""; }
+    function reloadPreviewIframe() { document.getElementById("livePreviewIframe").src = `${document.getElementById("previewPageSelect").value}?t=${Date.now()}`; }
+    function setPreviewDevice(m) { document.getElementById("livePreviewIframe").style.width = m === "mobile" ? "390px" : "100%"; }
 
-    function reloadPreviewIframe() {
-      const page = document.getElementById("previewPageSelect").value || "index.html";
-      document.getElementById("livePreviewIframe").src = `${page}?preview=${Date.now()}`;
-    }
+    function openConfirmModal(t, b, fn) { document.getElementById("confirmTitle").textContent = t; document.getElementById("confirmBody").textContent = b; confirmCallback = fn; document.getElementById("confirmModal").classList.add("open"); }
+    function closeConfirmModal() { document.getElementById("confirmModal").classList.remove("open"); confirmCallback = null; }
+    async function executeConfirmAction() { const fn = confirmCallback; closeConfirmModal(); if (typeof fn === "function") await fn(); }
 
-    function setPreviewDevice(mode) {
-      const iframe = document.getElementById("livePreviewIframe");
-      iframe.style.width = mode === "mobile" ? "390px" : "100%";
-    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { closeEditProductModal(); closeLivePreviewModal(); closeConfirmModal(); }
+    });
 
-    function openConfirmModal(title, body, onConfirm) {
-      document.getElementById("confirmTitle").textContent = title;
-      document.getElementById("confirmBody").textContent = body;
-      confirmCallback = onConfirm;
-      document.getElementById("confirmModal").classList.remove("hidden");
-    }
-
-    function closeConfirmModal() {
-      document.getElementById("confirmModal").classList.add("hidden");
-      confirmCallback = null;
-    }
-
-    async function executeConfirmAction() {
-      const fn = confirmCallback;
-      closeConfirmModal();
-      if (typeof fn === "function") await fn();
-    }
-
-    // =========================================================================
-    // 10. BOOTSTRAP ON PAGE LOAD
-    // =========================================================================
     async function bootAdmin() {
       if (API.isConfigured()) {
         sb = API.getClient();
         try {
           const { data } = await sb.auth.getSession();
-          if (data && data.session && data.session.user) {
-            openDashboard(data.session.user);
-          }
+          if (data && data.session && data.session.user) openDashboard(data.session.user);
         } catch (e) {}
       } else {
-        // Only shown in local editor preview when config.js isn't attached
-        document.getElementById("previewDemoLoginWrap").classList.remove("hidden");
+        document.getElementById("previewDemoLoginWrap").style.display = "block";
       }
     }
-
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        closeEditProductModal();
-        closeLivePreviewModal();
-        closeConfirmModal();
-      }
-    });
-
     bootAdmin();
   </script>
 </body>
