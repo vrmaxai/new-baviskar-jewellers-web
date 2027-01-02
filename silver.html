@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Silver Jewellery Collection | New Baviskar Jewellers — Pure 925 &amp; 999 Silver</title>
-  <meta name="description" content="Explore Pure 925 Sterling &amp; 999 Fine Silver Jewellery at New Baviskar Jewellers, Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar. Payal, Rings, Chains, Coins &amp; Festive Gifts." />
+  <meta name="description" content="Explore Certified 925 Sterling &amp; 999 Pure Silver Jewellery at New Baviskar Jewellers, Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar. Payal, Rings, Chains, Coins &amp; Pooja Silver Articles." />
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Clean Modern Luxury Fonts: Lora (Headings) + Inter (Body & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS v2 CDN & Central Site Configuration -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,724 +17,1549 @@
 
   <style>
     /* =========================================================================
-       1. ROYAL VELVET MAROON, IVORY CREAM & CHAMPAGNE GOLD DESIGN TOKENS
+       1. CLIENT ROYAL IVORY DESIGN TOKENS (100% MATCHED WITH HOME & GOLD PAGE)
        ========================================================================= */
     :root {
-      --maroon-deepest: #210308;
-      --maroon-dark: #38070F;
-      --maroon-primary: #4A0D16;
-      --maroon-glow: #631522;
-      --cream-canvas: #FAF3E8;
-      --cream-warm: #F2E7D5;
-      --silk-surface: #FFFDF8;
-      --gold-light: #F8E8BC;
-      --gold-champagne: #E5C573;
-      --gold-mid: #D4AF55;
-      --gold-antique: #B88E2F;
-      --text-espresso: #2B080D;
-      --text-muted: #683A42;
-      --text-ivory: #FFF9EE;
+      --ivory: #f7f2e8;
+      --champagne: #d8c3a5;
+      --gold: #b69549;
+      --gold-soft: #d9bf82;
+      --maroon: #541b27;
+      --maroon-dark: #3b1019;
+      --maroon-light: #6d2635;
+      --ink: #24211e;
+      --muted: #6e6152;
+      --white: #fffdf8;
+      --line: #ded4c4;
+      --shadow-soft: 0 14px 34px -14px rgba(84, 27, 39, 0.14), 0 4px 14px -6px rgba(182, 149, 73, 0.14);
+      --shadow-lift: 0 22px 44px -14px rgba(84, 27, 39, 0.22), 0 8px 20px -8px rgba(182, 149, 73, 0.22);
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--cream-canvas);
-      background-image:
-        radial-gradient(circle at 12% 16%, rgba(229, 197, 115, 0.1) 0%, transparent 38%),
-        radial-gradient(circle at 88% 45%, rgba(74, 13, 22, 0.04) 0%, transparent 40%);
-      color: var(--text-espresso);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    h1, h2, h3, .serif, .num {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      margin: 0;
+    }
+    p { margin: 0; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. SOFT-SHADOW ELEVATION SYSTEM
+       2. AUTO-SCROLLING TOP MARQUEE PATTI
        ========================================================================= */
-    .soft-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
-      border: 1px solid rgba(229, 197, 115, 0.52);
-      box-shadow:
-        0 14px 34px -12px rgba(56, 7, 15, 0.12),
-        0 5px 14px -6px rgba(184, 142, 47, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.34s ease, border-color 0.28s ease;
+    .marquee-bar {
+      background: linear-gradient(90deg, var(--maroon-dark) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+      color: #f6e7cc;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(182, 149, 73, 0.35);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
     }
-
-    .soft-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(212, 175, 85, 0.95);
-      box-shadow:
-        0 24px 46px -12px rgba(56, 7, 15, 0.2),
-        0 8px 22px -6px rgba(212, 175, 85, 0.26);
-    }
-
-    /* =========================================================================
-       3. SLIDING MARQUEE & EXECUTIVE NAVBAR
-       ========================================================================= */
-    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
     .marquee-track {
       display: inline-flex;
       align-items: center;
+      white-space: nowrap;
       width: max-content;
       animation: nbjMarquee 36s linear infinite;
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-bar:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 22px;
+    }
+    .marquee-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-soft);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
     @keyframes nbjMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    .nav-link-gold { position: relative; padding-bottom: 3px; }
-    .nav-link-gold::after {
+    /* =========================================================================
+       3. STATELY & CLEAN HEADER (MATCHED WITH HOME & GOLD PAGE)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.28s ease;
+    }
+    .site-header.scrolled {
+      box-shadow: 0 10px 28px -12px rgba(84, 27, 39, 0.16);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .brand-crest {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--maroon);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .brand-crest.has-logo {
+      width: auto;
+      min-width: 54px;
+      max-width: 82px;
+      height: 54px;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .brand-link:hover .brand-crest { transform: scale(1.03); }
+    .brand-crest img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      display: none;
+      background: transparent;
+    }
+    .brand-crest .crest-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #f6e7cc;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--maroon);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #846a36;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .main-nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .main-nav a::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: 0;
+      bottom: -2px;
       width: 0;
       height: 1.5px;
-      background: linear-gradient(90deg, #C59B38, #F8E8BC);
-      transition: width 0.25s ease;
+      background: var(--gold);
+      transition: width 0.24s ease;
     }
-    .nav-link-gold:hover::after,
-    .nav-link-gold.active::after { width: 100%; }
+    .main-nav a:hover,
+    .main-nav a.active { color: var(--maroon); }
+    .main-nav a:hover::after,
+    .main-nav a.active::after { width: 100%; }
 
-    /* =========================================================================
-       4. METALLIC BUTTONS & CATEGORY PILLS
-       ========================================================================= */
-    .btn-gold-luxury {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #FAF0D1 0%, #E7C879 48%, #C49935 100%);
-      color: #2B080D;
-      border: 1px solid #FFF5D8;
-      box-shadow: 0 8px 20px -6px rgba(33, 3, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.24s ease, filter 0.24s ease, box-shadow 0.24s ease;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .btn-gold-luxury::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -135%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
-      transform: skewX(-22deg);
-      transition: left 0.65s ease;
-      pointer-events: none;
+    .dot-menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+      flex-shrink: 0;
     }
-    .btn-gold-luxury:hover::after { left: 165%; }
-    .btn-gold-luxury:hover { transform: translateY(-2px); filter: brightness(1.04); }
-
-    .btn-outline-gold {
-      background: rgba(33, 3, 8, 0.48);
-      color: #FFF9EE;
-      border: 1px solid rgba(229, 197, 115, 0.72);
-      backdrop-filter: blur(8px);
-      transition: all 0.24s ease;
-    }
-    .btn-outline-gold:hover {
-      background: rgba(229, 197, 115, 0.18);
-      border-color: #F8E8BC;
-      color: #F8E8BC;
+    .dot-menu-btn:hover {
+      background: var(--maroon);
+      color: #f6e7cc;
+      border-color: var(--maroon);
       transform: translateY(-1px);
     }
 
-    .cat-pill {
-      background-color: var(--silk-surface);
-      color: var(--maroon-primary);
-      border: 1px solid rgba(197, 155, 56, 0.55);
-      box-shadow: 0 4px 12px -4px rgba(56, 7, 15, 0.08);
-      transition: all 0.24s ease;
+    .scroll-progress {
+      height: 2px;
+      width: 100%;
+      background: transparent;
+    }
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--maroon));
+      transition: width 0.08s linear;
+    }
+
+    /* =========================================================================
+       4. BUTTONS
+       ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: #fffdf8;
+      border: 1px solid var(--maroon);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
       white-space: nowrap;
     }
-    .cat-pill:hover {
-      border-color: var(--maroon-primary);
-      background-color: #FFF7E4;
-      transform: translateY(-1px);
+    .btn:hover {
+      background: var(--maroon-light);
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px -8px rgba(84, 27, 39, 0.42);
     }
-    .cat-pill.active {
-      background: linear-gradient(135deg, #4A0D16 0%, #35060E 100%);
-      color: #F8E8BC;
-      border-color: #E5C573;
-      box-shadow: 0 10px 22px -8px rgba(56, 7, 15, 0.45);
+    .btn.outline {
+      background: transparent;
+      color: var(--maroon);
+      border-color: #9e7e46;
     }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .btn.outline:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .btn.light {
+      background: var(--white);
+      color: var(--maroon);
+      border-color: var(--white);
+    }
+    .btn.light:hover {
+      background: var(--ivory);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25);
+    }
+    .btn.sm {
+      min-height: 38px;
+      padding: 8px 18px;
+      font-size: 12.5px;
+    }
 
     /* =========================================================================
-       5. PAGE HERO, LIVE PULSE & SKELETON SHIMMER
+       5. ROYAL IVORY SILVER COLLECTION HERO BANNER
        ========================================================================= */
-    .page-hero-velvet {
-      background: radial-gradient(circle at 80% 35%, #5C131F 0%, #4A0D16 46%, #35060E 78%, #210308 100%);
+    .collection-hero {
+      background: linear-gradient(135deg, #fffdf8 0%, #f5efe4 62%, #eae2d5 100%);
+      border-bottom: 1px solid var(--line);
       position: relative;
       overflow: hidden;
     }
+    .collection-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 24%, rgba(160, 168, 178, 0.18) 0%, transparent 46%);
+      pointer-events: none;
+    }
+    .collection-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 42px 5% 38px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #846833;
+      margin-bottom: 12px;
+    }
+    .breadcrumb a:hover { color: var(--maroon); text-decoration: underline; }
+    .collection-hero h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+    .collection-hero p {
+      font-size: 15px;
+      color: #544639;
+      max-width: 560px;
+    }
 
+    .live-rate-pill {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--white);
+      border: 1px solid rgba(182, 149, 73, 0.55);
+      border-top: 2.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .live-rate-pill:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
     .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 9999px;
-      background: #4ADE80;
-      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2f9e59;
+      box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55);
+      animation: pulseDot 2s infinite;
       flex-shrink: 0;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
-      animation: livePulse 2s infinite;
     }
-    @keyframes livePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      50% { transform: scale(1.2); box-shadow: 0 0 0 5px rgba(74, 222, 128, 0); }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(47, 158, 89, 0); }
     }
-
-    .skeleton-pulse {
-      background: linear-gradient(90deg, #F2E7D5 25%, #FAF3E8 50%, #F2E7D5 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite;
+    .live-rate-pill small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #846a36;
     }
-    @keyframes shimmer {
-      0% { background-position: 200% 0; }
-      100% { background-position: -200% 0; }
+    .live-rate-pill .num {
+      display: block;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+    .live-rate-pill .sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
     }
 
     /* =========================================================================
-       6. FROSTED-GLASS LUXURY MODALS
+       6. STICKY CATEGORY FILTER BAR & SEARCH TOOLBAR
        ========================================================================= */
-    .modal-backdrop {
+    .filter-toolbar {
+      position: sticky;
+      top: 84px;
+      z-index: 30;
+      background: rgba(247, 242, 232, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .filter-toolbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .subcat-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+    }
+    .subcat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--maroon);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .subcat-btn:hover {
+      border-color: var(--gold);
+      background: #fdf9f0;
+      transform: translateY(-1px);
+    }
+    .subcat-btn.active {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+      box-shadow: 0 8px 18px -6px rgba(84, 27, 39, 0.36);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .search-box {
+      position: relative;
+      width: 230px;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 14px 8px 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13px;
+      transition: border-color 0.2s ease;
+    }
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--maroon);
+    }
+    .count-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+      background: var(--white);
+      border: 1px solid var(--line);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       7. FRAMELESS SQUARE EDITORIAL PRODUCT GRID (MATCHED WITH HOME & GOLD)
+       ========================================================================= */
+    .catalogue-section {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 5% 64px;
+      flex: 1;
+    }
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px 20px;
+    }
+    .grid-fade-in {
+      animation: gridFade 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes gridFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cat-card {
+      display: flex;
+      flex-direction: column;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+    }
+    .cat-pic {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #e6d8c5;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+    .cat-pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+    .cat-card:hover .cat-pic img {
+      transform: scale(1.045);
+      filter: brightness(1.04);
+    }
+    .cat-pic-tag {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(36, 25, 26, 0.76);
+      backdrop-filter: blur(6px);
+      color: #f6e7cc;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      max-width: calc(100% - 16px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 0 2px;
+      min-width: 0;
+    }
+    .cat-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--maroon);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      width: 100%;
+    }
+    .cat-title:hover { text-decoration: underline; }
+    .cat-sub-cat {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-wa-row {
+      display: flex;
+      align-items: center;
+      margin-top: 2px;
+    }
+    .cat-wa-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #7c5f2c;
+      background: rgba(255, 253, 248, 0.9);
+      border: 1px solid rgba(182, 149, 73, 0.45);
+      border-radius: 999px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .cat-wa-tag svg { flex-shrink: 0; color: #2f855a; }
+    .cat-wa-tag:hover {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fffdf8;
+    }
+    .cat-wa-tag:hover svg { color: #f6e7cc; }
+
+    /* =========================================================================
+       8. NUMBERED PAGINATION BAR (PAGE 1, 2, 3...)
+       ========================================================================= */
+    .pagination-wrap {
+      margin-top: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .page-btn {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--maroon);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+    .page-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: #fdf9f0;
+      transform: translateY(-1px);
+    }
+    .page-btn.active {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+      box-shadow: 0 8px 18px -6px rgba(84, 27, 39, 0.4);
+    }
+    .page-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+    .pagination-info {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Empty State & Bespoke Gifting Band */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 48px 24px;
+      text-align: center;
+      max-width: 560px;
+      margin: 12px auto;
+      box-shadow: var(--shadow-soft);
+    }
+    .empty-state h3 { font-size: 24px; color: var(--maroon); margin-bottom: 8px; }
+    .empty-state p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+
+    .bespoke-band {
+      margin-top: 56px;
+      background: radial-gradient(circle at 85% 25%, #672130 0%, var(--maroon) 58%, var(--maroon-dark) 100%);
+      border: 1px solid rgba(217, 191, 130, 0.4);
+      border-radius: 22px;
+      padding: 36px 40px;
+      color: #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lift);
+    }
+    .bespoke-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+    .bespoke-band h2 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      color: #fffdf8;
+      margin-bottom: 6px;
+    }
+    .bespoke-band p {
+      font-size: 14px;
+      color: #eadcc8;
+      max-width: 560px;
+    }
+    .bespoke-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       9. MODERN BOUTIQUE 4-COLUMN FOOTER (MATCHED WITH HOME & GOLD PAGE)
+       ========================================================================= */
+    .site-footer {
+      background: #24191a;
+      color: #f4e8d5;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-concierge {
+      background: linear-gradient(90deg, var(--maroon-dark) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+      border-bottom: 1px solid rgba(182, 149, 73, 0.35);
+      padding: 26px 5%;
+    }
+    .footer-concierge-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-concierge h3 { font-size: 22px; color: #fffdf8; }
+    .footer-concierge p { font-size: 13.5px; color: #e6d5bc; margin-top: 3px; }
+    .footer-concierge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .footer-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 5% 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 36px;
+      font-size: 13.5px;
+    }
+    .footer-brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .footer-brand-logo {
+      height: 50px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      display: none;
+      flex-shrink: 0;
+    }
+    .footer-brand-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #fffdf8;
+    }
+    .footer-brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold-soft);
+      margin-top: 3px;
+    }
+    .footer-desc {
+      margin-top: 14px;
+      color: #cbbba3;
+      max-width: 310px;
+      line-height: 1.65;
+    }
+    .footer-bis-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 191, 130, 0.35);
+      background: rgba(255, 253, 248, 0.04);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+    }
+    .footer-col h4 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fffdf8;
+      margin: 0 0 14px;
+    }
+    .footer-col a {
+      display: block;
+      margin: 8px 0;
+      color: #d7c7af;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-col a:hover { color: var(--gold-soft); transform: translateX(3px); }
+    .footer-col .muted-line { color: #cbbba3; margin: 8px 0; line-height: 1.6; }
+    .footer-bottom {
+      border-top: 1px solid rgba(217, 191, 130, 0.18);
+      padding: 18px 5%;
+      font-size: 12px;
+      color: #b5a389;
+    }
+    .footer-bottom-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       10. SLIDE-OVER 3-DOT DRAWER, QUICK-VIEW POPUP & MODALS
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(36, 25, 26, 0.58);
+      backdrop-filter: blur(6px);
       opacity: 0;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(56, 7, 15, 0.65) 0%, rgba(16, 2, 5, 0.86) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: opacity 0.26s ease;
+      transition: opacity 0.28s ease;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
-    .modal-dialog {
-      transform: scale(0.95) translateY(14px);
-      opacity: 0;
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 61;
+      width: 86%;
+      max-width: 340px;
+      background: var(--white);
+      border-left: 1px solid var(--line);
+      box-shadow: -16px 0 42px rgba(36, 25, 26, 0.24);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 22px 26px;
+      overflow-y: auto;
     }
-    .modal-backdrop.open .modal-dialog { transform: scale(1) translateY(0); opacity: 1; }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-nav { display: flex; flex-direction: column; margin: 14px 0 20px; }
+    .drawer-nav a, .drawer-nav button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 13px 4px;
+      border: 0;
+      border-bottom: 1px solid #eee4d5;
+      background: transparent;
+      text-align: left;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      color: var(--maroon);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    .drawer-nav a:hover, .drawer-nav button:hover { color: #846833; padding-left: 6px; }
+    .drawer-actions { display: flex; flex-direction: column; gap: 10px; }
 
-    .luxury-window-light {
-      background: linear-gradient(165deg, #FFFFFF 0%, #FFFDF8 60%, #FAF3E8 100%);
-      border: 1.5px solid rgba(212, 175, 85, 0.85);
-      box-shadow: 0 30px 75px -12px rgba(33, 3, 8, 0.52);
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(36, 25, 26, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      background: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(36, 25, 26, 0.35);
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-dialog h2 { font-size: 26px; color: var(--maroon); margin-bottom: 8px; padding-right: 36px; }
+    .modal-dialog p.modal-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .field { display: block; margin: 12px 0; font-size: 12.5px; font-weight: 600; color: var(--maroon); }
+    .field input, .field select {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--maroon); background: #fff; }
+    .modal-total {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--maroon);
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 16px 0 18px;
+      text-align: center;
+    }
+
+    /* Product Quick-View Popup Card */
+    .qv-dialog {
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 28px 64px rgba(36, 25, 26, 0.38);
+      animation: modalIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .qv-grid { display: grid; grid-template-columns: 1fr 1.05fr; }
+    .qv-media { position: relative; background: #e6d8c5; min-height: 340px; overflow: hidden; }
+    .qv-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .qv-purity-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(36, 25, 26, 0.84);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(217, 191, 130, 0.65);
+      color: #f6e7cc;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .qv-body {
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .qv-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8c6d37;
+      margin-bottom: 6px;
+    }
+    .qv-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.25;
+      padding-right: 28px;
+    }
+    .qv-desc { font-size: 14px; color: #4d4135; line-height: 1.65; margin-top: 10px; }
+    .qv-trust-box {
+      margin-top: 14px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #5c4d3e;
+      line-height: 1.55;
+    }
+    .qv-trust-box strong { display: block; color: var(--maroon); margin-bottom: 3px; font-size: 12.5px; }
+    .qv-actions { display: flex; flex-direction: column; gap: 9px; }
+    .qv-sub-links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--maroon);
+    }
+    .qv-sub-links a:hover { color: #8c6d37; text-decoration: underline; }
+
+    /* =========================================================================
+       11. RESPONSIVE DESIGN (TABLET & MOBILE)
+       ========================================================================= */
+    @media (max-width: 1024px) {
+      .main-nav { display: none; }
+      .header-book-btn { display: none; }
+      .editorial-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 14px; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { padding: 10px 4.5%; gap: 10px; }
+      .brand-crest { width: 46px; height: 46px; }
+      .brand-crest.has-logo { min-width: 46px; max-width: 70px; height: 46px; }
+      .brand-crest .crest-text { font-size: 14px; }
+      .brand-name { font-size: 15px; letter-spacing: 0.03em; }
+      .brand-sub { font-size: 9.5px; }
+      .dot-menu-btn { width: 38px; height: 38px; }
+
+      .collection-hero-inner { padding: 28px 4.5% 26px; gap: 18px; }
+      .live-rate-pill { width: 100%; justify-content: space-between; padding: 12px 16px; }
+
+      .filter-toolbar { top: 68px; }
+      .filter-toolbar-inner { padding: 12px 4.5%; gap: 10px; }
+      .subcat-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        width: 100%;
+      }
+      .subcat-bar::-webkit-scrollbar { display: none; }
+      .subcat-btn { padding: 7px 14px; font-size: 12px; }
+      .toolbar-right { width: 100%; }
+      .search-box { flex: 1 1 auto; width: auto; }
+
+      .catalogue-section { padding: 26px 4.5% 48px; }
+      .editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+      .cat-pic { border-radius: 9px; }
+      .cat-pic-tag { font-size: 8.5px; padding: 2px 6px; left: 6px; bottom: 6px; }
+      .cat-title { font-size: 13px; }
+      .cat-wa-tag { font-size: 10px; padding: 3px 8px; }
+
+      .bespoke-band { padding: 26px 20px; }
+      .footer-main { grid-template-columns: 1fr; gap: 28px; }
+      .qv-grid { grid-template-columns: 1fr; }
+      .qv-media { min-height: 260px; aspect-ratio: 1 / 1; }
+      .qv-body { padding: 20px 18px; }
+      .qv-title { font-size: 20px; padding-right: 0; }
     }
   </style>
 </head>
-
-<body class="min-h-screen flex flex-col selection:bg-[#4A0D16] selection:text-[#F8E8BC]">
+<body>
 
   <!-- =========================================================================
-       01. TOP TRUST MARQUEE & EXECUTIVE NAVBAR
+       01. AUTO-SCROLLING TOP MARQUEE PATTI
        ========================================================================= -->
-  <div class="h-[28px] bg-[#210308] text-[#E5C573] border-b border-[#E5C573]/30 flex items-center text-[10.5px] sm:text-[11.5px] font-medium tracking-wide">
-    <div class="marquee-wrap w-full" aria-label="Showroom Live Highlights">
-      <div id="marqueeTrack" class="marquee-track"></div>
-    </div>
+  <div class="marquee-bar" aria-label="Showroom Live Highlights">
+    <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
-  <header class="sticky top-0 z-40 bg-[#4A0D16]/95 backdrop-blur-xl border-b border-[#E5C573]/35 shadow-[0_8px_26px_rgba(33,3,8,0.34)]">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[64px] lg:h-[74px] flex items-center justify-between gap-3">
-
-      <!-- Smart Brand Logo (images/logo.png -> NBJ Crest Fallback) -->
-      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group">
-        <div class="w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-          <img id="brandLogoImg" src="" alt="New Baviskar Jewellers Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
-          <svg id="brandLogoFallback" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_3px_8px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Crest">
-            <defs>
-              <linearGradient id="nbjGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F8E8BC" />
-                <stop offset="50%" stop-color="#E5C573" />
-                <stop offset="100%" stop-color="#B88E2F" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="55" fill="#210308" stroke="url(#nbjGoldGrad)" stroke-width="2.5" />
-            <circle cx="60" cy="60" r="48" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.9" />
-            <path d="M51 22 L56 15 L60 20 L64 15 L69 22 L66 26 L54 26 Z" fill="url(#nbjGoldGrad)" />
-            <text x="60" y="72" text-anchor="middle" fill="url(#nbjGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="35" letter-spacing="1.4">NBJ</text>
-            <path d="M40 86 Q60 95 80 86" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="1.3" stroke-linecap="round" />
-            <polygon points="60,89 63,92 60,95 57,92" fill="url(#nbjGoldGrad)" />
-          </svg>
-        </div>
-
-        <span class="w-[1px] h-8 lg:h-9 bg-gradient-to-b from-transparent via-[#E5C573]/80 to-transparent"></span>
-
-        <div class="leading-[1.1]">
-          <span class="block font-serif-display text-[14px] sm:text-[17.5px] lg:text-[19px] font-bold tracking-[0.08em] text-[#FFF9EE] group-hover:text-[#F8E8BC] transition-colors">
-            NEW BAVISKAR
-          </span>
-          <span class="block font-serif-display text-[11.5px] sm:text-[14px] lg:text-[15px] font-semibold tracking-[0.17em] text-[#E5C573]">
-            JEWELLERS
-          </span>
-        </div>
+  <!-- =========================================================================
+       02. CLEAN STATELY HEADER (100% MATCHED WITH HOME & GOLD PAGE)
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="New Baviskar Jewellers Home">
+        <span class="brand-crest" id="brandCrestWrap">
+          <img id="brandLogoImg" alt="New Baviskar Jewellers Logo" />
+          <span id="brandLogoText" class="crest-text">NBJ</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NEW BAVISKAR JEWELLERS</span>
+          <span class="brand-sub">न्यु बाविस्कर ज्वेलर्स</span>
+        </span>
       </a>
 
-      <!-- Desktop Navigation (Exact 5 Pages) -->
-      <div class="hidden lg:flex items-center gap-6">
-        <nav class="flex items-center gap-6 text-[12px] font-medium tracking-[0.08em] uppercase text-[#FFF9EE]">
-          <a href="index.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Home</a>
-          <a href="gold.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Gold Jewellery</a>
-          <a href="silver.html" class="nav-link-gold active text-[#F8E8BC]">Silver Jewellery</a>
-          <a href="rates.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Live Rates</a>
-          <a href="contact.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Contact Us</a>
-        </nav>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="gold.html">Gold Jewellery</a>
+        <a href="silver.html" class="active">Silver Jewellery</a>
+        <a href="rates.html">Live Rates</a>
+        <a href="index.html#scheme">12+1 Scheme</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
 
-        <a id="headerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide">
-          <svg class="w-4 h-4 text-[#E5C573]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z" />
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-
-      <!-- Mobile Actions -->
-      <div class="flex lg:hidden items-center gap-2">
-        <a id="mobileHeaderWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Showroom" class="w-9 h-9 rounded-full border border-[#E5C573]/60 bg-[#210308]/60 text-[#E5C573] flex items-center justify-center">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
-        </a>
-        <button type="button" onclick="openMobileDrawer()" aria-label="Open Navigation Menu" class="p-2 rounded-xl text-[#F8E8BC] hover:bg-[#210308]/60">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+      <div class="header-actions">
+        <button type="button" class="btn sm header-book-btn" onclick="openVisitModal()">Book a Visit</button>
+        <button type="button" class="dot-menu-btn" aria-label="Open Menu" onclick="openDrawer()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="18.5" r="1.8" />
           </svg>
         </button>
       </div>
     </div>
-
-    <!-- Scroll Progress Bar -->
-    <div class="w-full h-[2px] bg-[#210308]/85">
-      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#B88E2F] via-[#F8E8BC] to-[#E5C573]"></div>
-    </div>
+    <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
   </header>
 
-  <!-- Mobile Slide-Over Drawer -->
-  <div id="mobileDrawerWrap" class="fixed inset-0 z-50 hidden">
-    <div id="drawerBackdrop" onclick="closeMobileDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
-    <aside id="drawerPanel" class="translate-x-full transition-transform duration-300 ease-out absolute top-0 right-0 h-full w-[82%] max-w-[330px] bg-gradient-to-b from-[#4A0D16] via-[#35060E] to-[#210308] border-l border-[#E5C573]/45 shadow-2xl flex flex-col justify-between p-5 text-[#FFF9EE]">
+  <!-- =========================================================================
+       03. ROYAL IVORY SLIDE-OVER 3-DOT DRAWER
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-label="Navigation Drawer">
+    <div>
+      <div class="drawer-head">
+        <div>
+          <strong class="serif" style="color:var(--maroon);font-size:17px;display:block;">New Baviskar Jewellers</strong>
+          <small style="color:var(--muted);font-size:11px;letter-spacing:0.08em;">TRUSTED SINCE 2001</small>
+        </div>
+        <button type="button" class="drawer-close" aria-label="Close Menu" onclick="closeDrawer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="index.html" onclick="closeDrawer()"><span>Home</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="gold.html" onclick="closeDrawer()"><span>Gold Jewellery</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="silver.html" onclick="closeDrawer()" style="color:#846833;"><span>Silver Jewellery</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="rates.html" onclick="closeDrawer()"><span>Live Bullion Rates</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <button type="button" onclick="closeDrawer(); openCalcModal();"><span>Rate Calculator</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></button>
+        <a href="contact.html" onclick="closeDrawer()"><span>Contact &amp; Showroom</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+      </nav>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn" onclick="closeDrawer(); openVisitModal();">Book Showroom Visit</button>
+        <a id="drawerWaLink" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn outline">WhatsApp Concierge</a>
+        <a id="drawerCallLink" href="tel:+917972131775" class="btn outline">Call +91 7972131775</a>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+      <span>Garkheda, Sambhajinagar</span>
+      <a href="admin.html" style="color:var(--maroon);font-weight:600;">Admin Portal</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       04. SILVER COLLECTION EDITORIAL HERO BANNER
+       ========================================================================= -->
+  <section class="collection-hero">
+    <div class="collection-hero-inner">
       <div>
-        <div class="flex items-center justify-between pb-3.5 border-b border-[#E5C573]/25">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span style="color:var(--maroon);">Silver Jewellery</span>
+        </div>
+        <h1>Pure Silver Jewellery Collection</h1>
+        <p>Certified 925 Sterling &amp; 999 Fine Silver payal, rings, chains, coins, pooja articles, and festive gifting pieces. Tap any design for full details and instant WhatsApp quotation.</p>
+      </div>
+
+      <a href="rates.html" class="live-rate-pill" aria-label="View Live Silver Rates">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="live-dot"></span>
           <div>
-            <p class="font-serif-display text-[17px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
-            <p class="text-[10px] tracking-[0.2em] text-[#FAF3E8]/75 uppercase">Jewellers • Since 2001</p>
+            <small>Today&apos;s 999 Pure Silver</small>
+            <span class="num tabular-nums" id="bannerSilverRate">₹1,44,240 / Kg</span>
+            <span class="sub tabular-nums" id="bannerSilverPer10g">10g: ₹1,442 · Live India Benchmark</span>
           </div>
-          <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-[#210308]/80 border border-[#E5C573]/45 flex items-center justify-center text-[#F8E8BC]">✕</button>
         </div>
-        <nav class="mt-3 flex flex-col">
-          <a href="index.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Home</span><span>→</span></a>
-          <a href="gold.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Gold Jewellery</span><span>→</span></a>
-          <a href="silver.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#F8E8BC] border-b border-[#E5C573]/18 flex justify-between"><span>Silver Jewellery</span><span>→</span></a>
-          <a href="rates.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Live Rates</span><span>→</span></a>
-          <a href="contact.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Contact Us</span><span>→</span></a>
-        </nav>
-        <div class="mt-5 space-y-2">
-          <a id="drawerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury block w-full py-2.5 rounded-xl text-center text-[12.5px] font-bold">WhatsApp Showroom →</a>
-          <a href="tel:7972131775" class="btn-outline-gold block w-full py-2 rounded-xl text-center text-[12px] font-semibold">Call 7972131775</a>
-        </div>
+        <span style="color:var(--maroon);font-weight:700;font-size:16px;">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       05. STICKY CATEGORY FILTER BAR & LIVE SEARCH
+       ========================================================================= -->
+  <section class="filter-toolbar" aria-label="Filter Silver Jewellery">
+    <div class="filter-toolbar-inner">
+      <div class="subcat-bar" id="silverCategoryBar">
+        <button type="button" class="subcat-btn active" onclick="selectSilverCategory('all')">All Silver</button>
       </div>
-      <div class="pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
-        <span class="text-[#FAF3E8]/75">Garkheda, Sambhajinagar</span>
-        <a href="admin.html" class="text-[#E5C573] font-semibold">Admin Portal →</a>
-      </div>
-    </aside>
-  </div>
 
-  <main class="flex-1">
-
-    <!-- =========================================================================
-         02. SILVER COLLECTION COMPACT ROYAL HERO BANNER
-         ========================================================================= -->
-    <section class="page-hero-velvet border-b border-[#E5C573]/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-          <div>
-            <!-- Breadcrumb -->
-            <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#E5C573]/85 mb-2">
-              <a href="index.html" class="hover:text-[#F8E8BC]">Home</a>
-              <span>/</span>
-              <span class="text-[#FFF9EE] font-semibold">Silver Jewellery</span>
-            </div>
-
-            <h1 class="font-serif-display text-[28px] sm:text-[42px] font-semibold text-[#FFF9EE] leading-tight">
-              Silver Jewellery Collection
-            </h1>
-            <p class="text-[13px] sm:text-[14.5px] text-[#FAF3E8]/85 mt-1.5 max-w-xl leading-relaxed">
-              Certified 925 Sterling &amp; 999 Pure Silver payal, chains, rings, coins, pooja articles, and festive gifting pieces. Tap any design for instant WhatsApp price enquiry.
-            </p>
-          </div>
-
-          <!-- Live 999 Silver Rate Pill (Synced with /api/rates) -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <a href="rates.html" class="inline-flex items-center gap-2.5 bg-[#210308]/85 border border-slate-300/55 rounded-2xl px-4 py-2.5 text-[#FFF9EE] hover:border-[#F8E8BC] transition-colors shadow-lg">
-              <span class="live-dot"></span>
-              <div class="leading-tight">
-                <p class="text-[10px] uppercase tracking-wider text-slate-200 font-semibold">Today&apos;s 999 Pure Silver</p>
-                <p id="bannerSilverRate" class="font-serif-display text-[16px] sm:text-[18px] font-bold tabular-nums text-white">₹1,44,240 / Kg</p>
-                <p id="bannerSilverPer10g" class="text-[10px] text-[#E5C573] tabular-nums">10g: ₹1,442</p>
-              </div>
-              <span class="text-[#E5C573] text-sm pl-1">→</span>
-            </a>
-          </div>
+      <div class="toolbar-right">
+        <div class="search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="silverSearchInput" type="search" placeholder="Search silver designs..." oninput="onSilverSearch()" />
         </div>
+        <span class="count-pill tabular-nums" id="silverCountPill">Loading...</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       06. FRAMELESS SQUARE SILVER CATALOGUE + NUMBERED PAGINATION
+       ========================================================================= -->
+  <main class="catalogue-section">
+    <div class="editorial-grid" id="silverProductsGrid"></div>
+
+    <!-- Numbered Pagination Bar (1, 2, 3...) -->
+    <div class="pagination-wrap" id="paginationWrap" style="display:none;">
+      <nav class="pagination-bar" id="paginationBar" aria-label="Catalogue Pages"></nav>
+      <div class="pagination-info tabular-nums" id="paginationInfo"></div>
+    </div>
+
+    <!-- Bespoke Silver Gifting & Gold Cross-Link Band -->
+    <section class="bespoke-band">
+      <div>
+        <div class="bespoke-kicker">Festive Gifting, Coins &amp; Pooja Silverware</div>
+        <h2>Need Silver Coins, Payal or Wedding Return Gifts?</h2>
+        <p>From 999 pure Laxmi-Ganesh silver coins and handcrafted bridal payal to bulk wedding return gifts, message us on WhatsApp for instant showroom photos &amp; quotations.</p>
+      </div>
+      <div class="bespoke-actions">
+        <a id="customSilverWaBtn" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn light">WhatsApp Silver Enquiry →</a>
+        <a href="gold.html" class="btn" style="border-color:var(--gold-soft);background:rgba(255,253,248,0.08);">Explore Gold →</a>
       </div>
     </section>
-
-    <!-- =========================================================================
-         03. DYNAMIC ADMIN SILVER CATEGORY FILTERS + SEARCH TOOLBAR
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-5 pb-2 sticky top-[66px] lg:top-[76px] z-30 bg-[#FAF3E8]/95 backdrop-blur-md border-b border-[#E5C573]/30">
-      <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3">
-
-        <!-- Category Pills (Auto-generated from Supabase Admin Panel) -->
-        <div id="categoryFilterBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-          <button type="button" data-cat="all" onclick="selectCategory('all')" class="cat-pill active px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold">
-            All Silver
-          </button>
-        </div>
-
-        <!-- Live Search & Count -->
-        <div class="flex items-center gap-2.5 flex-shrink-0">
-          <div class="relative flex-1 lg:w-60">
-            <svg class="w-4 h-4 text-[#683A42] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="7" />
-              <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
-            </svg>
-            <input
-              id="silverSearchInput"
-              type="search"
-              oninput="renderSilverProducts()"
-              placeholder="Search silver designs..."
-              class="w-full rounded-full bg-[#FFFDF8] border border-[#C59B38]/55 pl-9 pr-4 py-2 text-xs sm:text-[13px] text-[#2B080D] placeholder-[#683A42]/65 focus:outline-none focus:border-[#4A0D16] shadow-sm"
-            />
-          </div>
-          <span id="productCountBadge" class="text-[11.5px] font-semibold text-[#683A42] bg-[#FFFDF8] border border-[#E5C573]/55 px-3 py-2 rounded-full whitespace-nowrap">
-            Loading...
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         04. SILVER PRODUCTS GALLERY GRID (NO PRICING — WHATSAPP ENQUIRY ONLY)
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 py-7 sm:py-10">
-      <div class="max-w-6xl mx-auto">
-
-        <!-- Preview Mode Notice (Only visible when opened outside Vercel without config.js keys) -->
-        <div id="demoPreviewNotice" class="hidden mb-6 rounded-2xl bg-[#FFFDF8] border border-[#E5C573] px-4 py-3 text-xs sm:text-[13px] text-[#4A0D16] flex flex-wrap items-center justify-between gap-2 shadow-sm">
-          <span><strong>Preview Mode:</strong> Showing sample Silver designs. Once live on Vercel with <code class="bg-[#FAF3E8] px-1.5 py-0.5 rounded font-semibold">config.js</code>, products uploaded in your Admin Panel appear here automatically.</span>
-          <a href="admin.html" class="font-bold text-[#4A0D16] underline">Open Admin Panel →</a>
-        </div>
-
-        <!-- Product Grid -->
-        <div id="silverProductsGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6">
-          <!-- Loading Skeletons -->
-          <div class="soft-card rounded-2xl overflow-hidden">
-            <div class="aspect-square skeleton-pulse"></div>
-            <div class="p-4 space-y-2.5">
-              <div class="h-3 w-1/2 rounded skeleton-pulse"></div>
-              <div class="h-4 w-5/6 rounded skeleton-pulse"></div>
-              <div class="h-9 w-full rounded-xl skeleton-pulse mt-3"></div>
-            </div>
-          </div>
-          <div class="soft-card rounded-2xl overflow-hidden">
-            <div class="aspect-square skeleton-pulse"></div>
-            <div class="p-4 space-y-2.5">
-              <div class="h-3 w-1/2 rounded skeleton-pulse"></div>
-              <div class="h-4 w-5/6 rounded skeleton-pulse"></div>
-              <div class="h-9 w-full rounded-xl skeleton-pulse mt-3"></div>
-            </div>
-          </div>
-          <div class="soft-card rounded-2xl overflow-hidden hidden md:block">
-            <div class="aspect-square skeleton-pulse"></div>
-            <div class="p-4 space-y-2.5">
-              <div class="h-3 w-1/2 rounded skeleton-pulse"></div>
-              <div class="h-4 w-5/6 rounded skeleton-pulse"></div>
-              <div class="h-9 w-full rounded-xl skeleton-pulse mt-3"></div>
-            </div>
-          </div>
-          <div class="soft-card rounded-2xl overflow-hidden hidden lg:block">
-            <div class="aspect-square skeleton-pulse"></div>
-            <div class="p-4 space-y-2.5">
-              <div class="h-3 w-1/2 rounded skeleton-pulse"></div>
-              <div class="h-4 w-5/6 rounded skeleton-pulse"></div>
-              <div class="h-9 w-full rounded-xl skeleton-pulse mt-3"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bulk Festive Gifting & Gold Cross-Link Strip -->
-        <div class="mt-10 sm:mt-14 rounded-3xl bg-gradient-to-br from-[#35060E] via-[#4A0D16] to-[#210308] border border-[#E5C573]/65 p-6 sm:p-8 text-[#FFF9EE] shadow-[0_18px_40px_-10px_rgba(33,3,8,0.34)] flex flex-col md:flex-row items-center justify-between gap-5">
-          <div class="text-center md:text-left">
-            <p class="text-[11px] uppercase tracking-[0.2em] text-[#E5C573] font-semibold mb-1">Festive Gifting, Coins &amp; Custom Silverware</p>
-            <h2 class="font-serif-display text-[21px] sm:text-[26px] font-semibold text-white">
-              Need Silver Coins, Payal or Corporate Gifts?
-            </h2>
-            <p class="text-[12.5px] sm:text-[13.5px] text-[#FAF3E8]/80 mt-1 max-w-xl">
-              From wedding return gifts and pure 999 silver coins to handcrafted traditional anklets, message us on WhatsApp for instant showroom photos &amp; quotations.
-            </p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-2.5 flex-shrink-0">
-            <a id="customSilverWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury px-5 py-2.5 rounded-xl text-[12.5px] font-bold">
-              WhatsApp Silver Enquiry →
-            </a>
-            <a href="gold.html" class="btn-outline-gold px-4 py-2.5 rounded-xl text-[12.5px] font-semibold">
-              Explore Gold →
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
   </main>
 
   <!-- =========================================================================
-       05. COMPACT EXECUTIVE FOOTER (MATCHING index.html)
+       07. MODERN 4-COLUMN BOUTIQUE FOOTER (100% MATCHED WITH HOME & GOLD PAGE)
        ========================================================================= -->
-  <footer class="bg-[#35060E] text-[#FFF9EE] border-t-2 border-[#D4AF55]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-      <div>
-        <div class="flex items-center gap-2.5 mb-2.5">
-          <div class="w-9 h-9 flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-            <img id="footerLogoImg" src="" alt="NBJ Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
-            <svg id="footerLogoFallback" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="55" fill="#210308" stroke="#E5C573" stroke-width="3" />
-              <text x="60" y="72" text-anchor="middle" fill="#E5C573" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="36">NBJ</text>
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <p class="font-serif-display text-[14.5px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
-            <p class="font-serif-display text-[11.5px] tracking-[0.16em] text-[#E5C573]">JEWELLERS</p>
-          </div>
+  <footer class="site-footer">
+    <div class="footer-concierge">
+      <div class="footer-concierge-inner">
+        <div>
+          <h3>Looking for a Bespoke Bridal or Festive Piece?</h3>
+          <p>Speak directly with our showroom specialists for live weight estimates &amp; private viewing.</p>
         </div>
-        <p class="text-[12px] text-[#FAF3E8]/80 leading-relaxed">
-          Trusted since 2001 in Chhatrapati Sambhajinagar for 100% BIS 916 HUID Hallmarked Gold and pure 925 &amp; 999 Silver ornaments.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Quick Links</h3>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><a href="index.html" class="hover:text-[#F8E8BC]">Home</a></li>
-          <li><a href="gold.html" class="hover:text-[#F8E8BC]">Gold Jewellery</a></li>
-          <li><a href="silver.html" class="text-[#F8E8BC] font-semibold">Silver Jewellery</a></li>
-          <li><a href="rates.html" class="hover:text-[#F8E8BC]">Live Gold &amp; Silver Rates</a></li>
-          <li><a href="contact.html" class="hover:text-[#F8E8BC]">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Policies</h3>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><button type="button" onclick="openPolicyModal('purity')" class="hover:text-[#F8E8BC] text-left">Purity Guarantee</button></li>
-          <li><button type="button" onclick="openPolicyModal('exchange')" class="hover:text-[#F8E8BC] text-left">Old Silver &amp; Gold Exchange</button></li>
-          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[#F8E8BC] text-left">Privacy Policy</button></li>
-          <li class="pt-1"><a href="admin.html" class="text-[#E5C573] hover:text-[#F8E8BC] font-semibold text-[12px]">Admin Portal →</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Connect</h3>
-        <p class="text-[12px] text-[#FAF3E8]/80 mb-3 leading-relaxed">
-          Open: 10:30 AM – 8:30 PM (All Days)<br />
-          Helpline: <a href="tel:7972131775" class="text-[#F8E8BC] font-semibold">7972131775</a>
-        </p>
-        <div class="flex items-center gap-2">
-          <a href="contact.html" aria-label="Instagram" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="contact.html" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46H16.7V5c-.3-.04-1.32-.13-2.5-.13-2.48 0-4.18 1.51-4.18 4.29V11H7.3v3h2.72v8h3.48z"/></svg>
-          </a>
-          <a id="footerWhatsappIcon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
-          </a>
+        <div class="footer-concierge-btns">
+          <button type="button" class="btn light sm" onclick="openVisitModal()">Book Showroom Visit</button>
+          <a id="footerConciergeWa" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn sm" style="border-color:var(--gold-soft);">WhatsApp Enquiry</a>
         </div>
       </div>
     </div>
 
-    <div class="border-t border-[#E5C573]/20 bg-[#210308]/80 py-3 px-4 text-center text-[11px] text-[#FAF3E8]/75">
-      © 2026 New Baviskar Jewellers • Trusted Since 2001 • All Rights Reserved.
+    <div class="footer-main">
+      <div>
+        <div class="footer-brand-lockup">
+          <img id="footerBrandLogoImg" class="footer-brand-logo" alt="New Baviskar Jewellers Logo" />
+          <div>
+            <div class="footer-brand-title">NEW BAVISKAR JEWELLERS</div>
+            <div class="footer-brand-sub">न्यु बाविस्कर ज्वेलर्स · SINCE 2001</div>
+          </div>
+        </div>
+        <p class="footer-desc">Fine Maharashtrian gold, pure 925 &amp; 999 silver, and transparent family service at Garkheda, Chhatrapati Sambhajinagar.</p>
+        <div class="footer-bis-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Certified 925 &amp; 999 Pure Silver</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <a href="gold.html">Gold Jewellery</a>
+        <a href="silver.html" style="color:var(--gold-soft);font-weight:600;">Silver Jewellery</a>
+        <a href="rates.html">Live Bullion Rates</a>
+        <a href="index.html#scheme">12+1 Savings Scheme</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Showroom</h4>
+        <p class="muted-line" id="footerAddressText">Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar</p>
+        <p class="muted-line" id="footerTimingsText">10:30 AM – 8:30 PM · Open All Days</p>
+        <a href="contact.html">View Map &amp; FAQs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a id="footerPhoneLink" href="tel:+917972131775">+91 7972131775</a>
+        <a href="https://www.instagram.com/new_baviskar_jeweller/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button type="button" onclick="openCalcModal()" style="background:none;border:0;padding:0;margin:8px 0;color:#d7c7af;font:inherit;display:block;text-align:left;">Live Rate Calculator</button>
+        <a href="admin.html" style="color:var(--gold-soft);font-weight:600;margin-top:12px;">Admin Portal →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2027 New Baviskar Jewellers. All Rights Reserved.</span>
+        <span>BIS 916 HUID Hallmarked Gold &amp; Pure 925 / 999 Silver</span>
+      </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       PRODUCT QUICK-VIEW MODAL (NO PRICE — DIRECT WHATSAPP PRICE ENQUIRY)
+       08. INTERACTIVE ROYAL IVORY MODAL (BOOK VISIT / RATE CALCULATOR)
        ========================================================================= -->
-  <div id="quickViewModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="modal-dialog luxury-window-light w-full max-w-2xl rounded-3xl overflow-hidden text-[#2B080D] relative max-h-[92vh] overflow-y-auto">
-      <button type="button" onclick="closeModal('quickViewModal')" aria-label="Close Preview" class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-[#35060E]/90 border border-[#E5C573] text-[#F8E8BC] flex items-center justify-center hover:bg-[#5C131F]">✕</button>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2">
-        <div class="bg-[#35060E] aspect-square sm:aspect-auto sm:min-h-[340px] relative overflow-hidden">
-          <img id="qvImg" src="" alt="Silver Jewellery Design" class="w-full h-full object-cover" />
-          <span id="qvPurityBadge" class="hidden absolute top-3 left-3 bg-[#210308]/90 border border-slate-300/60 text-slate-100 text-[10.5px] font-bold uppercase tracking-wider px-3 py-1 rounded-full"></span>
-        </div>
-
-        <div class="p-5 sm:p-7 flex flex-col justify-between gap-4">
-          <div>
-            <p id="qvCategory" class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#B88E2F] mb-1"></p>
-            <h3 id="qvTitle" class="font-serif-display text-[22px] sm:text-[26px] font-bold text-[#2B080D] leading-snug"></h3>
-            <p id="qvDesc" class="text-[13px] text-[#683A42] leading-relaxed mt-3"></p>
-
-            <div class="mt-4 rounded-2xl bg-[#FAF3E8] border border-[#E5C573]/55 p-3.5 space-y-1.5 text-[12px] text-[#4A0D16]">
-              <p class="font-bold flex items-center gap-1.5">
-                <span class="text-[#C59B38]">✦</span> Guaranteed Pure 925 &amp; 999 Silver
-              </p>
-              <p class="text-[#683A42] leading-relaxed">
-                Final price is based on today&apos;s live silver rate, exact weight &amp; minimal making charges. Message us on WhatsApp for instant quotation.
-              </p>
-            </div>
-          </div>
-
-          <div class="space-y-2 pt-2">
-            <a id="qvWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury w-full py-3 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z" />
-              </svg>
-              <span>Enquire Price on WhatsApp →</span>
-            </a>
-            <a href="tel:7972131775" class="block w-full py-2.5 rounded-xl border border-[#4A0D16]/35 text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] text-center text-[12px] font-bold transition-colors">
-              Call Showroom: 7972131775
-            </a>
-          </div>
-        </div>
-      </div>
+  <div class="modal-backdrop" id="nbjModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" aria-label="Close Dialog" onclick="closeModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modalBody"></div>
     </div>
   </div>
 
   <!-- =========================================================================
-       POLICY INFO MODAL
+       09. PRODUCT QUICK-VIEW POPUP CARD (ADMIN-SYNCED DETAILS)
        ========================================================================= -->
-  <div id="policyModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="modal-dialog luxury-window-light w-full max-w-lg rounded-3xl p-6 text-[#2B080D] relative">
-      <button type="button" onclick="closeModal('policyModal')" aria-label="Close Policy Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#4A0D16] text-[#F8E8BC] flex items-center justify-center hover:bg-[#35060E]">✕</button>
-      <p class="text-[10px] uppercase tracking-[0.22em] text-[#B88E2F] font-bold mb-1">New Baviskar Jewellers</p>
-      <h3 id="policyTitle" class="font-serif-display text-[22px] font-bold text-[#2B080D] mb-2.5"></h3>
-      <p id="policyBody" class="text-[13.5px] text-[#683A42] leading-relaxed mb-5"></p>
-      <button type="button" onclick="closeModal('policyModal')" class="btn-gold-luxury px-5 py-2 rounded-xl text-[12.5px] font-bold">
-        Close
+  <div class="modal-backdrop" id="productQuickViewModal" onclick="if(event.target===this)closeProductQuickView()">
+    <div class="qv-dialog" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button type="button" class="modal-close" style="z-index:5;background:rgba(255,253,248,0.92);" aria-label="Close Product Details" onclick="closeProductQuickView()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
+      <div class="qv-grid">
+        <div class="qv-media">
+          <img id="qvImg" src="" alt="Silver Jewellery Design" />
+          <span id="qvPurityBadge" class="qv-purity-pill" style="display:none;"></span>
+        </div>
+        <div class="qv-body">
+          <div>
+            <div id="qvCategory" class="qv-cat">Silver Jewellery</div>
+            <h2 id="qvTitle" class="qv-title">Silver Jewellery Design</h2>
+            <p id="qvDesc" class="qv-desc"></p>
+            <div class="qv-trust-box">
+              <strong>Certified 925 Sterling &amp; 999 Pure Silver</strong>
+              <span>Exact quotation is shared on WhatsApp based on today&apos;s live silver rate, exact weight &amp; minimal making charges.</span>
+            </div>
+          </div>
+          <div class="qv-actions">
+            <a id="qvWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;">
+              Enquire Price on WhatsApp →
+            </a>
+            <div class="qv-sub-links">
+              <a id="qvCallBtn" href="tel:+917972131775">Call +91 7972131775</a>
+              <button type="button" onclick="closeProductQuickView(); openVisitModal();" style="background:none;border:0;padding:0;color:var(--maroon);font:inherit;font-weight:600;">Book Showroom Visit →</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. SAFE BRIDGE WITH config.js, SMART LOGO & LIVE INDIA RATE FETCHER
+    // 1. STATE, LIVE RATES & SAMPLE SILVER CATALOGUE (14 ITEMS FOR PAGINATION)
     // =========================================================================
-    const FALLBACK_WA = "917972131775";
+    let SHOWROOM_WA = "917972131775";
+    let SHOWROOM_PHONE = "7972131775";
+    const ITEMS_PER_PAGE = 12;
+
     const API = window.NBJ_API || {
       isConfigured: () => false,
       getClient: () => null,
-      formatINR: (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"),
-      waUrl: (msg) => `https://wa.me/${FALLBACK_WA}?text=${encodeURIComponent(msg)}`,
       fetchSettings: async () => ({})
     };
 
-    const POLICIES = {
-      purity: {
-        title: "Purity & Certified Silver Guarantee",
-        body: "All silver jewellery and gifting articles at New Baviskar Jewellers are crafted in certified 925 sterling silver and 999 fine silver with complete weight transparency."
-      },
-      exchange: {
-        title: "Old Silver & Gold Exchange Policy",
-        body: "Bring your old silver or gold ornaments to our showroom at Gajanan Mandir Chowk, Garkheda for transparent purity testing and best prevailing market exchange value."
-      },
-      privacy: {
-        title: "Privacy Policy",
-        body: "New Baviskar Jewellers respects your privacy. Contact details shared for showroom appointments or WhatsApp enquiries are used strictly to assist your jewellery purchase."
-      }
+    let LIVE_RATES = {
+      gold24k: 122885,
+      gold22k: 112645,
+      gold18k: 92164,
+      silver1kg: 144240,
+      updatedAt: "Live India Benchmark"
     };
-
-    // Sample Silver Catalogue shown ONLY in local preview if Supabase config.js isn't connected
-    const PREVIEW_SILVER_CATEGORIES = [
-      { id: "sample-payal", name: "Silver Payal" },
-      { id: "sample-rings-chains", name: "Silver Rings & Chains" },
-      { id: "sample-coins-gifts", name: "Silver Coins & Gifts" }
-    ];
-
-    const PREVIEW_SILVER_PRODUCTS = [
-      {
-        id: "demo-s1",
-        name: "Traditional Bridal Ghungroo Payal",
-        category_id: "sample-payal",
-        purity: "925 Sterling Silver",
-        description: "Handcrafted traditional Maharashtrian bridal anklets with melodic ghungroo bells and oxidized antique finish.",
-        image_url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        id: "demo-s2",
-        name: "Minimalist 925 Sterling Silver Chain",
-        category_id: "sample-rings-chains",
-        purity: "925 Hallmarked",
-        description: "Italian-inspired daily wear pure silver chain with high-polish finish and sturdy clasp.",
-        image_url: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        id: "demo-s3",
-        name: "999 Pure Laxmi Ganesh Silver Coin",
-        category_id: "sample-coins-gifts",
-        purity: "999 Fine Silver",
-        description: "Auspicious pure silver festive coin in a royal velvet presentation box — ideal for weddings & Diwali gifting.",
-        image_url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85"
-      },
-      {
-        id: "demo-s4",
-        name: "Classic Solitaire 925 Silver Ring",
-        category_id: "sample-rings-chains",
-        purity: "925 Sterling Silver",
-        description: "Refined rhodium-finished sterling silver ring crafted for comfortable everyday elegance.",
-        image_url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85"
-      }
-    ];
 
     let silverCategories = [];
     let silverProducts = [];
     let activeCategoryId = "all";
+    let currentPage = 1;
+    let currentFilteredProducts = [];
 
-    function loadSmartBrandLogo() {
-      const hImg = document.getElementById("brandLogoImg");
-      const hSvg = document.getElementById("brandLogoFallback");
-      const fImg = document.getElementById("footerLogoImg");
-      const fSvg = document.getElementById("footerLogoFallback");
+    // Sample Silver Catalogue (Only used in local preview; replaced 100% by Admin Panel uploads live)
+    const SAMPLE_SILVER_CATEGORIES = [
+      { id: "sample-payal", name: "Payal" },
+      { id: "sample-rings", name: "Silver Rings" },
+      { id: "sample-chains", name: "Chains" },
+      { id: "sample-coins", name: "Silver Coins" },
+      { id: "sample-articles", name: "Silver Articles" }
+    ];
 
-      const tester = new Image();
-      tester.onload = () => {
-        hImg.src = "images/logo.png"; hImg.classList.remove("hidden"); hSvg.classList.add("hidden");
-        fImg.src = "images/logo.png"; fImg.classList.remove("hidden"); fSvg.classList.add("hidden");
-      };
-      tester.src = "images/logo.png";
+    const SAMPLE_SILVER_PRODUCTS = [
+      { id: "s1", name: "Bridal Ghungroo Payal", category_id: "sample-payal", purity: "925 Sterling", description: "Handcrafted traditional Maharashtrian bridal silver payal with melodic ghungroo bells and antique oxidized finish.", image_url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85" },
+      { id: "s2", name: "Solitaire Silver Ring", category_id: "sample-rings", purity: "925 Sterling", description: "Certified 925 sterling silver ring with luminous rhodium polish, crafted for effortless everyday wear.", image_url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85" },
+      { id: "s3", name: "Pure Silver Italian Chain", category_id: "sample-chains", purity: "925 Sterling", description: "High-polish 925 sterling silver chain with durable links and refined finish for daily elegance.", image_url: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85" },
+      { id: "s4", name: "999 Laxmi Ganesh Coin", category_id: "sample-coins", purity: "999 Fine Silver", description: "Auspicious 999 pure fine silver Laxmi-Ganesh coin presented in a royal velvet gift box for Diwali and weddings.", image_url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85" },
+      { id: "s5", name: "Pooja Silver Diya Set", category_id: "sample-articles", purity: "999 Pure Silver", description: "Fine 999 pure silver pooja diya and bell set with hand-engraved floral work for home temples and gifting.", image_url: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=800&q=85" },
+      { id: "s6", name: "Traditional Daily Payal", category_id: "sample-payal", purity: "925 Sterling", description: "Lightweight pure silver daily-wear anklets with smooth flexible links and secure screw-lock clasp.", image_url: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=800&q=85" },
+      { id: "s7", name: "Silver Kalash & Thali", category_id: "sample-articles", purity: "999 Pure Silver", description: "Traditional pure silver pooja kalash and thali crafted with mirror-shine finish for weddings and housewarmings.", image_url: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85" },
+      { id: "s8", name: "Oxidized Ethnic Band", category_id: "sample-rings", purity: "925 Sterling", description: "Artisanal 925 sterling silver band featuring subtle oxidized ethnic motifs.", image_url: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=800&q=85" },
+      { id: "s9", name: "Men's Heavy Silver Chain", category_id: "sample-chains", purity: "925 Sterling", description: "Bold solid-link 925 sterling silver men's chain with lasting lustre and sturdy lock.", image_url: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=800&q=85" },
+      { id: "s10", name: "50g Auspicious Silver Bar", category_id: "sample-coins", purity: "999 Fine Silver", description: "999 fine silver bullion bar sealed in tamper-proof packaging, ideal for investment and festive gifting.", image_url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85" },
+      { id: "s11", name: "Kolhapuri Nakshi Payal", category_id: "sample-payal", purity: "925 Sterling", description: "Classic Kolhapuri heavy bridal payal with intricate floral nakshi craftsmanship.", image_url: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85" },
+      { id: "s12", name: "Silver Baby Gift Bowl Set", category_id: "sample-articles", purity: "999 Pure Silver", description: "Pure 999 silver baby feeding bowl, spoon and glass set in a luxury velvet presentation box.", image_url: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=800&q=85" },
+      { id: "s13", name: "10g Pure Silver Coin", category_id: "sample-coins", purity: "999 Fine Silver", description: "Certified 999 fine silver 10g coin with traditional auspicious embossing for weddings and return gifts.", image_url: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=85" },
+      { id: "s14", name: "Silver Kada Bracelet", category_id: "sample-chains", purity: "925 Sterling", description: "Solid handcrafted 925 sterling silver kada with smooth rounded edges and lasting mirror polish.", image_url: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=800&q=85" }
+    ];
+
+    function formatINR(n) {
+      return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
     }
 
-    async function fetchLiveIndiaRates(settingsObj) {
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function waLink(msg) {
+      return `https://wa.me/${SHOWROOM_WA}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function getCategoryName(catId) {
+      const found = silverCategories.find((c) => c.id === catId);
+      return found ? found.name : "Silver Jewellery";
+    }
+
+    function loadSmartLogo(adminLogoUrl, configLogoUrl) {
+      const crestWrap = document.getElementById("brandCrestWrap");
+      const imgEl = document.getElementById("brandLogoImg");
+      const txtEl = document.getElementById("brandLogoText");
+      const footerImg = document.getElementById("footerBrandLogoImg");
+      const candidates = [adminLogoUrl, configLogoUrl, "images/logo.png", "images/logo.webp", "images/logo.jpg"].filter(Boolean);
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const src = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          if (crestWrap) crestWrap.classList.add("has-logo");
+          if (imgEl) { imgEl.src = src; imgEl.style.display = "block"; }
+          if (txtEl) txtEl.style.display = "none";
+          if (footerImg) { footerImg.src = src; footerImg.style.display = "block"; }
+        };
+        probe.onerror = tryNext;
+        probe.src = src;
+      }
+      tryNext();
+    }
+
+    // =========================================================================
+    // 2. LIVE RATES & MARQUEE
+    // =========================================================================
+    function renderMarquee() {
+      const r = LIVE_RATES;
+      const items = [
+        `999 Pure Silver: ${formatINR(r.silver1kg)} / Kg`,
+        `24K Gold: ${formatINR(r.gold24k)} / 10g`,
+        `22K BIS 916 Gold: ${formatINR(r.gold22k)} / 10g`,
+        "Certified 925 Sterling & 999 Fine Silver",
+        "Payal, Coins, Chains & Festive Silverware",
+        "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar"
+      ];
+      const pass = items
+        .map((txt) => `<span class="marquee-item"><span class="marquee-dot"></span><span>${escapeHtml(txt)}</span></span>`)
+        .join("");
+      const track = document.getElementById("marqueeTrack");
+      if (track) track.innerHTML = pass + pass;
+    }
+
+    function renderRateBanner() {
+      const r = LIVE_RATES;
+      document.getElementById("bannerSilverRate").textContent = `${formatINR(r.silver1kg)} / Kg`;
+      document.getElementById("bannerSilverPer10g").textContent = `10g: ${formatINR(r.silver1kg / 100)} · ${r.updatedAt || "Live India Benchmark"}`;
+      renderMarquee();
+    }
+
+    async function fetchLiveRates(settingsObj) {
       const s = settingsObj || {};
-      const fallback = {
+      const manual = {
         gold24k: Number(s.rate_24k) || 122885,
-        silver1kg: Number(s.rate_silver) || 144240
+        gold22k: Number(s.rate_22k) || 112645,
+        gold18k: Number(s.rate_18k) || 92164,
+        silver1kg: Number(s.rate_silver) || 144240,
+        updatedAt: "Showroom Verified Rate"
       };
+      if (s.rate_mode === "manual") return manual;
 
-      if (s.rate_mode === "manual") return fallback;
-
-      // Priority 1: Vercel Edge Serverless API (/api/rates)
       try {
         const res = await fetch("/api/rates", { cache: "no-store" });
         if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
           const live = await res.json();
           if (live && live.isLive && live.silver1kg) {
             return {
-              gold24k: Math.round(Number(live.gold24k) || fallback.gold24k),
-              silver1kg: Math.round(Number(live.silver1kg))
+              gold24k: Math.round(Number(live.gold24k) || manual.gold24k),
+              gold22k: Math.round(Number(live.gold22k) || manual.gold22k),
+              gold18k: Math.round(Number(live.gold18k) || manual.gold18k),
+              silver1kg: Math.round(Number(live.silver1kg)),
+              updatedAt: live.updatedAt || "Live India Rate"
             };
           }
         }
       } catch (e) {}
 
-      // Priority 2: Direct free gold-api.com (India IBJA parity)
       try {
         const [gRes, sRes] = await Promise.all([
           fetch("https://api.gold-api.com/price/XAU/INR"),
@@ -746,172 +1568,72 @@
         const oz = 31.1034768;
         const gJson = gRes.ok ? await gRes.json() : null;
         const sJson = sRes.ok ? await sRes.json() : null;
-        const gold24k = gJson && gJson.price ? Math.round(((Number(gJson.price) / oz) * 1.157) * 10) : fallback.gold24k;
-        const silver1kg = sJson && sJson.price ? Math.round(((Number(sJson.price) / oz) * 1.182) * 1000) : fallback.silver1kg;
-        return { gold24k, silver1kg };
+        if (sJson && sJson.price) {
+          const gold24k = gJson && gJson.price ? Math.round(((Number(gJson.price) / oz) * 1.157) * 10) : manual.gold24k;
+          return {
+            gold24k,
+            gold22k: Math.round(gold24k * (22 / 24)),
+            gold18k: Math.round(gold24k * (18 / 24)),
+            silver1kg: Math.round(((Number(sJson.price) / oz) * 1.182) * 1000),
+            updatedAt: "Live India Benchmark"
+          };
+        }
       } catch (e) {}
 
-      return fallback;
+      return manual;
     }
 
     // =========================================================================
-    // 2. HELPERS
+    // 3. CATEGORY FILTERING, SEARCH, FRAMELESS GRID & NUMBERED PAGINATION
     // =========================================================================
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function getCategoryName(catId) {
-      const found = silverCategories.find((c) => c.id === catId);
-      return found ? found.name : "Silver Jewellery";
-    }
-
-    function buildProductWaLink(product) {
-      const catName = getCategoryName(product.category_id);
-      const purityPart = product.purity ? ` (${product.purity})` : "";
-      const msg = `Hello New Baviskar Jewellers, mujhe Silver Collection mein "${product.name}"${purityPart} [Category: ${catName}] ki price aur details chahiye.`;
-      return API.waUrl(msg);
-    }
-
-    function renderMarquee(gold24k, silver1kg) {
-      const items = [
-        "Pure 925 Sterling & 999 Fine Silver",
-        "Trusted Since 2001",
-        `Live 999 Silver: ${API.formatINR(silver1kg)} / Kg • 24K Gold: ${API.formatINR(gold24k)} / 10g`,
-        "Payal, Coins, Rings & Festive Gifts",
-        "Call / WhatsApp 7972131775"
-      ];
-      const pass = items
-        .map((item) => `<span class="mx-4 inline-flex items-center gap-2"><span class="text-[#D4AF55] text-[9px]">◆</span> ${escapeHtml(item)}</span>`)
-        .join("");
-      document.getElementById("marqueeTrack").innerHTML = pass + pass;
-    }
-
-    // =========================================================================
-    // 3. LOAD LIVE SILVER CATEGORIES, PRODUCTS & RATES FROM SUPABASE
-    // =========================================================================
-    async function initSilverPage() {
-      loadSmartBrandLogo();
-
-      const generalWa = API.waUrl("Hello New Baviskar Jewellers, mujhe Pure Silver Jewellery collection ki jankari chahiye.");
-      document.getElementById("headerWhatsappBtn").href = generalWa;
-      document.getElementById("mobileHeaderWhatsappBtn").href = generalWa;
-      document.getElementById("drawerWhatsappBtn").href = generalWa;
-      document.getElementById("footerWhatsappIcon").href = generalWa;
-      document.getElementById("customSilverWaBtn").href = API.waUrl(
-        "Hello New Baviskar Jewellers, mujhe Silver coins, payal ya festive gifting ke liye details aur quotation chahiye."
-      );
-
-      // Load Live Silver & Gold Rates
-      try {
-        const settings = await API.fetchSettings();
-        const rates = await fetchLiveIndiaRates(settings);
-        renderMarquee(rates.gold24k, rates.silver1kg);
-        document.getElementById("bannerSilverRate").textContent = `${API.formatINR(rates.silver1kg)} / Kg`;
-        document.getElementById("bannerSilverPer10g").textContent = `10g: ${API.formatINR(rates.silver1kg / 100)}`;
-      } catch (e) {
-        renderMarquee(122885, 144240);
-      }
-
-      // Fetch Silver Categories & Products from Supabase
-      const sb = API.getClient();
-      if (!sb || !API.isConfigured()) {
-        silverCategories = PREVIEW_SILVER_CATEGORIES;
-        silverProducts = PREVIEW_SILVER_PRODUCTS;
-        document.getElementById("demoPreviewNotice").classList.remove("hidden");
-        renderCategoryPills();
-        renderSilverProducts();
-        return;
-      }
-
-      try {
-        const [catRes, prodRes] = await Promise.all([
-          sb
-            .from("categories")
-            .select("id, name, sort_order")
-            .eq("metal", "silver")
-            .order("sort_order", { ascending: true })
-            .order("name", { ascending: true }),
-          sb
-            .from("products")
-            .select("id, name, category_id, purity, description, image_url, created_at")
-            .eq("metal", "silver")
-            .order("created_at", { ascending: false })
-        ]);
-
-        if (catRes.error) throw catRes.error;
-        if (prodRes.error) throw prodRes.error;
-
-        silverCategories = catRes.data || [];
-        silverProducts = prodRes.data || [];
-
-        const params = new URLSearchParams(window.location.search);
-        const catParam = (params.get("cat") || "").trim().toLowerCase();
-        if (catParam) {
-          const matched = silverCategories.find((c) => c.name.toLowerCase().includes(catParam));
-          if (matched) activeCategoryId = matched.id;
-        }
-
-        renderCategoryPills();
-        renderSilverProducts();
-      } catch (err) {
-        console.error("Silver catalogue fetch error:", err);
-        document.getElementById("productCountBadge").textContent = "Offline";
-        document.getElementById("silverProductsGrid").innerHTML = `
-          <div class="col-span-full soft-card rounded-3xl p-8 text-center">
-            <h3 class="font-serif-display text-xl font-bold text-[#2B080D]">Unable to Load Silver Catalogue Right Now</h3>
-            <p class="text-sm text-[#683A42] mt-2">Please refresh the page or enquire directly with our showroom on WhatsApp.</p>
-            <a href="${generalWa}" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury inline-flex mt-4 px-5 py-2.5 rounded-xl text-xs font-bold">
-              WhatsApp Showroom →
-            </a>
-          </div>
-        `;
-      }
-    }
-
-    // =========================================================================
-    // 4. RENDER DYNAMIC CATEGORY PILLS & SILVER PRODUCT CARDS
-    // =========================================================================
-    function renderCategoryPills() {
-      const bar = document.getElementById("categoryFilterBar");
-      const buttons = [
-        `<button type="button" data-cat="all" onclick="selectCategory('all')" class="cat-pill ${activeCategoryId === "all" ? "active" : ""} px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold">All Silver (${silverProducts.length})</button>`
+    function renderCategoryButtons() {
+      const bar = document.getElementById("silverCategoryBar");
+      const btns = [
+        `<button type="button" class="subcat-btn ${activeCategoryId === "all" ? "active" : ""}" onclick="selectSilverCategory('all')">All Silver (${silverProducts.length})</button>`
       ];
 
       silverCategories.forEach((cat) => {
         const count = silverProducts.filter((p) => p.category_id === cat.id).length;
-        buttons.push(`
-          <button type="button" data-cat="${cat.id}" onclick="selectCategory('${cat.id}')" class="cat-pill ${activeCategoryId === cat.id ? "active" : ""} px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold">
-            ${escapeHtml(cat.name)}${count > 0 ? ` (${count})` : ""}
-          </button>
-        `);
+        const safeId = escapeHtml(cat.id).replace(/'/g, "\\'");
+        btns.push(
+          `<button type="button" class="subcat-btn ${activeCategoryId === cat.id ? "active" : ""}" onclick="selectSilverCategory('${safeId}')">${escapeHtml(cat.name)}${count > 0 ? ` (${count})` : ""}</button>`
+        );
       });
 
-      bar.innerHTML = buttons.join("");
+      bar.innerHTML = btns.join("");
     }
 
-    function selectCategory(catId) {
+    function selectSilverCategory(catId) {
       activeCategoryId = catId;
-      document.querySelectorAll("#categoryFilterBar .cat-pill").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.cat === catId);
-      });
-      renderSilverProducts();
+      currentPage = 1;
+      renderCategoryButtons();
+      renderSilverCatalogue();
     }
 
-    function renderSilverProducts() {
+    function onSilverSearch() {
+      currentPage = 1;
+      renderSilverCatalogue();
+    }
+
+    function resetSilverFilters() {
+      document.getElementById("silverSearchInput").value = "";
+      selectSilverCategory("all");
+    }
+
+    function goToPage(pageNum) {
+      const totalPages = Math.max(1, Math.ceil(currentFilteredProducts.length / ITEMS_PER_PAGE));
+      currentPage = Math.min(Math.max(1, pageNum), totalPages);
+      renderSilverCatalogue(true);
+    }
+
+    function renderSilverCatalogue(scrollTop = false) {
       const grid = document.getElementById("silverProductsGrid");
       const q = (document.getElementById("silverSearchInput").value || "").trim().toLowerCase();
 
-      const filtered = silverProducts.filter((p) => {
+      currentFilteredProducts = silverProducts.filter((p) => {
         const matchCat = activeCategoryId === "all" || p.category_id === activeCategoryId;
         const catName = getCategoryName(p.category_id).toLowerCase();
-        const matchSearch =
-          !q ||
+        const matchSearch = !q ||
           (p.name || "").toLowerCase().includes(q) ||
           (p.purity || "").toLowerCase().includes(q) ||
           (p.description || "").toLowerCase().includes(q) ||
@@ -919,179 +1641,307 @@
         return matchCat && matchSearch;
       });
 
-      document.getElementById("productCountBadge").textContent = `${filtered.length} Design${filtered.length === 1 ? "" : "s"}`;
+      const totalItems = currentFilteredProducts.length;
+      document.getElementById("silverCountPill").textContent = `${totalItems} Design${totalItems === 1 ? "" : "s"}`;
 
-      if (filtered.length === 0) {
-        const customWa = API.waUrl("Hello New Baviskar Jewellers, mujhe aapke latest Pure Silver jewellery designs WhatsApp par dekhne hain.");
+      if (totalItems === 0) {
+        document.getElementById("paginationWrap").style.display = "none";
+        const askWa = waLink("Hello New Baviskar Jewellers, mujhe aapke latest Pure Silver jewellery designs WhatsApp par dekhne hain.");
         grid.innerHTML = `
-          <div class="col-span-full soft-card rounded-3xl p-8 sm:p-12 text-center max-w-xl mx-auto">
-            <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-[#4A0D16] border border-[#E5C573] text-[#F8E8BC] flex items-center justify-center">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-              </svg>
-            </div>
-            <h3 class="font-serif-display text-xl sm:text-2xl font-bold text-[#2B080D]">
-              ${silverProducts.length === 0 ? "New Silver Designs Updating Soon" : "No Matching Designs Found"}
-            </h3>
-            <p class="text-xs sm:text-sm text-[#683A42] mt-2 leading-relaxed">
-              ${
-                silverProducts.length === 0
-                  ? "We have a wide range of 925 silver payal, chains, rings, coins, and gifting articles at our showroom. Message us on WhatsApp for instant live photos."
-                  : "Try clearing your search or selecting 'All Silver' to view all available designs."
-              }
-            </p>
-            <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-              ${
-                silverProducts.length > 0
-                  ? `<button type="button" onclick="resetSilverFilters()" class="px-5 py-2.5 rounded-xl border border-[#4A0D16]/40 text-[#4A0D16] text-xs font-bold hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">Show All Silver</button>`
-                  : ""
-              }
-              <a href="${customWa}" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury px-5 py-2.5 rounded-xl text-xs font-bold">
-                Request Photos on WhatsApp →
-              </a>
+          <div class="empty-state">
+            <h3>${silverProducts.length === 0 ? "New Silver Designs Updating Soon" : "No Matching Designs Found"}</h3>
+            <p>${silverProducts.length === 0
+              ? "We have a wide collection of pure 925 & 999 silver payal, chains, coins, and gifting articles at our showroom. Message us on WhatsApp for live photos."
+              : "Try clearing your search or selecting 'All Silver' to browse all available designs."}</p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+              ${silverProducts.length > 0 ? `<button type="button" class="btn outline sm" onclick="resetSilverFilters()">Show All Silver</button>` : ""}
+              <a href="${askWa}" target="_blank" rel="noopener noreferrer" class="btn sm">Request Photos on WhatsApp →</a>
             </div>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = filtered
-        .map((p) => {
-          const catName = getCategoryName(p.category_id);
-          const waHref = buildProductWaLink(p);
-          return `
-            <article class="soft-card rounded-2xl overflow-hidden flex flex-col group">
-              <button
-                type="button"
-                onclick="openQuickView('${p.id}')"
-                class="relative aspect-square bg-[#35060E] overflow-hidden block w-full text-left focus:outline-none"
-                aria-label="View details for ${escapeHtml(p.name)}"
-              >
-                <img
-                  src="${escapeHtml(p.image_url)}"
-                  alt="${escapeHtml(p.name)}"
-                  loading="lazy"
-                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  onerror="this.src='https://placehold.co/600x600/35060E/E5C573?text=NBJ+Silver'"
-                />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#210308]/55 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
-                ${
-                  p.purity
-                    ? `<span class="absolute top-2.5 left-2.5 bg-[#210308]/85 border border-slate-300/60 text-slate-100 text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">${escapeHtml(p.purity)}</span>`
-                    : ""
-                }
-                <span class="absolute bottom-2.5 right-2.5 bg-[#FFFDF8]/92 text-[#4A0D16] text-[10px] font-bold px-2.5 py-1 rounded-full opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity shadow">
-                  Quick View
-                </span>
-              </button>
+      const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+      if (currentPage > totalPages) currentPage = totalPages;
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = currentFilteredProducts.slice(startIdx, startIdx + ITEMS_PER_PAGE);
 
-              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3">
-                <div>
-                  <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#B88E2F] truncate">
-                    ${escapeHtml(catName)}
-                  </p>
-                  <h3 class="font-serif-display text-[14.5px] sm:text-[17px] font-bold text-[#2B080D] leading-snug mt-0.5 line-clamp-2">
-                    ${escapeHtml(p.name)}
-                  </h3>
-                  ${
-                    p.description
-                      ? `<p class="text-[11.5px] sm:text-[12px] text-[#683A42] mt-1 line-clamp-2 leading-relaxed">${escapeHtml(p.description)}</p>`
-                      : ""
-                  }
-                </div>
+      const waIconSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z"/></svg>`;
 
-                <a
-                  href="${waHref}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-gold-luxury w-full py-2 sm:py-2.5 px-2.5 rounded-xl text-[11px] sm:text-[12px] font-bold flex items-center justify-center gap-1.5 text-center"
-                >
+      grid.classList.remove("grid-fade-in");
+      void grid.offsetWidth;
+      grid.classList.add("grid-fade-in");
+
+      grid.innerHTML = pageItems.map((p) => {
+        const catName = getCategoryName(p.category_id);
+        const purityTxt = p.purity || "925 Silver";
+        const waHref = waLink(`Hello New Baviskar Jewellers, mujhe Silver Collection mein "${p.name}" (${purityTxt}) [Category: ${catName}] ki price aur details chahiye.`);
+        const safeId = escapeHtml(p.id).replace(/'/g, "\\'");
+        return `
+          <article class="cat-card">
+            <button type="button" onclick="openProductQuickView('${safeId}')" class="cat-pic" aria-label="View details for ${escapeHtml(p.name)}">
+              <img
+                src="${escapeHtml(p.image_url)}"
+                alt="${escapeHtml(p.name)}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/600x600/e6d8c5/541b27?text=${encodeURIComponent(p.name)}'"
+              />
+              <span class="cat-pic-tag">${escapeHtml(purityTxt)}</span>
+            </button>
+            <div class="cat-meta">
+              <button type="button" onclick="openProductQuickView('${safeId}')" class="cat-title" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</button>
+              <span class="cat-sub-cat">${escapeHtml(catName)}</span>
+              <div class="cat-wa-row">
+                <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="cat-wa-tag">
+                  ${waIconSvg}
                   <span>Enquire on WhatsApp</span>
-                  <span aria-hidden="true">→</span>
                 </a>
               </div>
-            </article>
-          `;
-        })
-        .join("");
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      renderPagination(totalItems, totalPages, startIdx, pageItems.length);
+
+      if (scrollTop) {
+        const toolbar = document.querySelector(".filter-toolbar");
+        const topY = toolbar ? toolbar.offsetTop - 90 : 0;
+        window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+      }
     }
 
-    function resetSilverFilters() {
-      document.getElementById("silverSearchInput").value = "";
-      selectCategory("all");
+    function renderPagination(totalItems, totalPages, startIdx, shownCount) {
+      const wrap = document.getElementById("paginationWrap");
+      const bar = document.getElementById("paginationBar");
+      const info = document.getElementById("paginationInfo");
+
+      if (totalPages <= 1) {
+        wrap.style.display = totalItems > 0 ? "flex" : "none";
+        bar.innerHTML = `<button type="button" class="page-btn active" aria-current="page">1</button>`;
+        info.textContent = `Showing 1–${totalItems} of ${totalItems} Silver Designs`;
+        return;
+      }
+
+      wrap.style.display = "flex";
+      const buttons = [];
+      buttons.push(`<button type="button" class="page-btn" ${currentPage === 1 ? "disabled" : ""} onclick="goToPage(${currentPage - 1})">← Prev</button>`);
+
+      for (let i = 1; i <= totalPages; i++) {
+        buttons.push(`<button type="button" class="page-btn ${i === currentPage ? "active" : ""}" ${i === currentPage ? 'aria-current="page"' : ""} onclick="goToPage(${i})">${i}</button>`);
+      }
+
+      buttons.push(`<button type="button" class="page-btn" ${currentPage === totalPages ? "disabled" : ""} onclick="goToPage(${currentPage + 1})">Next →</button>`);
+      bar.innerHTML = buttons.join("");
+      info.textContent = `Showing ${startIdx + 1}–${startIdx + shownCount} of ${totalItems} Silver Designs · Page ${currentPage} of ${totalPages}`;
     }
 
     // =========================================================================
-    // 5. QUICK VIEW, DRAWER, POLICIES & SCROLL BAR
+    // 4. PRODUCT QUICK-VIEW POPUP CARD, DRAWER & MODALS
     // =========================================================================
-    function openQuickView(productId) {
+    function openProductQuickView(productId) {
       const p = silverProducts.find((item) => item.id === productId);
       if (!p) return;
 
-      document.getElementById("qvImg").src = p.image_url;
-      document.getElementById("qvImg").alt = p.name;
-      document.getElementById("qvCategory").textContent = getCategoryName(p.category_id);
-      document.getElementById("qvTitle").textContent = p.name;
-      document.getElementById("qvDesc").textContent =
-        p.description || "Pure 925 sterling / 999 fine silver piece available at New Baviskar Jewellers showroom.";
+      const catName = getCategoryName(p.category_id);
+      const purityTxt = p.purity || "925 Silver";
+
+      const qvImg = document.getElementById("qvImg");
+      qvImg.src = p.image_url;
+      qvImg.alt = p.name;
+      qvImg.onerror = () => {
+        qvImg.src = `https://placehold.co/600x600/e6d8c5/541b27?text=${encodeURIComponent(p.name)}`;
+      };
 
       const purityBadge = document.getElementById("qvPurityBadge");
-      if (p.purity) {
-        purityBadge.textContent = p.purity;
-        purityBadge.classList.remove("hidden");
-      } else {
-        purityBadge.classList.add("hidden");
-      }
+      purityBadge.textContent = purityTxt;
+      purityBadge.style.display = "inline-block";
 
-      document.getElementById("qvWhatsappBtn").href = buildProductWaLink(p);
-      openModal("quickViewModal");
+      document.getElementById("qvCategory").textContent = `Silver Jewellery · ${catName}`;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvDesc").textContent = p.description || "Certified 925 sterling / 999 pure silver ornament available at New Baviskar Jewellers showroom, Garkheda.";
+
+      const waMsg = `Hello New Baviskar Jewellers, mujhe Silver Collection mein "${p.name}" (${purityTxt}) [Category: ${catName}] ki price, exact weight aur details chahiye.`;
+      document.getElementById("qvWaBtn").href = waLink(waMsg);
+      document.getElementById("qvCallBtn").href = `tel:+91${SHOWROOM_PHONE.replace(/\D/g, "")}`;
+      document.getElementById("qvCallBtn").textContent = `Call +91 ${SHOWROOM_PHONE}`;
+
+      document.getElementById("productQuickViewModal").classList.add("open");
+      document.body.style.overflow = "hidden";
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function openPolicyModal(key) {
-      const pol = POLICIES[key];
-      if (!pol) return;
-      document.getElementById("policyTitle").textContent = pol.title;
-      document.getElementById("policyBody").textContent = pol.body;
-      openModal("policyModal");
+    function closeProductQuickView() {
+      document.getElementById("productQuickViewModal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
-    function openMobileDrawer() {
-      const wrap = document.getElementById("mobileDrawerWrap");
-      wrap.classList.remove("hidden");
-      requestAnimationFrame(() => {
-        document.getElementById("drawerBackdrop").classList.remove("opacity-0");
-        document.getElementById("drawerPanel").classList.remove("translate-x-full");
-      });
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("drawerPanel").classList.add("open");
+      document.body.style.overflow = "hidden";
     }
 
-    function closeMobileDrawer() {
-      document.getElementById("drawerBackdrop").classList.add("opacity-0");
-      document.getElementById("drawerPanel").classList.add("translate-x-full");
-      setTimeout(() => document.getElementById("mobileDrawerWrap").classList.add("hidden"), 260);
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("drawerPanel").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
+    function openModal(html) {
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("nbjModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      document.getElementById("nbjModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openVisitModal() {
+      openModal(`
+        <h2 id="modalTitle">Plan Your Showroom Visit</h2>
+        <p class="modal-sub">Book a personal silver consultation at Gajanan Mandir Chowk, Garkheda.</p>
+        <label class="field">Your Name<input id="vName" type="text" placeholder="Enter your name" /></label>
+        <label class="field">Preferred Date<input id="vDate" type="date" /></label>
+        <label class="field">Looking For
+          <select id="vCat">
+            <option>Pure 925 Silver Jewellery</option>
+            <option>Bridal Silver Payal</option>
+            <option>999 Silver Coins &amp; Bars</option>
+            <option>Pooja Silver Articles &amp; Gifts</option>
+          </select>
+        </label>
+        <button type="button" class="btn" style="width:100%;margin-top:10px;" onclick="submitVisitWA()">Confirm on WhatsApp</button>
+      `);
+    }
+
+    function submitVisitWA() {
+      const name = (document.getElementById("vName").value || "").trim();
+      const date = document.getElementById("vDate").value;
+      const cat = document.getElementById("vCat").value;
+      const msg = `Hello New Baviskar Jewellers, I would like to book a showroom visit for ${cat}.` +
+        (name ? ` Name: ${name}.` : "") +
+        (date ? ` Preferred date: ${date}.` : "");
+      window.open(waLink(msg), "_blank", "noopener,noreferrer");
+      closeModal();
+    }
+
+    function openCalcModal() {
+      const r = LIVE_RATES;
+      openModal(`
+        <h2 id="modalTitle">Live Silver &amp; Gold Calculator</h2>
+        <p class="modal-sub">Indicative jewellery estimate using today's live bullion rate + 3% GST.</p>
+        <label class="field">Metal &amp; Purity
+          <select id="cMetal" onchange="calcRate()">
+            <option value="${r.silver1kg / 1000}">999 Pure Silver (${formatINR(r.silver1kg)}/kg)</option>
+            <option value="${r.gold22k / 10}">22K BIS 916 Gold (${formatINR(r.gold22k)}/10g)</option>
+            <option value="${r.gold24k / 10}">24K Gold (${formatINR(r.gold24k)}/10g)</option>
+          </select>
+        </label>
+        <label class="field">Net Weight (Grams)
+          <input id="cWeight" type="number" min="1" step="1" value="50" oninput="calcRate()" />
+        </label>
+        <label class="field">Making Charges (%)
+          <input id="cMaking" type="number" min="0" max="35" step="0.5" value="8" oninput="calcRate()" />
+        </label>
+        <div class="modal-total tabular-nums" id="cOut">₹0</div>
+        <button type="button" class="btn" style="width:100%;" onclick="openVisitModal()">Request Exact Showroom Quote</button>
+      `);
+      calcRate();
+    }
+
+    function calcRate() {
+      const perG = Number(document.getElementById("cMetal").value) || 0;
+      const w = Math.max(0, Number(document.getElementById("cWeight").value) || 0);
+      const m = Math.max(0, Number(document.getElementById("cMaking").value) || 0);
+      const total = perG * w * (1 + m / 100) * 1.03;
+      document.getElementById("cOut").textContent = `Est. Total (Incl. 3% GST): ${formatINR(total)}`;
+    }
+
+    // =========================================================================
+    // 5. SCROLL EFFECTS & BOOTSTRAP (ADMIN PANEL LIVE SYNC)
+    // =========================================================================
     window.addEventListener("scroll", () => {
+      document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 12);
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById("scrollProgressBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
+      document.getElementById("scrollBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
     }, { passive: true });
 
-    ["quickViewModal", "policyModal"].forEach((id) => {
-      document.getElementById(id).addEventListener("click", (e) => {
-        if (e.target.id === id) closeModal(id);
-      });
-    });
-
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        ["quickViewModal", "policyModal"].forEach(closeModal);
-        closeMobileDrawer();
-      }
+      if (e.key === "Escape") { closeModal(); closeProductQuickView(); closeDrawer(); }
     });
 
-    initSilverPage();
+    async function bootSilverPage() {
+      renderRateBanner();
+
+      // Sync Settings, Brand Logo & Showroom Details from Admin Panel
+      let settings = {};
+      try { settings = await API.fetchSettings(); } catch (e) {}
+
+      let configBrandLogo = "";
+      if (settings.homepage_config) {
+        try {
+          const cfg = JSON.parse(settings.homepage_config);
+          if (cfg.brand && cfg.brand.logoUrl) configBrandLogo = cfg.brand.logoUrl;
+          if (cfg.showroom) {
+            if (cfg.showroom.whatsapp) SHOWROOM_WA = cfg.showroom.whatsapp.replace(/\D/g, "") || SHOWROOM_WA;
+            if (cfg.showroom.phone) {
+              SHOWROOM_PHONE = cfg.showroom.phone;
+              document.getElementById("footerPhoneLink").href = `tel:+91${SHOWROOM_PHONE.replace(/\D/g, "")}`;
+              document.getElementById("footerPhoneLink").textContent = `+91 ${SHOWROOM_PHONE}`;
+              document.getElementById("drawerCallLink").href = `tel:+91${SHOWROOM_PHONE.replace(/\D/g, "")}`;
+              document.getElementById("drawerCallLink").textContent = `Call +91 ${SHOWROOM_PHONE}`;
+            }
+            if (cfg.showroom.address) document.getElementById("footerAddressText").textContent = cfg.showroom.address;
+            if (cfg.showroom.timings) document.getElementById("footerTimingsText").textContent = cfg.showroom.timings;
+          }
+        } catch (e) {}
+      }
+
+      loadSmartLogo(settings.brand_logo, configBrandLogo);
+
+      const generalWa = waLink("Hello New Baviskar Jewellers, mujhe Pure Silver Jewellery collection aur aaj ke live silver rates ki jankari chahiye.");
+      document.getElementById("drawerWaLink").href = generalWa;
+      document.getElementById("footerConciergeWa").href = generalWa;
+      document.getElementById("customSilverWaBtn").href = waLink("Hello New Baviskar Jewellers, mujhe Silver coins, payal ya wedding return gifts ke liye details aur quotation chahiye.");
+
+      // Fetch Live Silver Categories & Products from Supabase (Latest First)
+      const sb = typeof API.getClient === "function" ? API.getClient() : null;
+      if (sb && typeof API.isConfigured === "function" && API.isConfigured()) {
+        try {
+          const [catRes, prodRes] = await Promise.all([
+            sb.from("categories").select("id, name, sort_order").eq("metal", "silver").order("sort_order", { ascending: true }).order("name", { ascending: true }),
+            sb.from("products").select("id, name, category_id, purity, description, image_url, created_at").eq("metal", "silver").order("created_at", { ascending: false })
+          ]);
+          if (!catRes.error && Array.isArray(catRes.data)) silverCategories = catRes.data;
+          if (!prodRes.error && Array.isArray(prodRes.data)) silverProducts = prodRes.data;
+        } catch (e) {
+          silverCategories = SAMPLE_SILVER_CATEGORIES;
+          silverProducts = SAMPLE_SILVER_PRODUCTS;
+        }
+      } else {
+        silverCategories = SAMPLE_SILVER_CATEGORIES;
+        silverProducts = SAMPLE_SILVER_PRODUCTS;
+      }
+
+      // Auto-select Category if redirected from Home Page (?cat=...)
+      const params = new URLSearchParams(window.location.search);
+      const catParam = (params.get("cat") || "").trim().toLowerCase();
+      if (catParam) {
+        const matched = silverCategories.find((c) => c.name.toLowerCase() === catParam || c.name.toLowerCase().includes(catParam));
+        if (matched) activeCategoryId = matched.id;
+      }
+
+      renderCategoryButtons();
+      renderSilverCatalogue();
+
+      LIVE_RATES = await fetchLiveRates(settings);
+      renderRateBanner();
+    }
+
+    bootSilverPage();
   </script>
 </body>
 </html>
