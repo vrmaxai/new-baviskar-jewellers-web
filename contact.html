@@ -4,15 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact Us &amp; Showroom | New Baviskar Jewellers — Chhatrapati Sambhajinagar</title>
-  <meta name="description" content="Visit New Baviskar Jewellers at Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar. Call 7972131775, WhatsApp for live rates, or book a private showroom visit / video call." />
+  <meta name="description" content="Visit New Baviskar Jewellers at Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar. Call +91 7972131775, WhatsApp for live rates, or book a private showroom visit / video call." />
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Clean Modern Luxury Fonts: Lora (Headings) + Inter (Body & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS v2 CDN & Central Site Configuration -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,722 +17,1378 @@
 
   <style>
     /* =========================================================================
-       1. ROYAL VELVET MAROON, IVORY CREAM & METALLIC GOLD DESIGN TOKENS
+       1. CLIENT ROYAL IVORY DESIGN TOKENS (100% MATCHED ACROSS ALL PAGES)
        ========================================================================= */
     :root {
-      --maroon-deepest: #210308;
-      --maroon-dark: #35060E;
-      --maroon-primary: #4A0D16;
-      --maroon-glow: #631522;
-      --cream-canvas: #FAF3E8;
-      --cream-warm: #F2E7D5;
-      --silk-surface: #FFFDF8;
-      --gold-light: #F8E8BC;
-      --gold-champagne: #E5C573;
-      --gold-mid: #D4AF55;
-      --gold-antique: #B88E2F;
-      --text-espresso: #2B080D;
-      --text-muted: #683A42;
-      --text-ivory: #FFF9EE;
+      --ivory: #f7f2e8;
+      --champagne: #d8c3a5;
+      --gold: #b69549;
+      --gold-soft: #d9bf82;
+      --maroon: #541b27;
+      --maroon-dark: #3b1019;
+      --maroon-light: #6d2635;
+      --ink: #24211e;
+      --muted: #6e6152;
+      --white: #fffdf8;
+      --line: #ded4c4;
+      --shadow-soft: 0 14px 34px -14px rgba(84, 27, 39, 0.14), 0 4px 14px -6px rgba(182, 149, 73, 0.14);
+      --shadow-lift: 0 22px 44px -14px rgba(84, 27, 39, 0.22), 0 8px 20px -8px rgba(182, 149, 73, 0.22);
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--cream-canvas);
-      background-image:
-        radial-gradient(circle at 12% 16%, rgba(229, 197, 115, 0.11) 0%, transparent 38%),
-        radial-gradient(circle at 88% 45%, rgba(74, 13, 22, 0.045) 0%, transparent 40%);
-      color: var(--text-espresso);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3, .serif, .num {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      margin: 0;
+    }
+    p { margin: 0; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. SOFT-SHADOW ELEVATION SYSTEM
+       2. AUTO-SCROLLING TOP MARQUEE PATTI
        ========================================================================= */
-    .soft-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
-      border: 1px solid rgba(229, 197, 115, 0.55);
-      box-shadow:
-        0 14px 34px -12px rgba(56, 7, 15, 0.12),
-        0 5px 14px -6px rgba(184, 142, 47, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.28s ease;
+    .marquee-bar {
+      background: linear-gradient(90deg, var(--maroon-dark) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+      color: #f6e7cc;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(182, 149, 73, 0.35);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
     }
-
-    .soft-card-lift:hover {
-      transform: translateY(-5px);
-      border-color: rgba(212, 175, 85, 0.95);
-      box-shadow:
-        0 24px 46px -12px rgba(56, 7, 15, 0.19),
-        0 8px 22px -6px rgba(212, 175, 85, 0.26);
-    }
-
-    .soft-card-dark {
-      background: linear-gradient(145deg, #35060E 0%, #4E0E18 52%, #210308 100%);
-      border: 1px solid rgba(229, 197, 115, 0.58);
-      box-shadow:
-        0 18px 42px -12px rgba(33, 3, 8, 0.36),
-        0 6px 18px -6px rgba(197, 155, 56, 0.22),
-        inset 0 1px 0 rgba(248, 232, 188, 0.18);
-    }
-
-    /* =========================================================================
-       3. SLIDING MARQUEE & EXECUTIVE NAVBAR
-       ========================================================================= */
-    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
     .marquee-track {
       display: inline-flex;
       align-items: center;
+      white-space: nowrap;
       width: max-content;
       animation: nbjMarquee 36s linear infinite;
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-bar:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 22px;
+    }
+    .marquee-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-soft);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
     @keyframes nbjMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    .nav-link-gold { position: relative; padding-bottom: 3px; }
-    .nav-link-gold::after {
+    /* =========================================================================
+       3. STATELY & CLEAN HEADER (MATCHED WITH ALL PAGES)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.28s ease;
+    }
+    .site-header.scrolled {
+      box-shadow: 0 10px 28px -12px rgba(84, 27, 39, 0.16);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .brand-crest {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--maroon);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .brand-crest.has-logo {
+      width: auto;
+      min-width: 54px;
+      max-width: 82px;
+      height: 54px;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .brand-link:hover .brand-crest { transform: scale(1.03); }
+    .brand-crest img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      display: none;
+      background: transparent;
+    }
+    .brand-crest .crest-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #f6e7cc;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--maroon);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #846a36;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .main-nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .main-nav a::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: 0;
+      bottom: -2px;
       width: 0;
       height: 1.5px;
-      background: linear-gradient(90deg, #C59B38, #F8E8BC);
-      transition: width 0.25s ease;
+      background: var(--gold);
+      transition: width 0.24s ease;
     }
-    .nav-link-gold:hover::after,
-    .nav-link-gold.active::after { width: 100%; }
+    .main-nav a:hover,
+    .main-nav a.active { color: var(--maroon); }
+    .main-nav a:hover::after,
+    .main-nav a.active::after { width: 100%; }
 
-    /* =========================================================================
-       4. BUTTONS, FORM INPUTS & LIVE STATUS DOT
-       ========================================================================= */
-    .btn-gold-luxury {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #FAF0D1 0%, #E7C879 48%, #C49935 100%);
-      color: #2B080D;
-      border: 1px solid #FFF5D8;
-      box-shadow: 0 8px 20px -6px rgba(33, 3, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.24s ease, filter 0.24s ease;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .btn-gold-luxury::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -135%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
-      transform: skewX(-22deg);
-      transition: left 0.65s ease;
-      pointer-events: none;
+    .dot-menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+      flex-shrink: 0;
     }
-    .btn-gold-luxury:hover::after { left: 165%; }
-    .btn-gold-luxury:hover { transform: translateY(-2px); filter: brightness(1.04); }
-
-    .btn-outline-gold {
-      background: rgba(33, 3, 8, 0.48);
-      color: #FFF9EE;
-      border: 1px solid rgba(229, 197, 115, 0.72);
-      backdrop-filter: blur(8px);
-      transition: all 0.24s ease;
-    }
-    .btn-outline-gold:hover {
-      background: rgba(229, 197, 115, 0.18);
-      border-color: #F8E8BC;
-      color: #F8E8BC;
+    .dot-menu-btn:hover {
+      background: var(--maroon);
+      color: #f6e7cc;
+      border-color: var(--maroon);
       transform: translateY(-1px);
     }
 
-    .luxury-input {
+    .scroll-progress {
+      height: 2px;
       width: 100%;
-      background-color: #FFFDF8;
-      border: 1px solid rgba(197, 155, 56, 0.6);
-      border-radius: 0.75rem;
-      padding: 0.65rem 0.9rem;
-      font-size: 0.875rem;
-      color: #2B080D;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      background: transparent;
     }
-    .luxury-input:focus {
-      outline: none;
-      border-color: #4A0D16;
-      box-shadow: 0 0 0 3px rgba(229, 197, 115, 0.35);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-    .live-dot.open {
-      background: #4ADE80;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
-      animation: livePulse 2s infinite;
-    }
-    .live-dot.closed {
-      background: #FBBF24;
-    }
-    @keyframes livePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      50% { transform: scale(1.22); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-    }
-
-    .page-hero-velvet {
-      background: radial-gradient(circle at 80% 35%, #5C131F 0%, #4A0D16 46%, #35060E 78%, #210308 100%);
-      position: relative;
-      overflow: hidden;
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--maroon));
+      transition: width 0.08s linear;
     }
 
     /* =========================================================================
-       5. SMOOTH FAQ ACCORDION & MODALS
+       4. BUTTONS
        ========================================================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: #fffdf8;
+      border: 1px solid var(--maroon);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--maroon-light);
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px -8px rgba(84, 27, 39, 0.42);
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--maroon);
+      border-color: #9e7e46;
+    }
+    .btn.outline:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .btn.light {
+      background: var(--white);
+      color: var(--maroon);
+      border-color: var(--white);
+    }
+    .btn.light:hover {
+      background: var(--ivory);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25);
+    }
+    .btn.sm {
+      min-height: 38px;
+      padding: 8px 18px;
+      font-size: 12.5px;
+    }
+
+    /* =========================================================================
+       5. ROYAL IVORY CONTACT HERO
+       ========================================================================= */
+    .contact-hero {
+      background: linear-gradient(135deg, #fffdf8 0%, #f5ecdc 62%, #ece0ca 100%);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 24%, rgba(182, 149, 73, 0.16) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .contact-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 42px 5% 38px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #846833;
+      margin-bottom: 12px;
+    }
+    .breadcrumb a:hover { color: var(--maroon); text-decoration: underline; }
+    .contact-hero h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+    .contact-hero p {
+      font-size: 15px;
+      color: #544639;
+      max-width: 580px;
+    }
+    .status-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--white);
+      border: 1px solid rgba(182, 149, 73, 0.55);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      box-shadow: var(--shadow-soft);
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2f9e59;
+      box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55);
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+    .live-dot.closed {
+      background: #d9982b;
+      animation: none;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(47, 158, 89, 0); }
+    }
+
+    /* =========================================================================
+       6. QUICK CONTACT CARDS
+       ========================================================================= */
+    .contact-main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 5% 68px;
+      flex: 1;
+    }
+    .contact-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 2.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--ivory);
+      border: 1px solid rgba(182, 149, 73, 0.55);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .info-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #846833;
+      margin-bottom: 4px;
+    }
+    .info-card h2 {
+      font-size: 21px;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .info-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .info-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--maroon);
+      transition: color 0.2s ease;
+    }
+    .info-link:hover { color: #846833; text-decoration: underline; }
+    .copy-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 4px 12px;
+      transition: all 0.2s ease;
+    }
+    .copy-chip:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+
+    /* =========================================================================
+       7. CONCIERGE FORM + EMBEDDED GOOGLE MAP WORKSPACE
+       ========================================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    .panel-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: var(--shadow-soft);
+    }
+    .panel-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #846833;
+      margin-bottom: 5px;
+    }
+    .panel-card h2 {
+      font-size: clamp(22px, 2.4vw, 30px);
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+    .panel-card p.lead {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .mode-option input { display: none; }
+    .mode-option span {
+      display: block;
+      text-align: center;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-option input:checked + span {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+      box-shadow: 0 6px 14px -4px rgba(84, 27, 39, 0.35);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .form-row.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .form-field {
+      margin-top: 14px;
+    }
+    .form-row .form-field,
+    .form-row.three .form-field {
+      margin-top: 0;
+    }
+    .form-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--maroon);
+      background: #fff;
+    }
+
+    /* Map Card */
+    .map-card {
+      background: radial-gradient(circle at 85% 15%, #672130 0%, var(--maroon) 58%, var(--maroon-dark) 100%);
+      border: 1px solid rgba(217, 191, 130, 0.55);
+      border-radius: 22px;
+      padding: 24px;
+      color: #fffdf8;
+      box-shadow: var(--shadow-lift);
+    }
+    .map-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .map-head small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .map-head h3 {
+      font-size: 20px;
+      color: #fffdf8;
+    }
+    .map-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 191, 130, 0.45);
+      background: #24191a;
+      height: 270px;
+    }
+    .map-meta {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(217, 191, 130, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .map-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #e6d5bc;
+    }
+    .map-meta-row strong {
+      color: var(--gold-soft);
+      font-weight: 600;
+    }
+
+    /* =========================================================================
+       8. FAQ ACCORDION
+       ========================================================================= */
+    .faq-section {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .section-rule {
+      width: 44px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 12px;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      color: var(--maroon);
+    }
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .faq-item {
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
     .faq-item.open {
-      border-color: rgba(184, 142, 47, 0.95);
-      box-shadow:
-        0 18px 38px -12px rgba(56, 7, 15, 0.16),
-        0 6px 16px -6px rgba(212, 175, 85, 0.22);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-soft);
     }
-    .faq-content {
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 18px 22px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16.5px;
+      color: var(--maroon);
+    }
+    .faq-chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .faq-body {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .faq-item.open .faq-content { grid-template-rows: 1fr; }
-    .faq-inner { overflow: hidden; }
-    .faq-icon-wrap {
-      transition: background-color 0.25s ease, color 0.25s ease, transform 0.28s ease;
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-body-inner { overflow: hidden; }
+    .faq-body-inner p {
+      padding: 14px 22px 18px;
+      font-size: 14px;
+      color: #544639;
+      line-height: 1.65;
+      border-top: 1px solid #f0e6d7;
     }
-    .faq-item.open .faq-icon-wrap {
-      background-color: #4A0D16;
-      color: #F8E8BC;
-      border-color: #E5C573;
-      transform: rotate(180deg);
-    }
-    .faq-item.open .faq-content { grid-template-rows: 1fr; }
-    .faq-inner { overflow: hidden; }
-    .faq-chevron { transition: transform 0.28s ease; }
-    .faq-item.open .faq-chevron { transform: rotate(180deg); }
 
-    .heading-ornament { display: flex; align-items: center; justify-content: center; gap: 10px; }
-    .rule-left { height: 1px; flex: 1; max-width: 84px; background: linear-gradient(90deg, transparent, #C59B38, #E5C573); }
-    .rule-right { height: 1px; flex: 1; max-width: 84px; background: linear-gradient(90deg, #E5C573, #C59B38, transparent); }
-    .gold-diamond { width: 5px; height: 5px; background: #C59B38; transform: rotate(45deg); flex-shrink: 0; }
+    /* =========================================================================
+       9. MODERN BOUTIQUE 4-COLUMN FOOTER (100% MATCHED ACROSS ALL PAGES)
+       ========================================================================= */
+    .site-footer {
+      background: #24191a;
+      color: #f4e8d5;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-concierge {
+      background: linear-gradient(90deg, var(--maroon-dark) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+      border-bottom: 1px solid rgba(182, 149, 73, 0.35);
+      padding: 26px 5%;
+    }
+    .footer-concierge-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-concierge h3 { font-size: 22px; color: #fffdf8; }
+    .footer-concierge p { font-size: 13.5px; color: #e6d5bc; margin-top: 3px; }
+    .footer-concierge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .modal-backdrop {
+    .footer-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 5% 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 36px;
+      font-size: 13.5px;
+    }
+    .footer-brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .footer-brand-logo {
+      height: 50px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      display: none;
+      flex-shrink: 0;
+    }
+    .footer-brand-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #fffdf8;
+    }
+    .footer-brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold-soft);
+      margin-top: 3px;
+    }
+    .footer-desc {
+      margin-top: 14px;
+      color: #cbbba3;
+      max-width: 310px;
+      line-height: 1.65;
+    }
+    .footer-bis-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 191, 130, 0.35);
+      background: rgba(255, 253, 248, 0.04);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+    }
+    .footer-col h4 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fffdf8;
+      margin: 0 0 14px;
+    }
+    .footer-col a, .footer-col button {
+      display: block;
+      margin: 8px 0;
+      color: #d7c7af;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-col a:hover, .footer-col button:hover { color: var(--gold-soft); transform: translateX(3px); }
+    .footer-col .muted-line { color: #cbbba3; margin: 8px 0; line-height: 1.6; }
+    .footer-bottom {
+      border-top: 1px solid rgba(217, 191, 130, 0.18);
+      padding: 18px 5%;
+      font-size: 12px;
+      color: #b5a389;
+    }
+    .footer-bottom-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       10. SLIDE-OVER 3-DOT DRAWER, MODAL & TOAST
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(36, 25, 26, 0.58);
+      backdrop-filter: blur(6px);
       opacity: 0;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(56, 7, 15, 0.65) 0%, rgba(16, 2, 5, 0.86) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: opacity 0.26s ease;
+      transition: opacity 0.28s ease;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 61;
+      width: 86%;
+      max-width: 340px;
+      background: var(--white);
+      border-left: 1px solid var(--line);
+      box-shadow: -16px 0 42px rgba(36, 25, 26, 0.24);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 22px 26px;
+      overflow-y: auto;
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-nav { display: flex; flex-direction: column; margin: 14px 0 20px; }
+    .drawer-nav a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 13px 4px;
+      border-bottom: 1px solid #eee4d5;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      color: var(--maroon);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    .drawer-nav a:hover { color: #846833; padding-left: 6px; }
+    .drawer-actions { display: flex; flex-direction: column; gap: 10px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(36, 25, 26, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
     .modal-dialog {
-      transform: scale(0.95) translateY(14px);
-      opacity: 0;
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+      background: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(36, 25, 26, 0.35);
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-backdrop.open .modal-dialog { transform: scale(1) translateY(0); opacity: 1; }
-    .luxury-window-light {
-      background: linear-gradient(165deg, #FFFFFF 0%, #FFFDF8 60%, #FAF3E8 100%);
-      border: 1.5px solid rgba(212, 175, 85, 0.85);
-      box-shadow: 0 30px 75px -12px rgba(33, 3, 8, 0.52);
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-dialog h2 { font-size: 25px; color: var(--maroon); margin-bottom: 10px; padding-right: 36px; }
+    .modal-dialog p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 20px; }
+
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 80;
+      background: var(--maroon-dark);
+      border: 1px solid var(--gold-soft);
+      color: #fffdf8;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lift);
+      display: none;
+    }
+    .toast-box.show { display: block; }
+
+    /* =========================================================================
+       11. RESPONSIVE DESIGN (TABLET & MOBILE)
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .main-nav { display: none; }
+      .header-book-btn { display: none; }
+      .contact-cards-grid { grid-template-columns: 1fr; }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { padding: 10px 4.5%; gap: 10px; }
+      .brand-crest { width: 46px; height: 46px; }
+      .brand-crest.has-logo { min-width: 46px; max-width: 70px; height: 46px; }
+      .brand-crest .crest-text { font-size: 14px; }
+      .brand-name { font-size: 15px; letter-spacing: 0.03em; }
+      .brand-sub { font-size: 9.5px; }
+      .dot-menu-btn { width: 38px; height: 38px; }
+
+      .contact-hero-inner { padding: 28px 4.5% 26px; gap: 16px; }
+      .contact-main { padding: 30px 4.5% 52px; }
+      .panel-card, .map-card { padding: 22px 18px; border-radius: 18px; }
+      .mode-pills { grid-template-columns: 1fr; }
+      .form-row, .form-row.three { grid-template-columns: 1fr; }
+      .faq-trigger { padding: 16px 16px; font-size: 15px; }
+      .faq-body-inner p { padding: 12px 16px 16px; }
+      .footer-main { grid-template-columns: 1fr; gap: 28px; }
     }
   </style>
 </head>
-
-<body class="min-h-screen flex flex-col selection:bg-[#4A0D16] selection:text-[#F8E8BC]">
+<body>
 
   <!-- Toast Notification -->
-  <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden bg-[#35060E] border border-[#E5C573] text-[#FFF9EE] px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-medium max-w-xs"></div>
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
 
   <!-- =========================================================================
-       01. TOP TRUST MARQUEE & EXECUTIVE NAVBAR
+       01. AUTO-SCROLLING TOP MARQUEE PATTI
        ========================================================================= -->
-  <div class="h-[28px] bg-[#210308] text-[#E5C573] border-b border-[#E5C573]/30 flex items-center text-[10.5px] sm:text-[11.5px] font-medium tracking-wide">
-    <div class="marquee-wrap w-full" aria-label="Showroom Live Highlights">
-      <div id="marqueeTrack" class="marquee-track"></div>
-    </div>
+  <div class="marquee-bar" aria-label="Showroom Live Highlights">
+    <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
-  <header class="sticky top-0 z-40 bg-[#4A0D16]/95 backdrop-blur-xl border-b border-[#E5C573]/35 shadow-[0_8px_26px_rgba(33,3,8,0.34)]">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[64px] lg:h-[74px] flex items-center justify-between gap-3">
-
-      <!-- Smart Brand Logo -->
-      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group">
-        <div class="w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-          <img id="brandLogoImg" src="" alt="New Baviskar Jewellers Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
-          <svg id="brandLogoFallback" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_3px_8px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Crest">
-            <defs>
-              <linearGradient id="nbjGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F8E8BC" />
-                <stop offset="50%" stop-color="#E5C573" />
-                <stop offset="100%" stop-color="#B88E2F" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="55" fill="#210308" stroke="url(#nbjGoldGrad)" stroke-width="2.5" />
-            <circle cx="60" cy="60" r="48" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.9" />
-            <path d="M51 22 L56 15 L60 20 L64 15 L69 22 L66 26 L54 26 Z" fill="url(#nbjGoldGrad)" />
-            <text x="60" y="72" text-anchor="middle" fill="url(#nbjGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="35" letter-spacing="1.4">NBJ</text>
-            <path d="M40 86 Q60 95 80 86" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="1.3" stroke-linecap="round" />
-            <polygon points="60,89 63,92 60,95 57,92" fill="url(#nbjGoldGrad)" />
-          </svg>
-        </div>
-
-        <span class="w-[1px] h-8 lg:h-9 bg-gradient-to-b from-transparent via-[#E5C573]/80 to-transparent"></span>
-
-        <div class="leading-[1.1]">
-          <span class="block font-serif-display text-[14px] sm:text-[17.5px] lg:text-[19px] font-bold tracking-[0.08em] text-[#FFF9EE] group-hover:text-[#F8E8BC] transition-colors">
-            NEW BAVISKAR
-          </span>
-          <span class="block font-serif-display text-[11.5px] sm:text-[14px] lg:text-[15px] font-semibold tracking-[0.17em] text-[#E5C573]">
-            JEWELLERS
-          </span>
-        </div>
+  <!-- =========================================================================
+       02. CLEAN STATELY HEADER (100% MATCHED WITH ALL PAGES)
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="New Baviskar Jewellers Home">
+        <span class="brand-crest" id="brandCrestWrap">
+          <img id="brandLogoImg" alt="New Baviskar Jewellers Logo" />
+          <span id="brandLogoText" class="crest-text">NBJ</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NEW BAVISKAR JEWELLERS</span>
+          <span class="brand-sub">न्यु बाविस्कर ज्वेलर्स</span>
+        </span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden lg:flex items-center gap-6">
-        <nav class="flex items-center gap-6 text-[12px] font-medium tracking-[0.08em] uppercase text-[#FFF9EE]">
-          <a href="index.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Home</a>
-          <a href="gold.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Gold Jewellery</a>
-          <a href="silver.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Silver Jewellery</a>
-          <a href="rates.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Live Rates</a>
-          <a href="contact.html" class="nav-link-gold active text-[#F8E8BC]">Contact Us</a>
-        </nav>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="gold.html">Gold Jewellery</a>
+        <a href="silver.html">Silver Jewellery</a>
+        <a href="rates.html">Live Rates</a>
+        <a href="scheme.html">12+1 Scheme</a>
+        <a href="contact.html" class="active">Contact Us</a>
+      </nav>
 
-        <a id="headerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide">
-          <svg class="w-4 h-4 text-[#E5C573]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z" />
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-
-      <!-- Mobile Actions -->
-      <div class="flex lg:hidden items-center gap-2">
-        <a id="mobileHeaderWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Showroom" class="w-9 h-9 rounded-full border border-[#E5C573]/60 bg-[#210308]/60 text-[#E5C573] flex items-center justify-center">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
-        </a>
-        <button type="button" onclick="openMobileDrawer()" aria-label="Open Navigation Menu" class="p-2 rounded-xl text-[#F8E8BC] hover:bg-[#210308]/60">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+      <div class="header-actions">
+        <a href="#contactConciergeForm" class="btn sm header-book-btn">Book a Visit</a>
+        <button type="button" class="dot-menu-btn" aria-label="Open Menu" onclick="openDrawer()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="18.5" r="1.8" />
           </svg>
         </button>
       </div>
     </div>
-
-    <!-- Scroll Progress Bar -->
-    <div class="w-full h-[2px] bg-[#210308]/85">
-      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#B88E2F] via-[#F8E8BC] to-[#E5C573]"></div>
-    </div>
+    <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
   </header>
 
-  <!-- Mobile Slide-Over Drawer -->
-  <div id="mobileDrawerWrap" class="fixed inset-0 z-50 hidden">
-    <div id="drawerBackdrop" onclick="closeMobileDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
-    <aside id="drawerPanel" class="translate-x-full transition-transform duration-300 ease-out absolute top-0 right-0 h-full w-[82%] max-w-[330px] bg-gradient-to-b from-[#4A0D16] via-[#35060E] to-[#210308] border-l border-[#E5C573]/45 shadow-2xl flex flex-col justify-between p-5 text-[#FFF9EE]">
+  <!-- =========================================================================
+       03. ROYAL IVORY SLIDE-OVER 3-DOT DRAWER
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-label="Navigation Drawer">
+    <div>
+      <div class="drawer-head">
+        <div>
+          <strong class="serif" style="color:var(--maroon);font-size:17px;display:block;">New Baviskar Jewellers</strong>
+          <small style="color:var(--muted);font-size:11px;letter-spacing:0.08em;">TRUSTED SINCE 2001</small>
+        </div>
+        <button type="button" class="drawer-close" aria-label="Close Menu" onclick="closeDrawer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="index.html" onclick="closeDrawer()"><span>Home</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="gold.html" onclick="closeDrawer()"><span>Gold Jewellery</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="silver.html" onclick="closeDrawer()"><span>Silver Jewellery</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="rates.html" onclick="closeDrawer()"><span>Live Bullion Rates</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="scheme.html" onclick="closeDrawer()"><span>12+1 Savings Scheme</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="contact.html" onclick="closeDrawer()" style="color:#846833;"><span>Contact &amp; Showroom</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+      </nav>
+
+      <div class="drawer-actions">
+        <a href="#contactConciergeForm" onclick="closeDrawer()" class="btn">Book Showroom Visit</a>
+        <a id="drawerWaLink" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn outline">WhatsApp Concierge</a>
+        <a id="drawerCallLink" href="tel:+917972131775" class="btn outline">Call +91 7972131775</a>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+      <span>Garkheda, Sambhajinagar</span>
+      <a href="admin.html" style="color:var(--maroon);font-weight:600;">Admin Portal</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       04. CONTACT HERO
+       ========================================================================= -->
+  <section class="contact-hero">
+    <div class="contact-hero-inner">
       <div>
-        <div class="flex items-center justify-between pb-3.5 border-b border-[#E5C573]/25">
-          <div>
-            <p class="font-serif-display text-[17px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
-            <p class="text-[10px] tracking-[0.2em] text-[#FAF3E8]/75 uppercase">Jewellers • Since 2001</p>
-          </div>
-          <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-[#210308]/80 border border-[#E5C573]/45 flex items-center justify-center text-[#F8E8BC]">✕</button>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span style="color:var(--maroon);">Contact Us</span>
         </div>
-        <nav class="mt-3 flex flex-col">
-          <a href="index.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Home</span><span>→</span></a>
-          <a href="gold.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Gold Jewellery</span><span>→</span></a>
-          <a href="silver.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Silver Jewellery</span><span>→</span></a>
-          <a href="rates.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Live Rates</span><span>→</span></a>
-          <a href="contact.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#F8E8BC] border-b border-[#E5C573]/18 flex justify-between"><span>Contact Us</span><span>→</span></a>
-        </nav>
-        <div class="mt-5 space-y-2">
-          <a id="drawerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury block w-full py-2.5 rounded-xl text-center text-[12.5px] font-bold">WhatsApp Showroom →</a>
-          <a href="tel:7972131775" class="btn-outline-gold block w-full py-2 rounded-xl text-center text-[12px] font-semibold">Call 7972131775</a>
+        <h1>Visit Our Showroom</h1>
+        <p>Experience personalized bridal consultations, complimentary Karat-Meter purity testing, and transparent live-rate billing at Gajanan Mandir Chowk, Garkheda.</p>
+      </div>
+
+      <div class="status-badge-pill">
+        <span id="openStatusDot" class="live-dot"></span>
+        <span id="openStatusText">Open Today · 10:30 AM – 8:30 PM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       05. QUICK CONTACT CARDS, BOOKING FORM, MAP & FAQS
+       ========================================================================= -->
+  <main class="contact-main">
+
+    <!-- 3 Quick Contact Cards -->
+    <section class="contact-cards-grid" aria-label="Showroom Contact Channels">
+      <article class="info-card">
+        <div>
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="info-kicker">Flagship Showroom</div>
+          <h2>Chhatrapati Sambhajinagar</h2>
+          <p id="cardAddressText">Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar, Maharashtra</p>
         </div>
-      </div>
-      <div class="pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
-        <span class="text-[#FAF3E8]/75">Garkheda, Sambhajinagar</span>
-        <a href="admin.html" class="text-[#E5C573] font-semibold">Admin Portal →</a>
-      </div>
-    </aside>
-  </div>
+        <div class="info-actions">
+          <a id="cardDirectionsBtn" href="#" target="_blank" rel="noopener noreferrer" class="info-link">Get Directions on Google Maps →</a>
+        </div>
+      </article>
 
-  <main class="flex-1">
+      <article class="info-card">
+        <div>
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="info-kicker">Direct Helpline</div>
+          <h2 class="tabular-nums" id="cardPhoneHeading">+91 7972131775</h2>
+          <p>Speak directly with our showroom desk for live rates, net weight estimates, or bridal appointments.</p>
+        </div>
+        <div class="info-actions">
+          <a id="cardCallLink" href="tel:+917972131775" class="info-link">Call Showroom →</a>
+          <button type="button" class="copy-chip" onclick="copyPhoneNumber()">Copy Number</button>
+        </div>
+      </article>
 
-    <!-- =========================================================================
-         02. COMPACT ROYAL VELVET CONTACT HERO
-         ========================================================================= -->
-    <section class="page-hero-velvet border-b border-[#E5C573]/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#E5C573]/85 mb-2">
-              <a href="index.html" class="hover:text-[#F8E8BC]">Home</a>
-              <span>/</span>
-              <span class="text-[#FFF9EE] font-semibold">Contact Us</span>
+      <article class="info-card">
+        <div>
+          <div class="info-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="info-kicker">Instant Quotation</div>
+          <h2>WhatsApp Concierge</h2>
+          <p>Request live design photos, bridal video calls, or today&apos;s rate lock directly on WhatsApp.</p>
+        </div>
+        <div class="info-actions">
+          <a id="cardWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="info-link">Chat on WhatsApp →</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Booking Form + Embedded Google Map -->
+    <section class="workspace-grid">
+      <div class="panel-card">
+        <div class="panel-kicker">Showroom Concierge</div>
+        <h2>Book a Private Visit or Send Enquiry</h2>
+        <p class="lead">Fill in your details below — your request opens directly in our showroom WhatsApp for instant confirmation.</p>
+
+        <form id="contactConciergeForm" onsubmit="submitContactForm(event)">
+          <div class="form-field" style="margin-top:0;">
+            <label>How would you like to connect?</label>
+            <div class="mode-pills">
+              <label class="mode-option">
+                <input type="radio" name="contactMode" value="In-Showroom Visit" checked />
+                <span>Showroom Visit</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="contactMode" value="WhatsApp Video Call" />
+                <span>Video Call Shopping</span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="contactMode" value="General / Rate Enquiry" />
+                <span>Price / Custom Order</span>
+              </label>
             </div>
-
-            <h1 class="font-serif-display text-[28px] sm:text-[42px] font-semibold text-[#FFF9EE] leading-tight">
-              Visit Our Showroom
-            </h1>
-            <p class="text-[13px] sm:text-[14.5px] text-[#FAF3E8]/85 mt-1.5 max-w-xl leading-relaxed">
-              Experience personalized bridal consultations, computerized Karat-Meter purity checks, and transparent live rate billing at Gajanan Mandir Chowk, Garkheda.
-            </p>
           </div>
 
-          <!-- Live IST Showroom Open/Closed Status Pill -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center gap-2.5 bg-[#210308]/85 border border-[#E5C573]/55 rounded-full px-4 py-2 text-[12px] text-[#FFF9EE] font-medium">
-              <span id="openStatusDot" class="live-dot open"></span>
-              <span id="openStatusText">Open Today • 10:30 AM – 8:30 PM</span>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="cName">Full Name *</label>
+              <input id="cName" type="text" required placeholder="e.g., Snehal Deshmukh" />
             </div>
+            <div class="form-field">
+              <label for="cPhone">Mobile Number *</label>
+              <input id="cPhone" type="tel" required placeholder="10-digit WhatsApp / Mobile" />
+            </div>
+          </div>
+
+          <div class="form-row three">
+            <div class="form-field">
+              <label for="cInterest">Interested In</label>
+              <select id="cInterest">
+                <option value="22K Gold Jewellery">22K Gold Jewellery</option>
+                <option value="Bridal Gold Set">Bridal Gold Set</option>
+                <option value="Pure 925 / 999 Silver">Pure 925 / 999 Silver</option>
+                <option value="12+1 Savings Scheme">12+1 Savings Scheme</option>
+                <option value="Old Gold Exchange">Old Gold Exchange</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="cDate">Preferred Date</label>
+              <input id="cDate" type="date" />
+            </div>
+            <div class="form-field">
+              <label for="cSlot">Time Slot</label>
+              <select id="cSlot">
+                <option value="Morning (10:30 AM – 1:30 PM)">Morning (10:30–1:30)</option>
+                <option value="Afternoon (1:30 PM – 5:00 PM)">Afternoon (1:30–5:00)</option>
+                <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00–8:30)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="cMessage">Message / Design Requirement (Optional)</label>
+            <textarea id="cMessage" rows="3" placeholder="Share any specific ornament type, approximate weight, or occasion details..."></textarea>
+          </div>
+
+          <button type="submit" class="btn" style="width:100%;margin-top:18px;">
+            Confirm Request on WhatsApp →
+          </button>
+        </form>
+      </div>
+
+      <div class="map-card">
+        <div class="map-head">
+          <div>
+            <small>Showroom Map</small>
+            <h3>Gajanan Mandir Chowk</h3>
+          </div>
+          <a id="mapOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn light sm">Open Maps ↗</a>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            id="contactMapIframe"
+            title="New Baviskar Jewellers Location Map"
+            src=""
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <div class="map-meta">
+          <div class="map-meta-row">
+            <span>Monday – Sunday</span>
+            <strong id="mapTimingsText">10:30 AM – 8:30 PM</strong>
+          </div>
+          <div class="map-meta-row">
+            <span>Karat-Meter Testing</span>
+            <strong>Free for All Walk-Ins</strong>
+          </div>
+          <div class="map-meta-row">
+            <span>Customer Parking</span>
+            <strong>Available Near Showroom</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================================
-         03. 3 ELEVATED QUICK-CONTACT CARDS
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-7 sm:pt-9 pb-2">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-
-        <!-- Card 1: Showroom Address -->
-        <article class="soft-card soft-card-lift rounded-2xl p-5 flex flex-col justify-between gap-3.5">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-[#4A0D16] border border-[#E5C573]/60 text-[#E5C573] flex items-center justify-center mb-3">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-              </svg>
-            </div>
-            <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#B88E2F] font-bold">Flagship Showroom</p>
-            <h2 class="font-serif-display text-[18px] font-bold text-[#2B080D] mt-0.5">Chhatrapati Sambhajinagar</h2>
-            <p id="cardAddressText" class="text-[13px] text-[#683A42] mt-1.5 leading-relaxed">
-              Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar, Maharashtra
-            </p>
-          </div>
-          <a id="cardDirectionsBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4A0D16] hover:text-[#B88E2F] transition-colors">
-            <span>Get Directions on Google Maps</span>
-            <span>→</span>
-          </a>
-        </article>
-
-        <!-- Card 2: Direct Call Helpline -->
-        <article class="soft-card soft-card-lift rounded-2xl p-5 flex flex-col justify-between gap-3.5">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-[#4A0D16] border border-[#E5C573]/60 text-[#E5C573] flex items-center justify-center mb-3">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-            </div>
-            <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#B88E2F] font-bold">Direct Helpline</p>
-            <h2 class="font-serif-display text-[22px] font-bold text-[#2B080D] mt-0.5 tabular-nums">7972131775</h2>
-            <p class="text-[13px] text-[#683A42] mt-1 leading-relaxed">
-              Speak directly with our showroom desk for live rates, weight estimates, or bridal appointments.
-            </p>
-          </div>
-          <div class="flex items-center gap-3">
-            <a href="tel:7972131775" class="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4A0D16] hover:text-[#B88E2F] transition-colors">
-              <span>Call Showroom Now →</span>
-            </a>
-            <button type="button" onclick="copyPhoneNumber()" class="text-[11px] font-semibold text-[#683A42] bg-[#FAF3E8] border border-[#E5C573]/65 px-2.5 py-1 rounded-full hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">
-              Copy No.
-            </button>
-          </div>
-        </article>
-
-        <!-- Card 3: WhatsApp Concierge -->
-        <article class="soft-card soft-card-lift rounded-2xl p-5 flex flex-col justify-between gap-3.5">
-          <div>
-            <div class="w-11 h-11 rounded-xl bg-[#4A0D16] border border-[#E5C573]/60 text-[#E5C573] flex items-center justify-center mb-3">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/>
-              </svg>
-            </div>
-            <p class="text-[10.5px] uppercase tracking-[0.16em] text-[#B88E2F] font-bold">Instant Quotation</p>
-            <h2 class="font-serif-display text-[18px] font-bold text-[#2B080D] mt-0.5">WhatsApp Concierge</h2>
-            <p class="text-[13px] text-[#683A42] mt-1.5 leading-relaxed">
-              Request live design photos, bridal video calls, or today&apos;s rate lock directly on WhatsApp.
-            </p>
-          </div>
-          <a id="cardWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[12.5px] font-bold text-[#4A0D16] hover:text-[#B88E2F] transition-colors">
-            <span>Chat on WhatsApp</span>
-            <span>→</span>
-          </a>
-        </article>
-
+    <!-- FAQs Accordion -->
+    <section class="faq-section" aria-label="Frequently Asked Questions">
+      <div class="section-head">
+        <div class="section-rule"></div>
+        <h2>Frequently Asked Questions</h2>
       </div>
-    </section>
-
-    <!-- =========================================================================
-         04. BOOK PRIVATE VISIT / ENQUIRY FORM + EMBEDDED GOOGLE MAP
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-7 sm:pt-10 pb-2">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Left (7 Cols): Concierge Booking & Enquiry Form -->
-        <div class="lg:col-span-7 soft-card rounded-3xl p-5 sm:p-7">
-          <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#B88E2F] font-bold">Showroom Concierge</p>
-          <h2 class="font-serif-display text-[22px] sm:text-[28px] font-bold text-[#2B080D] mt-0.5">
-            Book a Private Visit or Send Enquiry
-          </h2>
-          <p class="text-[12.5px] sm:text-[13.5px] text-[#683A42] mt-1 mb-5">
-            Fill in your details below — your request opens directly in our showroom WhatsApp for instant confirmation.
-          </p>
-
-          <form id="contactConciergeForm" onsubmit="submitContactForm(event)" class="space-y-4">
-            <!-- Visit Mode Selector -->
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">How would you like to connect?</label>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <label class="cursor-pointer">
-                  <input type="radio" name="contactMode" value="In-Showroom Visit" checked class="peer sr-only" />
-                  <div class="peer-checked:bg-[#4A0D16] peer-checked:text-[#F8E8BC] peer-checked:border-[#E5C573] bg-[#FAF3E8] border border-[#E5C573]/60 text-[#4A0D16] rounded-xl py-2.5 px-3 text-center text-xs font-bold transition-colors">
-                    Showroom Visit
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="contactMode" value="WhatsApp Video Call" class="peer sr-only" />
-                  <div class="peer-checked:bg-[#4A0D16] peer-checked:text-[#F8E8BC] peer-checked:border-[#E5C573] bg-[#FAF3E8] border border-[#E5C573]/60 text-[#4A0D16] rounded-xl py-2.5 px-3 text-center text-xs font-bold transition-colors">
-                    Video Call Shopping
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="contactMode" value="General / Rate Enquiry" class="peer sr-only" />
-                  <div class="peer-checked:bg-[#4A0D16] peer-checked:text-[#F8E8BC] peer-checked:border-[#E5C573] bg-[#FAF3E8] border border-[#E5C573]/60 text-[#4A0D16] rounded-xl py-2.5 px-3 text-center text-xs font-bold transition-colors">
-                    Price / Custom Order
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="cName" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Full Name *</label>
-                <input id="cName" type="text" required placeholder="e.g., Snehal Deshmukh" class="luxury-input" />
-              </div>
-              <div>
-                <label for="cPhone" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Mobile Number *</label>
-                <input id="cPhone" type="tel" required placeholder="10-digit WhatsApp / Mobile" class="luxury-input" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div>
-                <label for="cInterest" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Interested In</label>
-                <select id="cInterest" class="luxury-input">
-                  <option value="22K Gold Jewellery">22K Gold Jewellery</option>
-                  <option value="Bridal Gold Set">Bridal Gold Set</option>
-                  <option value="Pure 925 / 999 Silver">Pure 925 / 999 Silver</option>
-                  <option value="Old Gold Exchange">Old Gold Exchange</option>
-                  <option value="Live Rate Lock">Live Rate Lock</option>
-                </select>
-              </div>
-              <div>
-                <label for="cDate" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Preferred Date</label>
-                <input id="cDate" type="date" class="luxury-input" />
-              </div>
-              <div>
-                <label for="cSlot" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Time Slot</label>
-                <select id="cSlot" class="luxury-input">
-                  <option value="Morning (10:30 AM – 1:30 PM)">Morning (10:30–1:30)</option>
-                  <option value="Afternoon (1:30 PM – 5:00 PM)">Afternoon (1:30–5:00)</option>
-                  <option value="Evening (5:00 PM – 8:30 PM)">Evening (5:00–8:30)</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label for="cMessage" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Message / Design Requirement (Optional)</label>
-              <textarea id="cMessage" rows="3" placeholder="Share any specific ornament type, approximate weight, or occasion details..." class="luxury-input"></textarea>
-            </div>
-
-            <button type="submit" class="btn-gold-luxury w-full py-3 rounded-xl text-[13.5px] font-bold flex items-center justify-center gap-2">
-              <span>Confirm Request on WhatsApp →</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Right (5 Cols): Embedded Map + Showroom Timings -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="soft-card-dark rounded-3xl p-4 sm:p-5 text-[#FFF9EE]">
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <div>
-                <p class="text-[10px] uppercase tracking-[0.18em] text-[#E5C573] font-semibold">Showroom Map</p>
-                <h3 class="font-serif-display text-[18px] font-bold text-white">Gajanan Mandir Chowk</h3>
-              </div>
-              <a id="mapOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold px-3 py-1.5 rounded-lg text-[11px] font-semibold">
-                Open Maps ↗
-              </a>
-            </div>
-
-            <div class="rounded-2xl overflow-hidden border border-[#E5C573]/55 bg-[#210308] h-[250px] sm:h-[275px]">
-              <iframe
-                id="contactMapIframe"
-                title="New Baviskar Jewellers Location Map"
-                src=""
-                width="100%"
-                height="100%"
-                style="border:0;"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
-
-            <!-- Business Hours -->
-            <div class="mt-4 pt-4 border-t border-[#E5C573]/25 space-y-2 text-[12.5px]">
-              <div class="flex items-center justify-between">
-                <span class="text-[#FAF3E8]/80">Monday – Sunday</span>
-                <span class="font-semibold text-[#F8E8BC]">10:30 AM – 8:30 PM</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-[#FAF3E8]/80">Karat-Meter Testing</span>
-                <span class="font-semibold text-[#E5C573]">Free for All Walk-Ins</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-[#FAF3E8]/80">Customer Parking</span>
-                <span class="font-semibold text-[#FAF3E8]">Available Near Showroom</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         05. FREQUENTLY ASKED QUESTIONS (COMPACT SHOWROOM FAQ ACCORDION)
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-8 sm:pt-11 pb-10">
-      <div class="max-w-4xl mx-auto">
-        <div class="heading-ornament mb-5">
-          <span class="rule-left"></span>
-          <span class="gold-diamond"></span>
-          <h2 class="font-serif-display text-[21px] sm:text-[30px] font-semibold text-[#2B080D] whitespace-nowrap">
-            Frequently Asked Questions
-          </h2>
-          <span class="gold-diamond"></span>
-          <span class="rule-right"></span>
-        </div>
-
-        <div id="faqList" class="space-y-3"></div>
-      </div>
+      <div class="faq-list" id="faqList"></div>
     </section>
 
   </main>
 
   <!-- =========================================================================
-       06. COMPACT EXECUTIVE FOOTER
+       06. MODERN 4-COLUMN BOUTIQUE FOOTER (100% MATCHED ACROSS ALL PAGES)
        ========================================================================= -->
-  <footer class="bg-[#35060E] text-[#FFF9EE] border-t-2 border-[#D4AF55]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-      <div>
-        <div class="flex items-center gap-2.5 mb-2.5">
-          <div class="w-9 h-9 flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-            <img id="footerLogoImg" src="" alt="NBJ Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
-            <svg id="footerLogoFallback" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="55" fill="#210308" stroke="#E5C573" stroke-width="3" />
-              <text x="60" y="72" text-anchor="middle" fill="#E5C573" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="36">NBJ</text>
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <p class="font-serif-display text-[14.5px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
-            <p class="font-serif-display text-[11.5px] tracking-[0.16em] text-[#E5C573]">JEWELLERS</p>
-          </div>
+  <footer class="site-footer">
+    <div class="footer-concierge">
+      <div class="footer-concierge-inner">
+        <div>
+          <h3>Looking for a Bespoke Bridal or Festive Piece?</h3>
+          <p>Speak directly with our showroom specialists for live weight estimates &amp; private viewing.</p>
         </div>
-        <p class="text-[12px] text-[#FAF3E8]/80 leading-relaxed">
-          Trusted since 2001 in Chhatrapati Sambhajinagar for 100% BIS 916 HUID Hallmarked Gold and pure 925 &amp; 999 Silver ornaments.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Quick Links</h3>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><a href="index.html" class="hover:text-[#F8E8BC]">Home</a></li>
-          <li><a href="gold.html" class="hover:text-[#F8E8BC]">Gold Jewellery</a></li>
-          <li><a href="silver.html" class="hover:text-[#F8E8BC]">Silver Jewellery</a></li>
-          <li><a href="rates.html" class="hover:text-[#F8E8BC]">Live Gold &amp; Silver Rates</a></li>
-          <li><a href="contact.html" class="text-[#F8E8BC] font-semibold">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Policies</h3>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><button type="button" onclick="openPolicyModal('purity')" class="hover:text-[#F8E8BC] text-left">Purity Guarantee</button></li>
-          <li><button type="button" onclick="openPolicyModal('exchange')" class="hover:text-[#F8E8BC] text-left">100% Old Gold Exchange</button></li>
-          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[#F8E8BC] text-left">Privacy Policy</button></li>
-          <li class="pt-1"><a href="admin.html" class="text-[#E5C573] hover:text-[#F8E8BC] font-semibold text-[12px]">Admin Portal →</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Connect</h3>
-        <p class="text-[12px] text-[#FAF3E8]/80 mb-3 leading-relaxed">
-          Open: 10:30 AM – 8:30 PM (All Days)<br />
-          Helpline: <a href="tel:7972131775" class="text-[#F8E8BC] font-semibold">7972131775</a>
-        </p>
-        <div class="flex items-center gap-2">
-          <a href="contact.html" aria-label="Instagram" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="contact.html" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46H16.7V5c-.3-.04-1.32-.13-2.5-.13-2.48 0-4.18 1.51-4.18 4.29V11H7.3v3h2.72v8h3.48z"/></svg>
-          </a>
-          <a id="footerWhatsappIcon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
-          </a>
+        <div class="footer-concierge-btns">
+          <a href="#contactConciergeForm" class="btn light sm">Book Showroom Visit</a>
+          <a id="footerConciergeWa" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn sm" style="border-color:var(--gold-soft);">WhatsApp Enquiry</a>
         </div>
       </div>
     </div>
 
-    <div class="border-t border-[#E5C573]/20 bg-[#210308]/80 py-3 px-4 text-center text-[11px] text-[#FAF3E8]/75">
-      © 2026 New Baviskar Jewellers • Trusted Since 2001 • All Rights Reserved.
+    <div class="footer-main">
+      <div>
+        <div class="footer-brand-lockup">
+          <img id="footerBrandLogoImg" class="footer-brand-logo" alt="New Baviskar Jewellers Logo" />
+          <div>
+            <div class="footer-brand-title">NEW BAVISKAR JEWELLERS</div>
+            <div class="footer-brand-sub">न्यु बाविस्कर ज्वेलर्स · SINCE 2001</div>
+          </div>
+        </div>
+        <p class="footer-desc">Fine Maharashtrian gold, pure 925 &amp; 999 silver, and transparent family service at Garkheda, Chhatrapati Sambhajinagar.</p>
+        <div class="footer-bis-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>100% BIS 916 HUID Certified</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <a href="gold.html">Gold Jewellery</a>
+        <a href="silver.html">Silver Jewellery</a>
+        <a href="rates.html">Live Bullion Rates</a>
+        <a href="scheme.html">12+1 Savings Scheme</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Showroom</h4>
+        <p class="muted-line" id="footerAddressText">Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar</p>
+        <p class="muted-line" id="footerTimingsText">10:30 AM – 8:30 PM · Open All Days</p>
+        <a href="contact.html" style="color:var(--gold-soft);font-weight:600;">Contact &amp; Map</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Policies &amp; Connect</h4>
+        <button type="button" onclick="openPolicyModal('purity')">Purity Guarantee</button>
+        <button type="button" onclick="openPolicyModal('exchange')">100% Old Gold Exchange</button>
+        <button type="button" onclick="openPolicyModal('privacy')">Privacy Policy</button>
+        <a id="footerPhoneLink" href="tel:+917972131775">+91 7972131775</a>
+        <a href="admin.html" style="color:var(--gold-soft);font-weight:600;margin-top:12px;">Admin Portal →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2027 New Baviskar Jewellers. All Rights Reserved.</span>
+        <span>BIS 916 HUID Hallmarked Gold &amp; Pure 925 / 999 Silver</span>
+      </div>
     </div>
   </footer>
 
-  <!-- =========================================================================
-       POLICY INFO MODAL
-       ========================================================================= -->
-  <div id="policyModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="modal-dialog luxury-window-light w-full max-w-lg rounded-3xl p-6 text-[#2B080D] relative">
-      <button type="button" onclick="closeModal('policyModal')" aria-label="Close Policy Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#4A0D16] text-[#F8E8BC] flex items-center justify-center hover:bg-[#35060E]">✕</button>
-      <p class="text-[10px] uppercase tracking-[0.22em] text-[#B88E2F] font-bold mb-1">New Baviskar Jewellers</p>
-      <h3 id="policyTitle" class="font-serif-display text-[22px] font-bold text-[#2B080D] mb-2.5"></h3>
-      <p id="policyBody" class="text-[13.5px] text-[#683A42] leading-relaxed mb-5"></p>
-      <button type="button" onclick="closeModal('policyModal')" class="btn-gold-luxury px-5 py-2 rounded-xl text-[12.5px] font-bold">Close</button>
+  <!-- Policy Modal -->
+  <div class="modal-backdrop" id="policyModal" onclick="if(event.target===this)closePolicyModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+      <button type="button" class="modal-close" aria-label="Close Policy Dialog" onclick="closePolicyModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="panel-kicker">New Baviskar Jewellers</div>
+      <h2 id="policyTitle"></h2>
+      <p id="policyBody"></p>
+      <button type="button" class="btn sm" onclick="closePolicyModal()">Close</button>
     </div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. CONFIG BRIDGE, SMART LOGO & SHOWROOM FAQS
+    // 1. STATE, CONFIG BRIDGE & SMART LOGO
     // =========================================================================
-    const FALLBACK_WA = "917972131775";
+    let SHOWROOM_WA = "917972131775";
+    let SHOWROOM_PHONE = "7972131775";
     const MAP_QUERY = "New Baviskar Jewellers, Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar";
 
     const API = window.NBJ_API || {
       formatINR: (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"),
-      waUrl: (msg) => `https://wa.me/${FALLBACK_WA}?text=${encodeURIComponent(msg)}`,
       mapsProfileUrl: () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`,
       mapsEmbedUrl: () => `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`,
       fetchSettings: async () => ({})
@@ -779,22 +1432,41 @@
       }
     ];
 
-    function loadSmartBrandLogo() {
-      const hImg = document.getElementById("brandLogoImg");
-      const hSvg = document.getElementById("brandLogoFallback");
-      const fImg = document.getElementById("footerLogoImg");
-      const fSvg = document.getElementById("footerLogoFallback");
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
 
-      const tester = new Image();
-      tester.onload = () => {
-        hImg.src = "images/logo.png"; hImg.classList.remove("hidden"); hSvg.classList.add("hidden");
-        fImg.src = "images/logo.png"; fImg.classList.remove("hidden"); fSvg.classList.add("hidden");
-      };
-      tester.src = "images/logo.png";
+    function waLink(msg) {
+      return `https://wa.me/${SHOWROOM_WA}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function loadSmartLogo(adminLogoUrl, configLogoUrl) {
+      const crestWrap = document.getElementById("brandCrestWrap");
+      const imgEl = document.getElementById("brandLogoImg");
+      const txtEl = document.getElementById("brandLogoText");
+      const footerImg = document.getElementById("footerBrandLogoImg");
+      const candidates = [adminLogoUrl, configLogoUrl, "images/logo.png", "images/logo.webp", "images/logo.jpg"].filter(Boolean);
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const src = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          if (crestWrap) crestWrap.classList.add("has-logo");
+          if (imgEl) { imgEl.src = src; imgEl.style.display = "block"; }
+          if (txtEl) txtEl.style.display = "none";
+          if (footerImg) { footerImg.src = src; footerImg.style.display = "block"; }
+        };
+        probe.onerror = tryNext;
+        probe.src = src;
+      }
+      tryNext();
     }
 
     // =========================================================================
-    // 2. LIVE IST SHOWROOM OPEN / CLOSED STATUS
+    // 2. LIVE IST STATUS, MARQUEE & FAQS
     // =========================================================================
     function updateShowroomStatusIST() {
       try {
@@ -807,84 +1479,71 @@
         const hr = parseInt(parts.find((p) => p.type === "hour").value, 10);
         const min = parseInt(parts.find((p) => p.type === "minute").value, 10);
         const totalMins = hr * 60 + min;
-
-        // Open 10:30 AM (630) to 8:30 PM (1230)
         const isOpen = totalMins >= 630 && totalMins < 1230;
         const dot = document.getElementById("openStatusDot");
         const txt = document.getElementById("openStatusText");
-
-        if (isOpen) {
-          dot.className = "live-dot open";
-          txt.textContent = "Open Now • Closes at 8:30 PM";
-        } else {
-          dot.className = "live-dot closed";
-          txt.textContent = "Closed Now • Opens at 10:30 AM";
-        }
+        dot.classList.toggle("closed", !isOpen);
+        txt.textContent = isOpen ? "Open Now · Closes at 8:30 PM" : "Closed Now · Opens at 10:30 AM";
       } catch (e) {}
     }
 
-    // =========================================================================
-    // 3. FAQ RENDERER, COPY PHONE & WHATSAPP CONCIERGE SUBMIT
-    // =========================================================================
+    function renderMarquee(gold24k = 122885, silver1kg = 144240) {
+      const items = [
+        "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar",
+        "Open All Days: 10:30 AM – 8:30 PM",
+        `24K Gold: ${API.formatINR(gold24k)}/10g · 999 Silver: ${API.formatINR(silver1kg)}/Kg`,
+        "Free Karat-Meter Purity Check",
+        `Call / WhatsApp +91 ${SHOWROOM_PHONE}`
+      ];
+      const pass = items
+        .map((t) => `<span class="marquee-item"><span class="marquee-dot"></span><span>${escapeHtml(t)}</span></span>`)
+        .join("");
+      document.getElementById("marqueeTrack").innerHTML = pass + pass;
+    }
+
     function renderFaqs() {
       document.getElementById("faqList").innerHTML = FAQS.map((item, idx) => `
-        <div class="faq-item soft-card rounded-2xl overflow-hidden ${idx === 0 ? "open" : ""}">
-          <button
-            type="button"
-            onclick="toggleFaq(this)"
-            class="w-full px-4 sm:px-5 py-4 text-left flex items-center justify-between gap-3.5 focus:outline-none group"
-          >
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-7 h-7 rounded-full bg-[#FAF3E8] border border-[#E5C573]/75 text-[#B88E2F] font-serif-display text-[12px] font-bold flex items-center justify-center flex-shrink-0">
-                0${idx + 1}
-              </span>
-              <span class="font-serif-display text-[14.5px] sm:text-[16.5px] font-bold text-[#2B080D] group-hover:text-[#4A0D16] leading-snug">
-                ${item.q}
-              </span>
-            </div>
-            <span class="faq-icon-wrap w-8 h-8 rounded-full bg-[#FAF3E8] border border-[#E5C573]/70 text-[#4A0D16] flex items-center justify-center flex-shrink-0">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
+        <article class="faq-item ${idx === 0 ? "open" : ""}">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>${escapeHtml(item.q)}</span>
+            <span class="faq-chevron">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
             </span>
           </button>
-          <div class="faq-content">
-            <div class="faq-inner">
-              <div class="px-4 sm:px-5 pb-4 pt-0">
-                <p class="text-[13px] sm:text-[13.5px] text-[#683A42] leading-relaxed border-t border-[#E5C573]/30 pt-3 pl-10">
-                  ${item.a}
-                </p>
-              </div>
+          <div class="faq-body">
+            <div class="faq-body-inner">
+              <p>${escapeHtml(item.a)}</p>
             </div>
           </div>
-        </div>
+        </article>
       `).join("");
     }
 
     function toggleFaq(btn) {
       const card = btn.closest(".faq-item");
       const wasOpen = card.classList.contains("open");
-      document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+      document.querySelectorAll("#faqList .faq-item").forEach((el) => el.classList.remove("open"));
       if (!wasOpen) card.classList.add("open");
     }
 
     function showToast(msg) {
       const box = document.getElementById("toastBox");
       box.textContent = msg;
-      box.classList.remove("hidden");
-      setTimeout(() => box.classList.add("hidden"), 3200);
+      box.classList.add("show");
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.remove("show"), 3200);
     }
 
     function copyPhoneNumber() {
       const temp = document.createElement("textarea");
-      temp.value = "7972131775";
+      temp.value = SHOWROOM_PHONE;
       document.body.appendChild(temp);
       temp.select();
       try {
         document.execCommand("copy");
-        showToast("Showroom number 7972131775 copied!");
+        showToast(`Showroom number +91 ${SHOWROOM_PHONE} copied!`);
       } catch (e) {
-        showToast("Call us at 7972131775");
+        showToast(`Call us at +91 ${SHOWROOM_PHONE}`);
       }
       document.body.removeChild(temp);
     }
@@ -900,7 +1559,7 @@
       const message = document.getElementById("cMessage").value.trim();
 
       const lines = [
-        `Hello New Baviskar Jewellers,`,
+        "Hello New Baviskar Jewellers,",
         `Request Type: ${mode}`,
         `Name: ${name}`,
         `Mobile: ${phone}`,
@@ -909,85 +1568,101 @@
         message ? `Note: ${message}` : ""
       ].filter(Boolean);
 
-      window.open(API.waUrl(lines.join("\n")), "_blank", "noopener,noreferrer");
+      window.open(waLink(lines.join("\n")), "_blank", "noopener,noreferrer");
       showToast("Opening WhatsApp to confirm your request...");
       document.getElementById("contactConciergeForm").reset();
     }
 
     // =========================================================================
-    // 4. LIVE MARQUEE, DRAWER, MODALS & BOOT
+    // 3. DRAWER, POLICY MODAL & BOOTSTRAP
     // =========================================================================
-    function renderMarquee(gold24k, silver1kg) {
-      const items = [
-        "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar",
-        "Open All Days: 10:30 AM – 8:30 PM",
-        `Live 24K Gold: ${API.formatINR(gold24k)}/10g • 999 Silver: ${API.formatINR(silver1kg)}/Kg`,
-        "Free Karat-Meter Purity Check",
-        "Call / WhatsApp 7972131775"
-      ];
-      const pass = items.map((t) => `<span class="mx-4 inline-flex items-center gap-2"><span class="text-[#D4AF55] text-[9px]">◆</span> ${t}</span>`).join("");
-      document.getElementById("marqueeTrack").innerHTML = pass + pass;
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("drawerPanel").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("drawerPanel").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     function openPolicyModal(key) {
       const pol = POLICIES[key];
       if (!pol) return;
       document.getElementById("policyTitle").textContent = pol.title;
       document.getElementById("policyBody").textContent = pol.body;
-      openModal("policyModal");
+      document.getElementById("policyModal").classList.add("open");
+      document.body.style.overflow = "hidden";
     }
-
-    function openMobileDrawer() {
-      const wrap = document.getElementById("mobileDrawerWrap");
-      wrap.classList.remove("hidden");
-      requestAnimationFrame(() => {
-        document.getElementById("drawerBackdrop").classList.remove("opacity-0");
-        document.getElementById("drawerPanel").classList.remove("translate-x-full");
-      });
-    }
-    function closeMobileDrawer() {
-      document.getElementById("drawerBackdrop").classList.add("opacity-0");
-      document.getElementById("drawerPanel").classList.add("translate-x-full");
-      setTimeout(() => document.getElementById("mobileDrawerWrap").classList.add("hidden"), 260);
+    function closePolicyModal() {
+      document.getElementById("policyModal").classList.remove("open");
+      document.body.style.overflow = "";
     }
 
     window.addEventListener("scroll", () => {
+      document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 12);
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById("scrollProgressBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
+      document.getElementById("scrollBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
     }, { passive: true });
 
-    document.getElementById("policyModal").addEventListener("click", (e) => {
-      if (e.target.id === "policyModal") closeModal("policyModal");
-    });
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeModal("policyModal"); closeMobileDrawer(); }
+      if (e.key === "Escape") { closePolicyModal(); closeDrawer(); }
     });
 
     async function bootContactPage() {
-      loadSmartBrandLogo();
       updateShowroomStatusIST();
       renderFaqs();
+      renderMarquee();
 
-      // Set min date on booking input to today
       const dateInput = document.getElementById("cDate");
       if (dateInput) dateInput.min = new Date().toISOString().split("T")[0];
 
-      const generalWa = API.waUrl("Hello New Baviskar Jewellers, mujhe showroom visit / jewellery ki jankari chahiye.");
-      document.getElementById("headerWhatsappBtn").href = generalWa;
-      document.getElementById("mobileHeaderWhatsappBtn").href = generalWa;
-      document.getElementById("drawerWhatsappBtn").href = generalWa;
-      document.getElementById("cardWhatsappBtn").href = generalWa;
-      document.getElementById("footerWhatsappIcon").href = generalWa;
+      let settings = {};
+      try { settings = await API.fetchSettings(); } catch (e) {}
 
-      const profileUrl = API.mapsProfileUrl();
+      let configBrandLogo = "";
+      if (settings.homepage_config) {
+        try {
+          const cfg = JSON.parse(settings.homepage_config);
+          if (cfg.brand && cfg.brand.logoUrl) configBrandLogo = cfg.brand.logoUrl;
+          if (cfg.showroom) {
+            if (cfg.showroom.whatsapp) SHOWROOM_WA = cfg.showroom.whatsapp.replace(/\D/g, "") || SHOWROOM_WA;
+            if (cfg.showroom.phone) {
+              SHOWROOM_PHONE = cfg.showroom.phone;
+              const telHref = `tel:+91${SHOWROOM_PHONE.replace(/\D/g, "")}`;
+              document.getElementById("cardPhoneHeading").textContent = `+91 ${SHOWROOM_PHONE}`;
+              document.getElementById("cardCallLink").href = telHref;
+              document.getElementById("footerPhoneLink").href = telHref;
+              document.getElementById("footerPhoneLink").textContent = `+91 ${SHOWROOM_PHONE}`;
+              document.getElementById("drawerCallLink").href = telHref;
+              document.getElementById("drawerCallLink").textContent = `Call +91 ${SHOWROOM_PHONE}`;
+            }
+            if (cfg.showroom.address) {
+              document.getElementById("cardAddressText").textContent = cfg.showroom.address;
+              document.getElementById("footerAddressText").textContent = cfg.showroom.address;
+            }
+            if (cfg.showroom.timings) {
+              document.getElementById("mapTimingsText").textContent = cfg.showroom.timings;
+              document.getElementById("footerTimingsText").textContent = cfg.showroom.timings;
+            }
+          }
+        } catch (e) {}
+      }
+
+      loadSmartLogo(settings.brand_logo, configBrandLogo);
+
+      const generalWa = waLink("Hello New Baviskar Jewellers, mujhe showroom visit / jewellery ki jankari chahiye.");
+      document.getElementById("cardWhatsappBtn").href = generalWa;
+      document.getElementById("drawerWaLink").href = generalWa;
+      document.getElementById("footerConciergeWa").href = generalWa;
+
+      const profileUrl = typeof API.mapsProfileUrl === "function" ? API.mapsProfileUrl() : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`;
+      const embedUrl = typeof API.mapsEmbedUrl === "function" ? API.mapsEmbedUrl() : `https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`;
       document.getElementById("cardDirectionsBtn").href = profileUrl;
       document.getElementById("mapOpenBtn").href = profileUrl;
-      document.getElementById("contactMapIframe").src = API.mapsEmbedUrl();
+      document.getElementById("contactMapIframe").src = embedUrl;
 
-      // Load Live Marquee Rates
-      renderMarquee(122885, 144240);
       try {
         const res = await fetch("/api/rates", { cache: "no-store" });
         if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
