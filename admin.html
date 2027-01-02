@@ -1067,28 +1067,56 @@
     let sb = null;
     let isDemoPreview = false;
     let categoriesData = [];
-      grid.innerHTML = list.map((p) => {
-        const purityLabel = p.purity ? ` · ${escapeHtml(p.purity)}` : "";
-        return `
-        <article class="prod-card">
-          <div class="prod-thumb">
-            <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
-            <span class="prod-badge ${p.metal === "silver" ? "silver" : ""}">${escapeHtml(p.metal)}</span>
-          </div>
-          <div style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:8px;">
-            <div>
-              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#846833;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(catMap[p.category_id] || "Jewellery")}${purityLabel}</div>
-              <div class="serif" style="font-size:13.5px;color:var(--maroon);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
-            </div>
-            <div class="prod-actions-bar">
-              <button type="button" class="prod-act-btn" onclick="openEditProductModal('${p.id}')" title="Edit details">Edit</button>
-              <button type="button" class="prod-act-btn photo" onclick="triggerReplaceProductPhoto('${p.id}')" title="Replace photo">Photo</button>
-              <button type="button" class="prod-act-btn del" onclick="confirmDeleteProduct('${p.id}')" title="Delete design">Delete</button>
-            </div>
-          </div>
-        </article>
-      `;
-      }).join("");
+    let productsData = [];
+    let settingsData = {};
+    let homeConfigObj = {};
+    let liveApiRatesCache = null;
+    let replacingProductId = null;
+    let replacingBannerKey = null;
+    let confirmCallback = null;
+    let idleTimer = null;
+    let failedAttempts = 0;
+    let lockUntilMs = 0;
+
+    const BANNER_SLOTS = [
+      {
+        key: "brand_logo",
+        label: "Brand Logo (Borderless)",
+        fallback: "https://placehold.co/400x400/541b27/f6e7cc?text=NBJ"
+      },
+      {
+        key: "hero_image",
+        label: "Hero Model Banner",
+        fallback: "https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        key: "gold_cover",
+        label: "Gold Box Cover",
+        fallback: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        key: "silver_cover",
+        label: "Silver Box Cover",
+        fallback: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        key: "showroom_image",
+        label: "Bridal Feature Photo",
+        fallback: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    function formatINR(n) {
+      return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function showToast(msg, isErr = false) {
