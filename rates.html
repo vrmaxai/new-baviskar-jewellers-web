@@ -6,13 +6,10 @@
   <title>Live Gold &amp; Silver Rates | New Baviskar Jewellers — Chhatrapati Sambhajinagar</title>
   <meta name="description" content="Check today's live 24K, 22K BIS 916, 18K Gold and 999 Pure Silver rates at New Baviskar Jewellers, Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar with 3% GST &amp; Old Gold Exchange calculator." />
 
-  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <!-- Clean Modern Luxury Fonts: Lora (Headings) + Inter (Body & UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <!-- Supabase JS v2 CDN & Central Site Configuration -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -20,692 +17,1606 @@
 
   <style>
     /* =========================================================================
-       1. ROYAL VELVET MAROON, IVORY CREAM & METALLIC GOLD DESIGN TOKENS
+       1. CLIENT ROYAL IVORY DESIGN TOKENS (100% MATCHED ACROSS ALL PAGES)
        ========================================================================= */
     :root {
-      --maroon-deepest: #210308;
-      --maroon-dark: #35060E;
-      --maroon-primary: #4A0D16;
-      --maroon-glow: #631522;
-      --cream-canvas: #FAF3E8;
-      --cream-warm: #F2E7D5;
-      --silk-surface: #FFFDF8;
-      --gold-light: #F8E8BC;
-      --gold-champagne: #E5C573;
-      --gold-mid: #D4AF55;
-      --gold-antique: #B88E2F;
-      --text-espresso: #2B080D;
-      --text-muted: #683A42;
-      --text-ivory: #FFF9EE;
+      --ivory: #f7f2e8;
+      --champagne: #d8c3a5;
+      --gold: #b69549;
+      --gold-soft: #d9bf82;
+      --maroon: #541b27;
+      --maroon-dark: #3b1019;
+      --maroon-light: #6d2635;
+      --ink: #24211e;
+      --muted: #6e6152;
+      --white: #fffdf8;
+      --line: #ded4c4;
+      --shadow-soft: 0 14px 34px -14px rgba(84, 27, 39, 0.14), 0 4px 14px -6px rgba(182, 149, 73, 0.14);
+      --shadow-lift: 0 22px 44px -14px rgba(84, 27, 39, 0.22), 0 8px 20px -8px rgba(182, 149, 73, 0.22);
     }
 
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--cream-canvas);
-      background-image:
-        radial-gradient(circle at 12% 16%, rgba(229, 197, 115, 0.11) 0%, transparent 38%),
-        radial-gradient(circle at 88% 45%, rgba(74, 13, 22, 0.045) 0%, transparent 40%);
-      color: var(--text-espresso);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15.5px;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    h1, h2, h3, .serif, .num {
+      font-family: 'Lora', Georgia, serif;
+      font-weight: 500;
+      margin: 0;
+    }
+    p { margin: 0; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. SOFT-SHADOW ELEVATION SYSTEM
+       2. AUTO-SCROLLING TOP MARQUEE PATTI
        ========================================================================= */
-    .soft-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFDF8 100%);
-      border: 1px solid rgba(229, 197, 115, 0.55);
-      box-shadow:
-        0 14px 34px -12px rgba(56, 7, 15, 0.12),
-        0 5px 14px -6px rgba(184, 142, 47, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.28s ease;
+    .marquee-bar {
+      background: linear-gradient(90deg, var(--maroon-dark) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+      color: #f6e7cc;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(182, 149, 73, 0.35);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      font-weight: 500;
     }
-
-    .soft-card-dark {
-      background: linear-gradient(145deg, #35060E 0%, #4E0E18 52%, #210308 100%);
-      border: 1px solid rgba(229, 197, 115, 0.58);
-      box-shadow:
-        0 18px 42px -12px rgba(33, 3, 8, 0.36),
-        0 6px 18px -6px rgba(197, 155, 56, 0.22),
-        inset 0 1px 0 rgba(248, 232, 188, 0.18);
-    }
-
-    /* =========================================================================
-       3. SLIDING MARQUEE & EXECUTIVE NAVBAR
-       ========================================================================= */
-    .marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
     .marquee-track {
       display: inline-flex;
       align-items: center;
+      white-space: nowrap;
       width: max-content;
       animation: nbjMarquee 36s linear infinite;
     }
-    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-bar:hover .marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 22px;
+    }
+    .marquee-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-soft);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
     @keyframes nbjMarquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
 
-    .nav-link-gold { position: relative; padding-bottom: 3px; }
-    .nav-link-gold::after {
+    /* =========================================================================
+       3. STATELY & CLEAN HEADER (MATCHED WITH HOME, GOLD & SILVER PAGES)
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.28s ease;
+    }
+    .site-header.scrolled {
+      box-shadow: 0 10px 28px -12px rgba(84, 27, 39, 0.16);
+    }
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .brand-crest {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: var(--maroon);
+      border: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+    .brand-crest.has-logo {
+      width: auto;
+      min-width: 54px;
+      max-width: 82px;
+      height: 54px;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+    .brand-link:hover .brand-crest { transform: scale(1.03); }
+    .brand-crest img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      display: none;
+      background: transparent;
+    }
+    .brand-crest .crest-text {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #f6e7cc;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-name {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--maroon);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    .brand-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #846a36;
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .main-nav a {
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .main-nav a::after {
       content: "";
       position: absolute;
       left: 0;
-      bottom: 0;
+      bottom: -2px;
       width: 0;
       height: 1.5px;
-      background: linear-gradient(90deg, #C59B38, #F8E8BC);
-      transition: width 0.25s ease;
+      background: var(--gold);
+      transition: width 0.24s ease;
     }
-    .nav-link-gold:hover::after,
-    .nav-link-gold.active::after { width: 100%; }
+    .main-nav a:hover,
+    .main-nav a.active { color: var(--maroon); }
+    .main-nav a:hover::after,
+    .main-nav a.active::after { width: 100%; }
 
-    /* =========================================================================
-       4. METALLIC BUTTONS, PILLS & LIVE PULSE
-       ========================================================================= */
-    .btn-gold-luxury {
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, #FAF0D1 0%, #E7C879 48%, #C49935 100%);
-      color: #2B080D;
-      border: 1px solid #FFF5D8;
-      box-shadow: 0 8px 20px -6px rgba(33, 3, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.24s ease, filter 0.24s ease;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
-    .btn-gold-luxury::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -135%;
-      width: 55%;
-      height: 100%;
-      background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.6) 50%, transparent 100%);
-      transform: skewX(-22deg);
-      transition: left 0.65s ease;
-      pointer-events: none;
+    .dot-menu-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+      flex-shrink: 0;
     }
-    .btn-gold-luxury:hover::after { left: 165%; }
-    .btn-gold-luxury:hover { transform: translateY(-2px); filter: brightness(1.04); }
-
-    .btn-outline-gold {
-      background: rgba(33, 3, 8, 0.48);
-      color: #FFF9EE;
-      border: 1px solid rgba(229, 197, 115, 0.72);
-      backdrop-filter: blur(8px);
-      transition: all 0.24s ease;
-    }
-    .btn-outline-gold:hover {
-      background: rgba(229, 197, 115, 0.18);
-      border-color: #F8E8BC;
-      color: #F8E8BC;
+    .dot-menu-btn:hover {
+      background: var(--maroon);
+      color: #f6e7cc;
+      border-color: var(--maroon);
       transform: translateY(-1px);
     }
 
-    .seg-btn {
-      transition: all 0.22s ease;
+    .scroll-progress {
+      height: 2px;
+      width: 100%;
+      background: transparent;
     }
-    .seg-btn.active {
-      background: linear-gradient(135deg, #4A0D16 0%, #35060E 100%);
-      color: #F8E8BC;
-      border-color: #E5C573;
-      box-shadow: 0 8px 18px -6px rgba(33, 3, 8, 0.35);
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 9999px;
-      background: #4ADE80;
-      display: inline-block;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
-      animation: livePulse 2s infinite;
-    }
-    @keyframes livePulse {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
-      50% { transform: scale(1.22); box-shadow: 0 0 0 6px rgba(74, 222, 128, 0); }
-    }
-
-    .spin-once { animation: spinIcon 0.7s linear infinite; }
-    @keyframes spinIcon { to { transform: rotate(360deg); } }
-
-    .page-hero-velvet {
-      background: radial-gradient(circle at 80% 35%, #5C131F 0%, #4A0D16 46%, #35060E 78%, #210308 100%);
-      position: relative;
-      overflow: hidden;
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--maroon));
+      transition: width 0.08s linear;
     }
 
     /* =========================================================================
-       5. MODALS
+       4. BUTTONS
        ========================================================================= */
-    .modal-backdrop {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--maroon);
+      color: #fffdf8;
+      border: 1px solid var(--maroon);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      background: var(--maroon-light);
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px -8px rgba(84, 27, 39, 0.42);
+    }
+    .btn.outline {
+      background: transparent;
+      color: var(--maroon);
+      border-color: #9e7e46;
+    }
+    .btn.outline:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .btn.light {
+      background: var(--white);
+      color: var(--maroon);
+      border-color: var(--white);
+    }
+    .btn.light:hover {
+      background: var(--ivory);
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.25);
+    }
+    .btn.sm {
+      min-height: 38px;
+      padding: 8px 18px;
+      font-size: 12.5px;
+    }
+
+    /* =========================================================================
+       5. ROYAL IVORY LIVE RATES EDITORIAL HERO
+       ========================================================================= */
+    .rates-hero {
+      background: linear-gradient(135deg, #fffdf8 0%, #f5ecdc 62%, #ece0ca 100%);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .rates-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 24%, rgba(182, 149, 73, 0.16) 0%, transparent 45%);
+      pointer-events: none;
+    }
+    .rates-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 42px 5% 38px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #846833;
+      margin-bottom: 12px;
+    }
+    .breadcrumb a:hover { color: var(--maroon); text-decoration: underline; }
+    .rates-hero h1 {
+      font-size: clamp(30px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      color: var(--maroon);
+      margin-bottom: 10px;
+    }
+    .rates-hero p {
+      font-size: 15px;
+      color: #544639;
+      max-width: 580px;
+    }
+
+    .live-sync-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .live-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--white);
+      border: 1px solid rgba(182, 149, 73, 0.55);
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--maroon);
+      box-shadow: var(--shadow-soft);
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #2f9e59;
+      box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55);
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(47, 158, 89, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(47, 158, 89, 0); }
+    }
+    .refresh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #9e7e46;
+      background: var(--white);
+      color: var(--maroon);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+    .refresh-btn:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .spin-once { animation: spinIcon 0.7s linear infinite; }
+    @keyframes spinIcon { to { transform: rotate(360deg); } }
+
+    /* =========================================================================
+       6. MAIN CONTENT & 4 FLAGSHIP BULLION RATE CARDS
+       ========================================================================= */
+    .rates-main {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 5% 68px;
+      flex: 1;
+    }
+
+    .rate-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 44px;
+    }
+    .rate-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .rate-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+    .rate-card.featured {
+      background: radial-gradient(circle at 90% 12%, #6c2231 0%, var(--maroon) 58%, var(--maroon-dark) 100%);
+      border-color: rgba(217, 191, 130, 0.65);
+      border-top: 3px solid var(--gold-soft);
+      color: #fffdf8;
+      box-shadow: var(--shadow-lift);
+    }
+    .rate-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rate-metal-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #846833;
+    }
+    .rate-card.featured .rate-metal-label {
+      color: var(--gold-soft);
+    }
+    .rate-purity-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      color: var(--maroon);
+      white-space: nowrap;
+    }
+    .rate-card.featured .rate-purity-tag {
+      background: var(--gold-soft);
+      border-color: #fff5d8;
+      color: #24191a;
+    }
+    .rate-big-num {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(26px, 2.4vw, 34px);
+      font-weight: 600;
+      color: var(--maroon);
+      line-height: 1.15;
+      margin-top: 10px;
+    }
+    .rate-card.featured .rate-big-num {
+      color: #fffdf8;
+    }
+    .rate-unit {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .rate-card.featured .rate-unit {
+      color: #e6d5bc;
+    }
+    .rate-card-foot {
+      padding-top: 14px;
+      border-top: 1px solid #ede3d4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .rate-card.featured .rate-card-foot {
+      border-top-color: rgba(217, 191, 130, 0.25);
+      color: #e6d5bc;
+    }
+    .rate-card-foot strong {
+      color: var(--maroon);
+      font-weight: 600;
+    }
+    .rate-card.featured .rate-card-foot strong {
+      color: var(--gold-soft);
+    }
+
+    /* =========================================================================
+       7. CALCULATOR & WEIGHT-WISE TABLE (2-COLUMN EDITORIAL WORKSPACE)
+       ========================================================================= */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 48px;
+    }
+    .panel-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: var(--shadow-soft);
+    }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .panel-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #846833;
+      margin-bottom: 4px;
+    }
+    .panel-head h2 {
+      font-size: clamp(22px, 2.2vw, 27px);
+      color: var(--maroon);
+    }
+
+    /* Segmented Pill Switcher */
+    .seg-group {
+      display: inline-flex;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--maroon);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--maroon);
+      color: #fffdf8;
+      box-shadow: 0 6px 14px -4px rgba(84, 27, 39, 0.35);
+    }
+
+    /* Form Controls */
+    .calc-fields {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .calc-fields.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .field-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: var(--maroon);
+      background: #fff;
+    }
+
+    /* Quick Weight Chips */
+    .weight-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .weight-chips span {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+    .chip-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .chip-btn:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+
+    /* Maroon Invoice Summary Box */
+    .invoice-box {
+      background: radial-gradient(circle at 85% 20%, #651f2e 0%, var(--maroon) 60%, var(--maroon-dark) 100%);
+      border: 1px solid rgba(217, 191, 130, 0.45);
+      border-radius: 18px;
+      padding: 22px 24px;
+      color: #fffdf8;
+      margin-bottom: 18px;
+    }
+    .invoice-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #eadcc8;
+      margin: 8px 0;
+    }
+    .invoice-row strong {
+      color: #fffdf8;
+      font-weight: 600;
+    }
+    .invoice-total-row {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(217, 191, 130, 0.28);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .invoice-total-row span {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #f6e7cc;
+    }
+    .invoice-total-row .total-val {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .exchange-result-box {
+      background: radial-gradient(circle at 85% 20%, #651f2e 0%, var(--maroon) 60%, var(--maroon-dark) 100%);
+      border: 1px solid rgba(217, 191, 130, 0.45);
+      border-radius: 18px;
+      padding: 28px 22px;
+      color: #fffdf8;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .exchange-result-box small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .exchange-result-box .total-val {
+      display: block;
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(30px, 3.4vw, 40px);
+      font-weight: 600;
+      color: #fffdf8;
+      margin: 6px 0;
+    }
+    .exchange-result-box p {
+      font-size: 12.5px;
+      color: #e6d5bc;
+    }
+
+    /* Weight-Wise Table */
+    .gst-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--maroon);
+      cursor: pointer;
+      user-select: none;
+    }
+    .gst-toggle input {
+      accent-color: var(--maroon);
+      width: 14px;
+      height: 14px;
+    }
+    .table-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .table-tab-btn {
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.22s ease;
+    }
+    .table-tab-btn.active {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .table-wrap {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .bullion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .bullion-table thead {
+      background: var(--maroon);
+      color: #f6e7cc;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .bullion-table th,
+    .bullion-table td {
+      padding: 12px 16px;
+    }
+    .bullion-table th:not(:first-child),
+    .bullion-table td:not(:first-child) {
+      text-align: right;
+    }
+    .bullion-table tbody tr {
+      border-top: 1px solid #eee4d5;
+      transition: background 0.18s ease;
+    }
+    .bullion-table tbody tr:hover {
+      background: var(--ivory);
+    }
+    .bullion-table td:first-child {
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .bullion-table td.highlight-col {
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .table-note {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* =========================================================================
+       8. ASSURANCE PILLARS & BESPOKE COLLECTIONS BAND
+       ========================================================================= */
+    .assurance-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .assurance-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .assurance-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+      background: var(--ivory);
+      border: 1px solid rgba(182, 149, 73, 0.55);
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .assurance-card h3 {
+      font-size: 19px;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+    .assurance-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .bespoke-band {
+      background: radial-gradient(circle at 85% 25%, #672130 0%, var(--maroon) 58%, var(--maroon-dark) 100%);
+      border: 1px solid rgba(217, 191, 130, 0.4);
+      border-radius: 22px;
+      padding: 36px 40px;
+      color: #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lift);
+    }
+    .bespoke-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+    .bespoke-band h2 {
+      font-size: clamp(22px, 2.8vw, 30px);
+      color: #fffdf8;
+      margin-bottom: 6px;
+    }
+    .bespoke-band p {
+      font-size: 14px;
+      color: #eadcc8;
+      max-width: 560px;
+    }
+    .bespoke-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* =========================================================================
+       9. MODERN BOUTIQUE 4-COLUMN FOOTER (100% MATCHED ACROSS ALL PAGES)
+       ========================================================================= */
+    .site-footer {
+      background: #24191a;
+      color: #f4e8d5;
+      border-top: 2px solid var(--gold);
+    }
+    .footer-concierge {
+      background: linear-gradient(90deg, var(--maroon-dark) 0%, var(--maroon) 50%, var(--maroon-dark) 100%);
+      border-bottom: 1px solid rgba(182, 149, 73, 0.35);
+      padding: 26px 5%;
+    }
+    .footer-concierge-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-concierge h3 { font-size: 22px; color: #fffdf8; }
+    .footer-concierge p { font-size: 13.5px; color: #e6d5bc; margin-top: 3px; }
+    .footer-concierge-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .footer-main {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 48px 5% 32px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 36px;
+      font-size: 13.5px;
+    }
+    .footer-brand-lockup { display: flex; align-items: center; gap: 12px; }
+    .footer-brand-logo {
+      height: 50px;
+      width: auto;
+      max-width: 80px;
+      object-fit: contain;
+      display: none;
+      flex-shrink: 0;
+    }
+    .footer-brand-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: #fffdf8;
+    }
+    .footer-brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--gold-soft);
+      margin-top: 3px;
+    }
+    .footer-desc {
+      margin-top: 14px;
+      color: #cbbba3;
+      max-width: 310px;
+      line-height: 1.65;
+    }
+    .footer-bis-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(217, 191, 130, 0.35);
+      background: rgba(255, 253, 248, 0.04);
+      font-size: 11.5px;
+      color: var(--gold-soft);
+    }
+    .footer-col h4 {
+      font-family: 'Lora', Georgia, serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fffdf8;
+      margin: 0 0 14px;
+    }
+    .footer-col a {
+      display: block;
+      margin: 8px 0;
+      color: #d7c7af;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+    .footer-col a:hover { color: var(--gold-soft); transform: translateX(3px); }
+    .footer-col .muted-line { color: #cbbba3; margin: 8px 0; line-height: 1.6; }
+    .footer-bottom {
+      border-top: 1px solid rgba(217, 191, 130, 0.18);
+      padding: 18px 5%;
+      font-size: 12px;
+      color: #b5a389;
+    }
+    .footer-bottom-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================================================================
+       10. SLIDE-OVER 3-DOT DRAWER & MODAL
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(36, 25, 26, 0.58);
+      backdrop-filter: blur(6px);
       opacity: 0;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(56, 7, 15, 0.65) 0%, rgba(16, 2, 5, 0.86) 100%);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      transition: opacity 0.26s ease;
+      transition: opacity 0.28s ease;
     }
-    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 61;
+      width: 86%;
+      max-width: 340px;
+      background: var(--white);
+      border-left: 1px solid var(--line);
+      box-shadow: -16px 0 42px rgba(36, 25, 26, 0.24);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 22px 26px;
+      overflow-y: auto;
+    }
+    .drawer-panel.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .drawer-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .drawer-nav { display: flex; flex-direction: column; margin: 14px 0 20px; }
+    .drawer-nav a, .drawer-nav button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 13px 4px;
+      border: 0;
+      border-bottom: 1px solid #eee4d5;
+      background: transparent;
+      text-align: left;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 17px;
+      color: var(--maroon);
+      transition: color 0.2s ease, padding-left 0.2s ease;
+    }
+    .drawer-nav a:hover, .drawer-nav button:hover { color: #846833; padding-left: 6px; }
+    .drawer-actions { display: flex; flex-direction: column; gap: 10px; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(36, 25, 26, 0.65);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
     .modal-dialog {
-      transform: scale(0.95) translateY(14px);
-      opacity: 0;
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+      background: var(--white);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      max-width: 480px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(36, 25, 26, 0.35);
+      animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .modal-backdrop.open .modal-dialog { transform: scale(1) translateY(0); opacity: 1; }
-    .luxury-window-light {
-      background: linear-gradient(165deg, #FFFFFF 0%, #FFFDF8 60%, #FAF3E8 100%);
-      border: 1.5px solid rgba(212, 175, 85, 0.85);
-      box-shadow: 0 30px 75px -12px rgba(33, 3, 8, 0.52);
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-dialog h2 { font-size: 26px; color: var(--maroon); margin-bottom: 8px; padding-right: 36px; }
+    .modal-dialog p.modal-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .field { display: block; margin: 12px 0; font-size: 12.5px; font-weight: 600; color: var(--maroon); }
+    .field input, .field select {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--maroon); background: #fff; }
+
+    /* =========================================================================
+       11. RESPONSIVE DESIGN (TABLET & MOBILE)
+       ========================================================================= */
+    @media (max-width: 1080px) {
+      .main-nav { display: none; }
+      .header-book-btn { display: none; }
+      .rate-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .workspace-grid { grid-template-columns: 1fr; }
+      .footer-main { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner { padding: 10px 4.5%; gap: 10px; }
+      .brand-crest { width: 46px; height: 46px; }
+      .brand-crest.has-logo { min-width: 46px; max-width: 70px; height: 46px; }
+      .brand-crest .crest-text { font-size: 14px; }
+      .brand-name { font-size: 15px; letter-spacing: 0.03em; }
+      .brand-sub { font-size: 9.5px; }
+      .dot-menu-btn { width: 38px; height: 38px; }
+
+      .rates-hero-inner { padding: 28px 4.5% 26px; gap: 16px; }
+      .rates-main { padding: 28px 4.5% 52px; }
+      .rate-cards-grid { grid-template-columns: 1fr; gap: 14px; margin-bottom: 32px; }
+      .rate-card { padding: 20px 18px; }
+
+      .panel-card { padding: 22px 18px; border-radius: 18px; }
+      .calc-fields, .calc-fields.two-col { grid-template-columns: 1fr; gap: 12px; }
+      .invoice-box { padding: 18px 16px; }
+      .assurance-grid { grid-template-columns: 1fr; gap: 14px; }
+      .bespoke-band { padding: 26px 20px; }
+      .footer-main { grid-template-columns: 1fr; gap: 28px; }
     }
   </style>
 </head>
-
-<body class="min-h-screen flex flex-col selection:bg-[#4A0D16] selection:text-[#F8E8BC]">
+<body>
 
   <!-- =========================================================================
-       01. TOP TRUST MARQUEE & EXECUTIVE NAVBAR
+       01. AUTO-SCROLLING TOP MARQUEE PATTI
        ========================================================================= -->
-  <div class="h-[28px] bg-[#210308] text-[#E5C573] border-b border-[#E5C573]/30 flex items-center text-[10.5px] sm:text-[11.5px] font-medium tracking-wide">
-    <div class="marquee-wrap w-full" aria-label="Showroom Live Highlights">
-      <div id="marqueeTrack" class="marquee-track"></div>
-    </div>
+  <div class="marquee-bar" aria-label="Showroom Live Highlights">
+    <div class="marquee-track" id="marqueeTrack"></div>
   </div>
 
-  <header class="sticky top-0 z-40 bg-[#4A0D16]/95 backdrop-blur-xl border-b border-[#E5C573]/35 shadow-[0_8px_26px_rgba(33,3,8,0.34)]">
-    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-[64px] lg:h-[74px] flex items-center justify-between gap-3">
-
-      <!-- Smart Brand Logo -->
-      <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 group">
-        <div class="w-[44px] h-[44px] lg:w-[50px] lg:h-[50px] flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-          <img id="brandLogoImg" src="" alt="New Baviskar Jewellers Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
-          <svg id="brandLogoFallback" viewBox="0 0 120 120" class="w-full h-full drop-shadow-[0_3px_8px_rgba(0,0,0,0.45)]" xmlns="http://www.w3.org/2000/svg" aria-label="NBJ Crest">
-            <defs>
-              <linearGradient id="nbjGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#F8E8BC" />
-                <stop offset="50%" stop-color="#E5C573" />
-                <stop offset="100%" stop-color="#B88E2F" />
-              </linearGradient>
-            </defs>
-            <circle cx="60" cy="60" r="55" fill="#210308" stroke="url(#nbjGoldGrad)" stroke-width="2.5" />
-            <circle cx="60" cy="60" r="48" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="0.9" stroke-dasharray="2.5 3" opacity="0.9" />
-            <path d="M51 22 L56 15 L60 20 L64 15 L69 22 L66 26 L54 26 Z" fill="url(#nbjGoldGrad)" />
-            <text x="60" y="72" text-anchor="middle" fill="url(#nbjGoldGrad)" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="35" letter-spacing="1.4">NBJ</text>
-            <path d="M40 86 Q60 95 80 86" fill="none" stroke="url(#nbjGoldGrad)" stroke-width="1.3" stroke-linecap="round" />
-            <polygon points="60,89 63,92 60,95 57,92" fill="url(#nbjGoldGrad)" />
-          </svg>
-        </div>
-
-        <span class="w-[1px] h-8 lg:h-9 bg-gradient-to-b from-transparent via-[#E5C573]/80 to-transparent"></span>
-
-        <div class="leading-[1.1]">
-          <span class="block font-serif-display text-[14px] sm:text-[17.5px] lg:text-[19px] font-bold tracking-[0.08em] text-[#FFF9EE] group-hover:text-[#F8E8BC] transition-colors">
-            NEW BAVISKAR
-          </span>
-          <span class="block font-serif-display text-[11.5px] sm:text-[14px] lg:text-[15px] font-semibold tracking-[0.17em] text-[#E5C573]">
-            JEWELLERS
-          </span>
-        </div>
+  <!-- =========================================================================
+       02. CLEAN STATELY HEADER (MATCHED WITH HOME, GOLD & SILVER PAGES)
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="New Baviskar Jewellers Home">
+        <span class="brand-crest" id="brandCrestWrap">
+          <img id="brandLogoImg" alt="New Baviskar Jewellers Logo" />
+          <span id="brandLogoText" class="crest-text">NBJ</span>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NEW BAVISKAR JEWELLERS</span>
+          <span class="brand-sub">न्यु बाविस्कर ज्वेलर्स</span>
+        </span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden lg:flex items-center gap-6">
-        <nav class="flex items-center gap-6 text-[12px] font-medium tracking-[0.08em] uppercase text-[#FFF9EE]">
-          <a href="index.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Home</a>
-          <a href="gold.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Gold Jewellery</a>
-          <a href="silver.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Silver Jewellery</a>
-          <a href="rates.html" class="nav-link-gold active text-[#F8E8BC]">Live Rates</a>
-          <a href="contact.html" class="nav-link-gold hover:text-[#F8E8BC] transition-colors">Contact Us</a>
-        </nav>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="gold.html">Gold Jewellery</a>
+        <a href="silver.html">Silver Jewellery</a>
+        <a href="rates.html" class="active">Live Rates</a>
+        <a href="index.html#scheme">12+1 Scheme</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
 
-        <a id="headerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline-gold inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-semibold tracking-wide">
-          <svg class="w-4 h-4 text-[#E5C573]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2zm5.822 14.122c-.246.69-1.43 1.32-1.98 1.404-.506.077-1.164.11-1.88-.118-.435-.138-.996-.324-1.716-.634-3.02-1.304-4.992-4.35-5.143-4.552-.15-.202-1.227-1.632-1.227-3.112 0-1.48.775-2.208 1.05-2.509.275-.3.6-.375.8-.375.2 0 .4.002.575.01.184.009.431-.07.674.514.246.594.84 2.054.914 2.204.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.524-.15.15-.306.313-.131.613.175.3.778 1.284 1.67 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.415z" />
-          </svg>
-          <span>WhatsApp</span>
-        </a>
-      </div>
-
-      <!-- Mobile Actions -->
-      <div class="flex lg:hidden items-center gap-2">
-        <a id="mobileHeaderWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Showroom" class="w-9 h-9 rounded-full border border-[#E5C573]/60 bg-[#210308]/60 text-[#E5C573] flex items-center justify-center">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
-        </a>
-        <button type="button" onclick="openMobileDrawer()" aria-label="Open Navigation Menu" class="p-2 rounded-xl text-[#F8E8BC] hover:bg-[#210308]/60">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+      <div class="header-actions">
+        <button type="button" class="btn sm header-book-btn" onclick="openVisitModal()">Book a Visit</button>
+        <button type="button" class="dot-menu-btn" aria-label="Open Menu" onclick="openDrawer()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="1.8" />
+            <circle cx="12" cy="12" r="1.8" />
+            <circle cx="12" cy="18.5" r="1.8" />
           </svg>
         </button>
       </div>
     </div>
-
-    <!-- Scroll Progress Bar -->
-    <div class="w-full h-[2px] bg-[#210308]/85">
-      <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-[#B88E2F] via-[#F8E8BC] to-[#E5C573]"></div>
-    </div>
+    <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
   </header>
 
-  <!-- Mobile Slide-Over Drawer -->
-  <div id="mobileDrawerWrap" class="fixed inset-0 z-50 hidden">
-    <div id="drawerBackdrop" onclick="closeMobileDrawer()" class="absolute inset-0 bg-black/75 backdrop-blur-md opacity-0 transition-opacity duration-300"></div>
-    <aside id="drawerPanel" class="translate-x-full transition-transform duration-300 ease-out absolute top-0 right-0 h-full w-[82%] max-w-[330px] bg-gradient-to-b from-[#4A0D16] via-[#35060E] to-[#210308] border-l border-[#E5C573]/45 shadow-2xl flex flex-col justify-between p-5 text-[#FFF9EE]">
+  <!-- =========================================================================
+       03. ROYAL IVORY SLIDE-OVER 3-DOT DRAWER
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer-panel" id="drawerPanel" aria-label="Navigation Drawer">
+    <div>
+      <div class="drawer-head">
+        <div>
+          <strong class="serif" style="color:var(--maroon);font-size:17px;display:block;">New Baviskar Jewellers</strong>
+          <small style="color:var(--muted);font-size:11px;letter-spacing:0.08em;">TRUSTED SINCE 2001</small>
+        </div>
+        <button type="button" class="drawer-close" aria-label="Close Menu" onclick="closeDrawer()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <a href="index.html" onclick="closeDrawer()"><span>Home</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="gold.html" onclick="closeDrawer()"><span>Gold Jewellery</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="silver.html" onclick="closeDrawer()"><span>Silver Jewellery</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="rates.html" onclick="closeDrawer()" style="color:#846833;"><span>Live Bullion Rates</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a href="contact.html" onclick="closeDrawer()"><span>Contact &amp; Showroom</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l6 6-6 6"/></svg></a>
+      </nav>
+
+      <div class="drawer-actions">
+        <button type="button" class="btn" onclick="closeDrawer(); openVisitModal();">Book Showroom Visit</button>
+        <a id="drawerWaLink" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn outline">WhatsApp Concierge</a>
+        <a id="drawerCallLink" href="tel:+917972131775" class="btn outline">Call +91 7972131775</a>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);">
+      <span>Garkheda, Sambhajinagar</span>
+      <a href="admin.html" style="color:var(--maroon);font-weight:600;">Admin Portal</a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       04. LIVE RATES EDITORIAL HERO
+       ========================================================================= -->
+  <section class="rates-hero">
+    <div class="rates-hero-inner">
       <div>
-        <div class="flex items-center justify-between pb-3.5 border-b border-[#E5C573]/25">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span style="color:var(--maroon);">Live Bullion Rates</span>
+        </div>
+        <h1>Today&apos;s Gold &amp; Silver Rates</h1>
+        <p>Live India bullion benchmark rates synced automatically every 15 minutes for Chhatrapati Sambhajinagar. Calculate instant 3% GST estimates or 100% old gold exchange value.</p>
+      </div>
+
+      <div class="live-sync-controls">
+        <span class="live-badge-pill">
+          <span class="live-dot"></span>
+          <span id="heroRateTimestamp">Syncing Live India Rate...</span>
+        </span>
+        <button type="button" class="refresh-btn" onclick="manualRefreshRates()">
+          <svg id="refreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span>Refresh</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       05. LIVE RATE CARDS, CALCULATOR & WEIGHT TABLE
+       ========================================================================= -->
+  <main class="rates-main">
+
+    <!-- 4 Flagship Bullion Rate Cards -->
+    <section class="rate-cards-grid" aria-label="Live Bullion Rate Board">
+      <!-- 24K Gold -->
+      <article class="rate-card">
+        <div>
+          <div class="rate-card-head">
+            <span class="rate-metal-label">24K Gold (995)</span>
+            <span class="rate-purity-tag">Pure Bullion</span>
+          </div>
+          <div class="rate-big-num tabular-nums" id="card24k10g">₹1,22,885</div>
+          <div class="rate-unit">Per 10 Grams (Ex-GST)</div>
+        </div>
+        <div class="rate-card-foot tabular-nums">
+          <span>1g: <strong id="card24k1g">₹12,289</strong></span>
+          <span>+3% GST: <strong id="card24kGst">₹1,26,572</strong></span>
+        </div>
+      </article>
+
+      <!-- 22K BIS 916 Featured Card -->
+      <article class="rate-card featured">
+        <div>
+          <div class="rate-card-head">
+            <span class="rate-metal-label">22K Gold (916)</span>
+            <span class="rate-purity-tag">BIS HUID</span>
+          </div>
+          <div class="rate-big-num tabular-nums" id="card22k10g">₹1,12,645</div>
+          <div class="rate-unit">Per 10 Grams (Ex-GST)</div>
+        </div>
+        <div class="rate-card-foot tabular-nums">
+          <span>1g: <strong id="card22k1g">₹11,265</strong></span>
+          <span>+3% GST: <strong id="card22kGst">₹1,16,024</strong></span>
+        </div>
+      </article>
+
+      <!-- 18K Gold -->
+      <article class="rate-card">
+        <div>
+          <div class="rate-card-head">
+            <span class="rate-metal-label">18K Gold (750)</span>
+            <span class="rate-purity-tag">Diamond Ready</span>
+          </div>
+          <div class="rate-big-num tabular-nums" id="card18k10g">₹92,164</div>
+          <div class="rate-unit">Per 10 Grams (Ex-GST)</div>
+        </div>
+        <div class="rate-card-foot tabular-nums">
+          <span>1g: <strong id="card18k1g">₹9,216</strong></span>
+          <span>+3% GST: <strong id="card18kGst">₹94,929</strong></span>
+        </div>
+      </article>
+
+      <!-- 999 Pure Silver -->
+      <article class="rate-card">
+        <div>
+          <div class="rate-card-head">
+            <span class="rate-metal-label">999 Pure Silver</span>
+            <span class="rate-purity-tag">Fine Silver</span>
+          </div>
+          <div class="rate-big-num tabular-nums" id="cardSilver1kg">₹1,44,240</div>
+          <div class="rate-unit">Per 1 Kilogram (Ex-GST)</div>
+        </div>
+        <div class="rate-card-foot tabular-nums">
+          <span>10g: <strong id="cardSilver10g">₹1,442</strong></span>
+          <span>+3% GST: <strong id="cardSilverGst">₹1,48,567</strong></span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2-Column Workspace: Interactive Calculator + Weight-Wise Bullion Table -->
+    <section class="workspace-grid">
+      <!-- Left: Dual-Tab Estimator -->
+      <div class="panel-card">
+        <div class="panel-head">
           <div>
-            <p class="font-serif-display text-[17px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
-            <p class="text-[10px] tracking-[0.2em] text-[#FAF3E8]/75 uppercase">Jewellers • Since 2001</p>
+            <div class="panel-kicker">Instant Quotation Tool</div>
+            <h2>Price &amp; Exchange Calculator</h2>
           </div>
-          <button type="button" onclick="closeMobileDrawer()" aria-label="Close Menu" class="w-9 h-9 rounded-full bg-[#210308]/80 border border-[#E5C573]/45 flex items-center justify-center text-[#F8E8BC]">✕</button>
+          <div class="seg-group" role="tablist" aria-label="Calculator Mode">
+            <button type="button" id="tabBtnBuy" role="tab" aria-selected="true" class="seg-btn active" onclick="switchCalcTab('buy')">Buy Estimate</button>
+            <button type="button" id="tabBtnExchange" role="tab" aria-selected="false" class="seg-btn" onclick="switchCalcTab('exchange')">Old Gold Exchange</button>
+          </div>
         </div>
-        <nav class="mt-3 flex flex-col">
-          <a href="index.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Home</span><span>→</span></a>
-          <a href="gold.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Gold Jewellery</span><span>→</span></a>
-          <a href="silver.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Silver Jewellery</span><span>→</span></a>
-          <a href="rates.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#F8E8BC] border-b border-[#E5C573]/18 flex justify-between"><span>Live Rates</span><span>→</span></a>
-          <a href="contact.html" onclick="closeMobileDrawer()" class="py-3 font-serif-display text-[18px] text-[#FFF9EE] border-b border-[#E5C573]/18 flex justify-between"><span>Contact Us</span><span>→</span></a>
-        </nav>
-        <div class="mt-5 space-y-2">
-          <a id="drawerWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury block w-full py-2.5 rounded-xl text-center text-[12.5px] font-bold">WhatsApp Showroom →</a>
-          <a href="tel:7972131775" class="btn-outline-gold block w-full py-2 rounded-xl text-center text-[12px] font-semibold">Call 7972131775</a>
+
+        <!-- TAB A: BUY ESTIMATE -->
+        <div id="calcPanelBuy">
+          <div class="calc-fields">
+            <div class="field-group">
+              <label for="buyMetal">Metal &amp; Purity</label>
+              <select id="buyMetal" onchange="updateBuyCalculator()">
+                <option value="gold22k">22K Gold (916)</option>
+                <option value="gold24k">24K Gold (995)</option>
+                <option value="gold18k">18K Gold (750)</option>
+                <option value="silver1kg">999 Pure Silver</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="buyWeight">Net Weight (g)</label>
+              <input id="buyWeight" type="number" min="0.5" step="0.5" value="10" oninput="updateBuyCalculator()" />
+            </div>
+            <div class="field-group">
+              <label for="buyMaking">Making (%)</label>
+              <input id="buyMaking" type="number" min="0" max="35" step="0.5" value="8" oninput="updateBuyCalculator()" />
+            </div>
+          </div>
+
+          <div class="weight-chips">
+            <span>Quick Weight:</span>
+            <button type="button" class="chip-btn" onclick="setBuyWeight(5)">5g</button>
+            <button type="button" class="chip-btn" onclick="setBuyWeight(10)">10g</button>
+            <button type="button" class="chip-btn" onclick="setBuyWeight(20)">20g</button>
+            <button type="button" class="chip-btn" onclick="setBuyWeight(50)">50g</button>
+            <button type="button" class="chip-btn" onclick="setBuyWeight(100)">100g</button>
+          </div>
+
+          <div class="invoice-box tabular-nums">
+            <div class="invoice-row">
+              <span>Live Rate Applied (Per Gram)</span>
+              <strong id="buyRatePerG">₹0</strong>
+            </div>
+            <div class="invoice-row">
+              <span>Metal Value</span>
+              <strong id="buyMetalVal">₹0</strong>
+            </div>
+            <div class="invoice-row">
+              <span>Making Charges (<span id="buyMakingPctDisp">8</span>%)</span>
+              <strong id="buyMakingVal">₹0</strong>
+            </div>
+            <div class="invoice-row">
+              <span>GST (3%)</span>
+              <strong id="buyGstVal">₹0</strong>
+            </div>
+            <div class="invoice-total-row">
+              <span>Estimated Payable Total</span>
+              <span class="total-val" id="buyTotalVal">₹0</span>
+            </div>
+          </div>
+
+          <a id="buyLockWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;">
+            Lock This Rate on WhatsApp →
+          </a>
+        </div>
+
+        <!-- TAB B: 100% OLD GOLD EXCHANGE -->
+        <div id="calcPanelExchange" style="display:none;">
+          <p style="font-size:13.5px;color:var(--muted);margin-bottom:18px;">
+            Receive <strong style="color:var(--maroon);">100% prevailing gold value</strong> when exchanging old gold jewellery from any jeweller, tested transparently in front of you on our computerized Karat-Meter.
+          </p>
+
+          <div class="calc-fields two-col">
+            <div class="field-group">
+              <label for="exPurity">Old Gold Purity</label>
+              <select id="exPurity" onchange="updateExchangeCalculator()">
+                <option value="gold22k">22K Hallmarked (916)</option>
+                <option value="gold24k">24K Coin / Bar (995)</option>
+                <option value="gold18k">18K Gold (750)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="exWeight">Approx. Weight (g)</label>
+              <input id="exWeight" type="number" min="1" step="0.5" value="15" oninput="updateExchangeCalculator()" />
+            </div>
+          </div>
+
+          <div class="exchange-result-box">
+            <small>Estimated 100% Exchange Value</small>
+            <span class="total-val tabular-nums" id="exTotalVal">₹0</span>
+            <p>Final value confirmed after complimentary Karat-Meter purity testing at our showroom.</p>
+          </div>
+
+          <a id="exBookWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;">
+            Book Free Karat-Meter Testing on WhatsApp →
+          </a>
         </div>
       </div>
-      <div class="pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
-        <span class="text-[#FAF3E8]/75">Garkheda, Sambhajinagar</span>
-        <a href="admin.html" class="text-[#E5C573] font-semibold">Admin Portal →</a>
-      </div>
-    </aside>
-  </div>
 
-  <main class="flex-1">
-
-    <!-- =========================================================================
-         02. COMPACT ROYAL VELVET PAGE HERO
-         ========================================================================= -->
-    <section class="page-hero-velvet border-b border-[#E5C573]/40">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-10">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <!-- Right: Multi-Weight Bullion Table -->
+      <div class="panel-card">
+        <div class="panel-head" style="margin-bottom:16px;">
           <div>
-            <div class="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#E5C573]/85 mb-2">
-              <a href="index.html" class="hover:text-[#F8E8BC]">Home</a>
-              <span>/</span>
-              <span class="text-[#FFF9EE] font-semibold">Live Rates</span>
-            </div>
-
-            <h1 class="font-serif-display text-[28px] sm:text-[42px] font-semibold text-[#FFF9EE] leading-tight">
-              Live Gold &amp; Silver Rates
-            </h1>
-            <p class="text-[13px] sm:text-[14.5px] text-[#FAF3E8]/85 mt-1.5 max-w-xl leading-relaxed">
-              Real-time India bullion benchmark rates synced every 15 minutes for Chhatrapati Sambhajinagar. Calculate exact 3% GST jewellery estimates or old gold exchange value instantly.
-            </p>
+            <div class="panel-kicker">Weight-Wise Breakdown</div>
+            <h2>Bullion Rate Table</h2>
           </div>
-
-          <!-- Live Status Pill + Manual Refresh -->
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="inline-flex items-center gap-2 bg-[#210308]/85 border border-[#E5C573]/50 rounded-full px-3.5 py-2 text-[11.5px] text-[#F8E8BC] font-medium">
-              <span class="live-dot"></span>
-              <span id="heroRateTimestamp">Syncing Live India Rate...</span>
-            </div>
-
-            <button
-              type="button"
-              onclick="manualRefreshRates()"
-              class="btn-outline-gold inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[11.5px] font-semibold"
-            >
-              <svg id="refreshIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
-              <span>Refresh</span>
-            </button>
-          </div>
+          <label class="gst-toggle">
+            <input id="tableGstToggle" type="checkbox" onchange="renderWeightTable()" />
+            <span>Incl. 3% GST</span>
+          </label>
         </div>
+
+        <div class="table-tabs">
+          <button type="button" id="tblTabGold" class="table-tab-btn active" onclick="switchTableMetal('gold')">Gold (22K &amp; 24K)</button>
+          <button type="button" id="tblTabSilver" class="table-tab-btn" onclick="switchTableMetal('silver')">999 Pure Silver</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="bullion-table tabular-nums">
+            <thead id="weightTableHead"></thead>
+            <tbody id="weightTableBody"></tbody>
+          </table>
+        </div>
+
+        <p class="table-note">
+          * Rates shown are indicative India bullion benchmarks synced every 15 minutes. Final showroom invoice reflects the live billing rate at the time of purchase.
+        </p>
       </div>
     </section>
 
-    <!-- =========================================================================
-         03. 4 LIVE BULLION RATE CARDS (24K, 22K, 18K, 999 SILVER)
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-7 sm:pt-9 pb-2">
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-
-          <!-- 24K Gold Card -->
-          <article class="soft-card-dark rounded-2xl p-5 text-[#FFF9EE] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] uppercase tracking-[0.16em] text-[#E5C573] font-bold">24K Gold (995)</span>
-                <span class="text-[10px] bg-[#210308]/80 border border-[#E5C573]/40 text-[#F8E8BC] px-2 py-0.5 rounded-full">Pure Bullion</span>
-              </div>
-              <p id="card24k10g" class="font-serif-display text-[28px] sm:text-[31px] font-bold tabular-nums text-white mt-2 leading-tight">₹1,22,885</p>
-              <p class="text-[11.5px] text-[#FAF3E8]/75 mt-0.5">Per 10 Grams (Ex-GST)</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
-              <span class="text-[#FAF3E8]/80">1 Gram: <strong id="card24k1g" class="text-[#F8E8BC] tabular-nums">₹12,289</strong></span>
-              <span class="text-[#E5C573]">Incl. 3% GST: <strong id="card24kGst" class="tabular-nums">₹1,26,572</strong></span>
-            </div>
-          </article>
-
-          <!-- 22K Gold Card (Most Popular Highlight) -->
-          <article class="soft-card-dark rounded-2xl p-5 text-[#FFF9EE] border-2 border-[#E5C573] flex flex-col justify-between relative">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] uppercase tracking-[0.16em] text-[#F8E8BC] font-bold">22K Gold (916)</span>
-                <span class="text-[10px] bg-[#E5C573] text-[#2B080D] font-bold px-2 py-0.5 rounded-full">BIS HUID</span>
-              </div>
-              <p id="card22k10g" class="font-serif-display text-[28px] sm:text-[31px] font-bold tabular-nums text-[#F8E8BC] mt-2 leading-tight">₹1,12,645</p>
-              <p class="text-[11.5px] text-[#FAF3E8]/75 mt-0.5">Per 10 Grams (Ex-GST)</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-[#E5C573]/30 flex items-center justify-between text-[11.5px]">
-              <span class="text-[#FAF3E8]/80">1 Gram: <strong id="card22k1g" class="text-white tabular-nums">₹11,265</strong></span>
-              <span class="text-[#E5C573]">Incl. 3% GST: <strong id="card22kGst" class="tabular-nums">₹1,16,024</strong></span>
-            </div>
-          </article>
-
-          <!-- 18K Gold Card -->
-          <article class="soft-card-dark rounded-2xl p-5 text-[#FFF9EE] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] uppercase tracking-[0.16em] text-[#E5C573] font-bold">18K Gold (750)</span>
-                <span class="text-[10px] bg-[#210308]/80 border border-[#E5C573]/40 text-[#F8E8BC] px-2 py-0.5 rounded-full">Diamond Ready</span>
-              </div>
-              <p id="card18k10g" class="font-serif-display text-[28px] sm:text-[31px] font-bold tabular-nums text-white mt-2 leading-tight">₹92,164</p>
-              <p class="text-[11.5px] text-[#FAF3E8]/75 mt-0.5">Per 10 Grams (Ex-GST)</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
-              <span class="text-[#FAF3E8]/80">1 Gram: <strong id="card18k1g" class="text-[#F8E8BC] tabular-nums">₹9,216</strong></span>
-              <span class="text-[#E5C573]">Incl. 3% GST: <strong id="card18kGst" class="tabular-nums">₹94,929</strong></span>
-            </div>
-          </article>
-
-          <!-- 999 Silver Card -->
-          <article class="soft-card-dark rounded-2xl p-5 text-[#FFF9EE] flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] uppercase tracking-[0.16em] text-slate-200 font-bold">999 Pure Silver</span>
-                <span class="text-[10px] bg-[#210308]/80 border border-slate-300/45 text-slate-100 px-2 py-0.5 rounded-full">Fine Silver</span>
-              </div>
-              <p id="cardSilver1kg" class="font-serif-display text-[28px] sm:text-[31px] font-bold tabular-nums text-white mt-2 leading-tight">₹1,44,240</p>
-              <p class="text-[11.5px] text-[#FAF3E8]/75 mt-0.5">Per 1 Kilogram (Ex-GST)</p>
-            </div>
-            <div class="mt-4 pt-3 border-t border-[#E5C573]/25 flex items-center justify-between text-[11.5px]">
-              <span class="text-[#FAF3E8]/80">10 Grams: <strong id="cardSilver10g" class="text-[#F8E8BC] tabular-nums">₹1,442</strong></span>
-              <span class="text-slate-200">Incl. 3% GST: <strong id="cardSilverGst" class="tabular-nums">₹1,48,567</strong></span>
-            </div>
-          </article>
-
+    <!-- 3 Transparent Billing Assurance Pillars -->
+    <section class="assurance-grid" aria-label="Pricing Transparency Promise">
+      <div class="assurance-card">
+        <div class="assurance-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         </div>
+        <h3>100% BIS 916 HUID</h3>
+        <p>Every 22K gold ornament carries a 6-digit government-verified HUID code checkable on the BIS Care App.</p>
+      </div>
+
+      <div class="assurance-card">
+        <div class="assurance-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M3 8h18M6 8l-3 7h6l-3-7zm12 0-3 7h6l-3-7z"/></svg>
+        </div>
+        <h3>Honest Net Weight</h3>
+        <p>Zero hidden deductions. Every invoice clearly lists net gold weight, prevailing rate, making charges, and 3% GST.</p>
+      </div>
+
+      <div class="assurance-card">
+        <div class="assurance-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+        </div>
+        <h3>100% Exchange Value</h3>
+        <p>Exchange old gold from any jeweller at full prevailing market value after free computerized Karat-Meter testing.</p>
       </div>
     </section>
 
-    <!-- =========================================================================
-         04. INTERACTIVE CALCULATORS (3% GST PURCHASE + 100% OLD GOLD EXCHANGE)
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-7 sm:pt-10 pb-2">
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-        <!-- Left (7 Cols): Dual-Tab Estimator -->
-        <div class="lg:col-span-7 soft-card rounded-3xl p-5 sm:p-7">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
-            <div>
-              <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#B88E2F] font-bold">Instant Quotation Tool</p>
-              <h2 class="font-serif-display text-[22px] sm:text-[26px] font-bold text-[#2B080D]">Price &amp; Exchange Calculator</h2>
-            </div>
-
-            <div class="inline-flex p-1 rounded-xl bg-[#FAF3E8] border border-[#E5C573]/60">
-              <button type="button" id="tabBtnBuy" onclick="switchCalcTab('buy')" class="seg-btn active px-3.5 py-1.5 rounded-lg text-xs font-bold border border-transparent">
-                Buy Estimate
-              </button>
-              <button type="button" id="tabBtnExchange" onclick="switchCalcTab('exchange')" class="seg-btn px-3.5 py-1.5 rounded-lg text-xs font-bold text-[#4A0D16] border border-transparent">
-                Old Gold Exchange
-              </button>
-            </div>
-          </div>
-
-          <!-- TAB A: BUY ESTIMATE (WITH 3% GST & MAKING CHARGES) -->
-          <div id="calcPanelBuy" class="space-y-4">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              <div>
-                <label for="buyMetal" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Metal &amp; Purity</label>
-                <select id="buyMetal" onchange="updateBuyCalculator()" class="w-full rounded-xl bg-[#FFFDF8] border border-[#C59B38]/60 px-3 py-2.5 text-[13px] font-medium text-[#2B080D] focus:outline-none focus:border-[#4A0D16]">
-                  <option value="gold22k">22K Gold (916)</option>
-                  <option value="gold24k">24K Gold (995)</option>
-                  <option value="gold18k">18K Gold (750)</option>
-                  <option value="silver1kg">999 Pure Silver</option>
-                </select>
-              </div>
-
-              <div>
-                <label for="buyWeight" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Net Weight (Grams)</label>
-                <input id="buyWeight" type="number" min="0.5" step="0.5" value="10" oninput="updateBuyCalculator()" class="w-full rounded-xl bg-[#FFFDF8] border border-[#C59B38]/60 px-3 py-2.5 text-[13px] font-semibold text-[#2B080D] focus:outline-none focus:border-[#4A0D16]" />
-              </div>
-
-              <div>
-                <label for="buyMaking" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Making Charges (%)</label>
-                <input id="buyMaking" type="number" min="0" max="35" step="0.5" value="8" oninput="updateBuyCalculator()" class="w-full rounded-xl bg-[#FFFDF8] border border-[#C59B38]/60 px-3 py-2.5 text-[13px] font-semibold text-[#2B080D] focus:outline-none focus:border-[#4A0D16]" />
-              </div>
-            </div>
-
-            <!-- Quick Weight Presets -->
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="text-[11px] font-semibold text-[#683A42]">Quick Weight:</span>
-              <button type="button" onclick="setBuyWeight(5)" class="px-2.5 py-1 rounded-full bg-[#FAF3E8] border border-[#E5C573]/70 text-[11px] font-bold text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">5g</button>
-              <button type="button" onclick="setBuyWeight(10)" class="px-2.5 py-1 rounded-full bg-[#FAF3E8] border border-[#E5C573]/70 text-[11px] font-bold text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">10g</button>
-              <button type="button" onclick="setBuyWeight(20)" class="px-2.5 py-1 rounded-full bg-[#FAF3E8] border border-[#E5C573]/70 text-[11px] font-bold text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">20g</button>
-              <button type="button" onclick="setBuyWeight(50)" class="px-2.5 py-1 rounded-full bg-[#FAF3E8] border border-[#E5C573]/70 text-[11px] font-bold text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">50g</button>
-              <button type="button" onclick="setBuyWeight(100)" class="px-2.5 py-1 rounded-full bg-[#FAF3E8] border border-[#E5C573]/70 text-[11px] font-bold text-[#4A0D16] hover:bg-[#4A0D16] hover:text-[#F8E8BC] transition-colors">100g</button>
-            </div>
-
-            <!-- Breakdown Box -->
-            <div class="rounded-2xl bg-[#35060E] border border-[#E5C573]/60 p-4 sm:p-5 text-[#FFF9EE] space-y-2 text-[13px]">
-              <div class="flex justify-between text-[#FAF3E8]/80">
-                <span>Live Rate Applied (Per Gram):</span>
-                <span id="buyRatePerG" class="tabular-nums font-semibold text-[#F8E8BC]">₹0</span>
-              </div>
-              <div class="flex justify-between text-[#FAF3E8]/85">
-                <span>Metal Value:</span>
-                <span id="buyMetalVal" class="tabular-nums">₹0</span>
-              </div>
-              <div class="flex justify-between text-[#FAF3E8]/85">
-                <span>Making Charges (<span id="buyMakingPctDisp">8</span>%):</span>
-                <span id="buyMakingVal" class="tabular-nums">₹0</span>
-              </div>
-              <div class="flex justify-between text-[#FAF3E8]/85">
-                <span>GST (3%):</span>
-                <span id="buyGstVal" class="tabular-nums">₹0</span>
-              </div>
-              <div class="flex justify-between items-center pt-2.5 border-t border-[#E5C573]/30">
-                <span class="font-semibold text-[14px]">Estimated Payable Total:</span>
-                <span id="buyTotalVal" class="font-serif-display text-[24px] sm:text-[28px] font-bold tabular-nums text-[#F8E8BC]">₹0</span>
-              </div>
-            </div>
-
-            <a id="buyLockWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury w-full py-3 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2">
-              <span>Lock This Rate on WhatsApp →</span>
-            </a>
-          </div>
-
-          <!-- TAB B: 100% OLD GOLD EXCHANGE ESTIMATOR -->
-          <div id="calcPanelExchange" class="hidden space-y-4">
-            <p class="text-[12.5px] text-[#683A42] leading-relaxed">
-              Get <strong>100% prevailing gold value</strong> on exchanging old gold jewellery from any jeweller, tested transparently on our computerized Karat-Meter.
-            </p>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label for="exPurity" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Old Gold Purity</label>
-                <select id="exPurity" onchange="updateExchangeCalculator()" class="w-full rounded-xl bg-[#FFFDF8] border border-[#C59B38]/60 px-3 py-2.5 text-[13px] font-medium text-[#2B080D] focus:outline-none focus:border-[#4A0D16]">
-                  <option value="gold22k">22K Hallmarked (916)</option>
-                  <option value="gold24k">24K Coin / Bar (995)</option>
-                  <option value="gold18k">18K Gold (750)</option>
-                </select>
-              </div>
-              <div>
-                <label for="exWeight" class="block text-[11px] font-bold uppercase tracking-wider text-[#4A0D16] mb-1.5">Approx. Old Gold Weight (g)</label>
-                <input id="exWeight" type="number" min="1" step="0.5" value="15" oninput="updateExchangeCalculator()" class="w-full rounded-xl bg-[#FFFDF8] border border-[#C59B38]/60 px-3 py-2.5 text-[13px] font-semibold text-[#2B080D] focus:outline-none focus:border-[#4A0D16]" />
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-[#35060E] border border-[#E5C573]/60 p-5 text-[#FFF9EE] text-center">
-              <p class="text-[11px] uppercase tracking-[0.2em] text-[#E5C573] font-semibold">Estimated 100% Exchange Value</p>
-              <p id="exTotalVal" class="font-serif-display text-[32px] font-bold tabular-nums text-[#F8E8BC] mt-1">₹0</p>
-              <p class="text-[11.5px] text-[#FAF3E8]/75 mt-1">Final valuation confirmed after free Karat-Meter testing in front of you.</p>
-            </div>
-
-            <a id="exBookWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-gold-luxury w-full py-3 rounded-xl text-[13px] font-bold flex items-center justify-center gap-2">
-              <span>Book Free Karat-Meter Testing on WhatsApp →</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right (5 Cols): Multi-Weight Bullion Rate Chart -->
-        <div class="lg:col-span-5 soft-card rounded-3xl p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#B88E2F] font-bold">Weight-Wise Breakdown</p>
-              <h2 class="font-serif-display text-[20px] sm:text-[22px] font-bold text-[#2B080D]">Bullion Rate Table</h2>
-            </div>
-
-            <!-- Ex-GST / Incl. 3% GST Toggle -->
-            <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-[#FAF3E8] border border-[#E5C573]/65 px-3 py-1.5 rounded-full text-[11px] font-bold text-[#4A0D16]">
-              <input id="tableGstToggle" type="checkbox" onchange="renderWeightTable()" class="accent-[#4A0D16] w-3.5 h-3.5" />
-              <span>Incl. 3% GST</span>
-            </label>
-          </div>
-
-          <!-- Gold / Silver Table Tabs -->
-          <div class="grid grid-cols-2 gap-2 mb-4">
-            <button type="button" id="tblTabGold" onclick="switchTableMetal('gold')" class="seg-btn active py-2 rounded-xl border border-[#E5C573]/60 text-xs font-bold">
-              Gold (24K / 22K)
-            </button>
-            <button type="button" id="tblTabSilver" onclick="switchTableMetal('silver')" class="seg-btn py-2 rounded-xl border border-[#E5C573]/60 bg-[#FAF3E8] text-[#4A0D16] text-xs font-bold">
-              999 Pure Silver
-            </button>
-          </div>
-
-          <div class="overflow-x-auto rounded-2xl border border-[#E5C573]/45">
-            <table class="w-full text-left border-collapse text-[12.5px]">
-              <thead id="weightTableHead" class="bg-[#4A0D16] text-[#F8E8BC] text-[11px] uppercase tracking-wider"></thead>
-              <tbody id="weightTableBody" class="divide-y divide-[#E5C573]/25 bg-[#FFFDF8]"></tbody>
-            </table>
-          </div>
-
-          <p class="mt-3 text-[11px] text-[#683A42] leading-relaxed">
-            * Rates shown are indicative India bullion benchmarks (auto-synced every 15 min). Final showroom invoice reflects live billing rate at the time of purchase.
-          </p>
-        </div>
-
+    <!-- Explore Collections Band -->
+    <section class="bespoke-band">
+      <div>
+        <div class="bespoke-kicker">Transparent Billing · Trusted Since 2001</div>
+        <h2>Ready to Explore Our Jewellery Collections?</h2>
+        <p>Browse our curated 22K BIS 916 Gold and Pure 925 / 999 Silver catalogues and enquire directly on WhatsApp for today&apos;s exact showroom quotation.</p>
+      </div>
+      <div class="bespoke-actions">
+        <a href="gold.html" class="btn light">Explore Gold Jewellery →</a>
+        <a href="silver.html" class="btn" style="border-color:var(--gold-soft);background:rgba(255,253,248,0.08);">Explore Silver →</a>
       </div>
     </section>
-
-    <!-- =========================================================================
-         05. TRANSPARENT BILLING & COLLECTION CTA BAND
-         ========================================================================= -->
-    <section class="px-3.5 sm:px-6 pt-7 sm:pt-10 pb-10">
-      <div class="max-w-6xl mx-auto rounded-3xl soft-card-dark p-6 sm:p-8 text-[#FFF9EE] flex flex-col md:flex-row items-center justify-between gap-5">
-        <div class="text-center md:text-left">
-          <p class="text-[11px] uppercase tracking-[0.2em] text-[#E5C573] font-semibold mb-1">100% Transparent Billing • BIS 916 HUID</p>
-          <h2 class="font-serif-display text-[21px] sm:text-[26px] font-semibold text-white">
-            Ready to Explore Our Jewellery Catalogues?
-          </h2>
-          <p class="text-[12.5px] sm:text-[13.5px] text-[#FAF3E8]/80 mt-1 max-w-xl">
-            Browse our Gold &amp; Silver collections and enquire directly on WhatsApp for transparent making charges and live rate booking.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center justify-center gap-2.5 flex-shrink-0">
-          <a href="gold.html" class="btn-gold-luxury px-5 py-2.5 rounded-xl text-[12.5px] font-bold">Gold Jewellery →</a>
-          <a href="silver.html" class="btn-outline-gold px-5 py-2.5 rounded-xl text-[12.5px] font-semibold">Silver Jewellery →</a>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- =========================================================================
-       06. COMPACT EXECUTIVE FOOTER
+       06. MODERN 4-COLUMN BOUTIQUE FOOTER (100% MATCHED ACROSS ALL PAGES)
        ========================================================================= -->
-  <footer class="bg-[#35060E] text-[#FFF9EE] border-t-2 border-[#D4AF55]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-      <div>
-        <div class="flex items-center gap-2.5 mb-2.5">
-          <div class="w-9 h-9 flex-shrink-0 rounded-full overflow-hidden flex items-center justify-center">
-            <img id="footerLogoImg" src="" alt="NBJ Logo" class="hidden w-full h-full object-contain rounded-full border border-[#E5C573]/75 bg-[#210308] p-0.5" />
-            <svg id="footerLogoFallback" viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="60" cy="60" r="55" fill="#210308" stroke="#E5C573" stroke-width="3" />
-              <text x="60" y="72" text-anchor="middle" fill="#E5C573" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="36">NBJ</text>
-            </svg>
-          </div>
-          <div class="leading-tight">
-            <p class="font-serif-display text-[14.5px] font-bold tracking-wider text-[#F8E8BC]">NEW BAVISKAR</p>
-            <p class="font-serif-display text-[11.5px] tracking-[0.16em] text-[#E5C573]">JEWELLERS</p>
-          </div>
+  <footer class="site-footer">
+    <div class="footer-concierge">
+      <div class="footer-concierge-inner">
+        <div>
+          <h3>Want to Lock Today&apos;s Gold or Silver Rate?</h3>
+          <p>Speak directly with our showroom specialists for live weight estimates &amp; private viewing.</p>
         </div>
-        <p class="text-[12px] text-[#FAF3E8]/80 leading-relaxed">
-          Trusted since 2001 in Chhatrapati Sambhajinagar for 100% BIS 916 HUID Hallmarked Gold and pure 925 &amp; 999 Silver ornaments.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Quick Links</h3>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><a href="index.html" class="hover:text-[#F8E8BC]">Home</a></li>
-          <li><a href="gold.html" class="hover:text-[#F8E8BC]">Gold Jewellery</a></li>
-          <li><a href="silver.html" class="hover:text-[#F8E8BC]">Silver Jewellery</a></li>
-          <li><a href="rates.html" class="text-[#F8E8BC] font-semibold">Live Gold &amp; Silver Rates</a></li>
-          <li><a href="contact.html" class="hover:text-[#F8E8BC]">Contact Us</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Policies</h3>
-        <ul class="space-y-1.5 text-[12.5px] text-[#FAF3E8]/85">
-          <li><button type="button" onclick="openPolicyModal('purity')" class="hover:text-[#F8E8BC] text-left">Purity Guarantee</button></li>
-          <li><button type="button" onclick="openPolicyModal('exchange')" class="hover:text-[#F8E8BC] text-left">100% Old Gold Exchange</button></li>
-          <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-[#F8E8BC] text-left">Privacy Policy</button></li>
-          <li class="pt-1"><a href="admin.html" class="text-[#E5C573] hover:text-[#F8E8BC] font-semibold text-[12px]">Admin Portal →</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h3 class="font-serif-display text-[15px] font-semibold text-[#F8E8BC] mb-2.5">Connect</h3>
-        <p class="text-[12px] text-[#FAF3E8]/80 mb-3 leading-relaxed">
-          Open: 10:30 AM – 8:30 PM (All Days)<br />
-          Helpline: <a href="tel:7972131775" class="text-[#F8E8BC] font-semibold">7972131775</a>
-        </p>
-        <div class="flex items-center gap-2">
-          <a href="contact.html" aria-label="Instagram" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          </a>
-          <a href="contact.html" aria-label="Facebook" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46H16.7V5c-.3-.04-1.32-.13-2.5-.13-2.48 0-4.18 1.51-4.18 4.29V11H7.3v3h2.72v8h3.48z"/></svg>
-          </a>
-          <a id="footerWhatsappIcon" href="#" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-8 h-8 rounded-full bg-[#210308] border border-[#E5C573]/45 text-[#E5C573] flex items-center justify-center hover:bg-[#E5C573] hover:text-[#2B080D] transition-colors">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2C6.502 2 2 6.484 2 12c0 1.766.462 3.49 1.34 5.012L2 22l5.125-1.338A10.02 10.02 0 0 0 12.031 22C17.559 22 22.06 17.516 22.06 12S17.559 2 12.031 2z"/></svg>
-          </a>
+        <div class="footer-concierge-btns">
+          <button type="button" class="btn light sm" onclick="openVisitModal()">Book Showroom Visit</button>
+          <a id="footerConciergeWa" href="https://wa.me/917972131775" target="_blank" rel="noopener noreferrer" class="btn sm" style="border-color:var(--gold-soft);">WhatsApp Enquiry</a>
         </div>
       </div>
     </div>
 
-    <div class="border-t border-[#E5C573]/20 bg-[#210308]/80 py-3 px-4 text-center text-[11px] text-[#FAF3E8]/75">
-      © 2026 New Baviskar Jewellers • Trusted Since 2001 • All Rights Reserved.
+    <div class="footer-main">
+      <div>
+        <div class="footer-brand-lockup">
+          <img id="footerBrandLogoImg" class="footer-brand-logo" alt="New Baviskar Jewellers Logo" />
+          <div>
+            <div class="footer-brand-title">NEW BAVISKAR JEWELLERS</div>
+            <div class="footer-brand-sub">न्यु बाविस्कर ज्वेलर्स · SINCE 2001</div>
+          </div>
+        </div>
+        <p class="footer-desc">Fine Maharashtrian gold, pure 925 &amp; 999 silver, and transparent family service at Garkheda, Chhatrapati Sambhajinagar.</p>
+        <div class="footer-bis-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>100% BIS 916 HUID Certified</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <a href="gold.html">Gold Jewellery</a>
+        <a href="silver.html">Silver Jewellery</a>
+        <a href="rates.html" style="color:var(--gold-soft);font-weight:600;">Live Bullion Rates</a>
+        <a href="index.html#scheme">12+1 Savings Scheme</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Showroom</h4>
+        <p class="muted-line" id="footerAddressText">Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar</p>
+        <p class="muted-line" id="footerTimingsText">10:30 AM – 8:30 PM · Open All Days</p>
+        <a href="contact.html">View Map &amp; FAQs</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a id="footerPhoneLink" href="tel:+917972131775">+91 7972131775</a>
+        <a href="https://www.instagram.com/new_baviskar_jeweller/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="contact.html">Book Showroom Visit</a>
+        <a href="admin.html" style="color:var(--gold-soft);font-weight:600;margin-top:12px;">Admin Portal →</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-inner">
+        <span>© 2027 New Baviskar Jewellers. All Rights Reserved.</span>
+        <span>BIS 916 HUID Hallmarked Gold &amp; Pure 925 / 999 Silver</span>
+      </div>
     </div>
   </footer>
 
   <!-- =========================================================================
-       POLICY INFO MODAL
+       07. BOOK VISIT MODAL
        ========================================================================= -->
-  <div id="policyModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
-    <div class="modal-dialog luxury-window-light w-full max-w-lg rounded-3xl p-6 text-[#2B080D] relative">
-      <button type="button" onclick="closeModal('policyModal')" aria-label="Close Policy Modal" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#4A0D16] text-[#F8E8BC] flex items-center justify-center hover:bg-[#35060E]">✕</button>
-      <p class="text-[10px] uppercase tracking-[0.22em] text-[#B88E2F] font-bold mb-1">New Baviskar Jewellers</p>
-      <h3 id="policyTitle" class="font-serif-display text-[22px] font-bold text-[#2B080D] mb-2.5"></h3>
-      <p id="policyBody" class="text-[13.5px] text-[#683A42] leading-relaxed mb-5"></p>
-      <button type="button" onclick="closeModal('policyModal')" class="btn-gold-luxury px-5 py-2 rounded-xl text-[12.5px] font-bold">Close</button>
+  <div class="modal-backdrop" id="nbjModal" onclick="if(event.target===this)closeModal()">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" aria-label="Close Dialog" onclick="closeModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="modalBody"></div>
     </div>
   </div>
 
@@ -713,26 +1624,12 @@
     // =========================================================================
     // 1. STATE, CONFIG BRIDGE & SMART LOGO
     // =========================================================================
-    const FALLBACK_WA = "917972131775";
-    const API = window.NBJ_API || {
-      formatINR: (n) => "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"),
-      waUrl: (msg) => `https://wa.me/${FALLBACK_WA}?text=${encodeURIComponent(msg)}`,
-      fetchSettings: async () => ({})
-    };
+    let SHOWROOM_WA = "917972131775";
+    let SHOWROOM_PHONE = "7972131775";
 
-    const POLICIES = {
-      purity: {
-        title: "Purity & BIS 916 HUID Guarantee",
-        body: "Every 22K gold ornament sold at New Baviskar Jewellers is 100% BIS 916 Hallmarked with a unique 6-digit HUID code verifiable on the official BIS Care App."
-      },
-      exchange: {
-        title: "100% Old Gold Exchange Policy",
-        body: "Bring old gold jewellery from any jeweller and receive 100% prevailing gold value after computerized karat-meter purity testing in front of you."
-      },
-      privacy: {
-        title: "Privacy Policy",
-        body: "Contact details shared for rate-locking, showroom visits, or WhatsApp enquiries are used strictly to assist your jewellery purchase."
-      }
+    const API = window.NBJ_API || {
+      isConfigured: () => false,
+      fetchSettings: async () => ({})
     };
 
     let CACHED_SETTINGS = {};
@@ -741,42 +1638,61 @@
       gold22k: 112645,
       gold18k: 92164,
       silver1kg: 144240,
-      isLive: false,
-      updatedAt: "Syncing Live India Rate..."
+      updatedAt: "Live India Benchmark"
     };
     let activeTableMetal = "gold";
 
-    function loadSmartBrandLogo() {
-      const hImg = document.getElementById("brandLogoImg");
-      const hSvg = document.getElementById("brandLogoFallback");
-      const fImg = document.getElementById("footerLogoImg");
-      const fSvg = document.getElementById("footerLogoFallback");
+    function formatINR(n) {
+      return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+    }
 
-      const tester = new Image();
-      tester.onload = () => {
-        hImg.src = "images/logo.png"; hImg.classList.remove("hidden"); hSvg.classList.add("hidden");
-        fImg.src = "images/logo.png"; fImg.classList.remove("hidden"); fSvg.classList.add("hidden");
-      };
-      tester.src = "images/logo.png";
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function waLink(msg) {
+      return `https://wa.me/${SHOWROOM_WA}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function loadSmartLogo(adminLogoUrl, configLogoUrl) {
+      const crestWrap = document.getElementById("brandCrestWrap");
+      const imgEl = document.getElementById("brandLogoImg");
+      const txtEl = document.getElementById("brandLogoText");
+      const footerImg = document.getElementById("footerBrandLogoImg");
+      const candidates = [adminLogoUrl, configLogoUrl, "images/logo.png", "images/logo.webp", "images/logo.jpg"].filter(Boolean);
+      let idx = 0;
+      function tryNext() {
+        if (idx >= candidates.length) return;
+        const src = candidates[idx++];
+        const probe = new Image();
+        probe.onload = () => {
+          if (crestWrap) crestWrap.classList.add("has-logo");
+          if (imgEl) { imgEl.src = src; imgEl.style.display = "block"; }
+          if (txtEl) txtEl.style.display = "none";
+          if (footerImg) { footerImg.src = src; footerImg.style.display = "block"; }
+        };
+        probe.onerror = tryNext;
+        probe.src = src;
+      }
+      tryNext();
     }
 
     // =========================================================================
-    // 2. LIVE INDIA RATE ENGINE (/api/rates -> Direct gold-api.com -> Admin Fallback)
+    // 2. LIVE INDIA RATE ENGINE (/api/rates -> gold-api.com -> Admin Fallback)
     // =========================================================================
     async function fetchLiveIndiaRates(settingsObj) {
       const s = settingsObj || CACHED_SETTINGS || {};
-      const manualFallback = {
+      const manual = {
         gold24k: Number(s.rate_24k) || 122885,
         gold22k: Number(s.rate_22k) || 112645,
         gold18k: Number(s.rate_18k) || 92164,
         silver1kg: Number(s.rate_silver) || 144240,
-        isLive: false,
         updatedAt: "Showroom Verified Rate"
       };
+      if (s.rate_mode === "manual") return manual;
 
-      if (s.rate_mode === "manual") return manualFallback;
-
-      // Priority 1: Vercel Edge Serverless API (/api/rates)
       try {
         const res = await fetch("/api/rates", { cache: "no-store" });
         if (res.ok && (res.headers.get("content-type") || "").includes("application/json")) {
@@ -786,45 +1702,35 @@
               gold24k: Math.round(Number(live.gold24k)),
               gold22k: Math.round(Number(live.gold22k) || live.gold24k * (22 / 24)),
               gold18k: Math.round(Number(live.gold18k) || live.gold24k * (18 / 24)),
-              silver1kg: Math.round(Number(live.silver1kg) || manualFallback.silver1kg),
-              isLive: true,
+              silver1kg: Math.round(Number(live.silver1kg) || manual.silver1kg),
               updatedAt: live.updatedAt || "Live India Rate • Auto-sync 15m"
             };
           }
         }
       } catch (e) {}
 
-      // Priority 2: Direct Free gold-api.com (India IBJA Parity)
       try {
         const [gRes, sRes] = await Promise.all([
           fetch("https://api.gold-api.com/price/XAU/INR"),
           fetch("https://api.gold-api.com/price/XAG/INR")
         ]);
-        if (gRes.ok) {
-          const gJson = await gRes.json();
-          const sJson = sRes.ok ? await sRes.json() : null;
-          const oz = 31.1034768;
-          const goldOz = Number(gJson && gJson.price);
-          const silverOz = Number(sJson && sJson.price);
-          if (goldOz > 0) {
-            const gold24k = Math.round(((goldOz / oz) * 1.157) * 10);
-            const gold22k = Math.round(gold24k * (22 / 24));
-            const gold18k = Math.round(gold24k * (18 / 24));
-            const silver1kg = silverOz > 0 ? Math.round(((silverOz / oz) * 1.182) * 1000) : manualFallback.silver1kg;
-            const timeStr = new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true });
-            return {
-              gold24k,
-              gold22k,
-              gold18k,
-              silver1kg,
-              isLive: true,
-              updatedAt: `Live India Rate • ${timeStr} IST`
-            };
-          }
+        const oz = 31.1034768;
+        const gJson = gRes.ok ? await gRes.json() : null;
+        const sJson = sRes.ok ? await sRes.json() : null;
+        if (gJson && gJson.price) {
+          const gold24k = Math.round(((Number(gJson.price) / oz) * 1.157) * 10);
+          const timeStr = new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "numeric", minute: "2-digit", hour12: true });
+          return {
+            gold24k,
+            gold22k: Math.round(gold24k * (22 / 24)),
+            gold18k: Math.round(gold24k * (18 / 24)),
+            silver1kg: sJson && sJson.price ? Math.round(((Number(sJson.price) / oz) * 1.182) * 1000) : manual.silver1kg,
+            updatedAt: `Live India Rate • ${timeStr} IST`
+          };
         }
       } catch (e) {}
 
-      return manualFallback;
+      return manual;
     }
 
     async function manualRefreshRates() {
@@ -839,127 +1745,56 @@
     }
 
     // =========================================================================
-    // 3. RENDERERS: MARQUEE, CARDS, WEIGHT TABLE & CALCULATORS
+    // 3. RENDERERS: MARQUEE, CARDS, CALCULATORS & WEIGHT TABLE
     // =========================================================================
     function renderAllRateViews() {
       const r = CURRENT_RATES;
 
-      // Marquee
       const items = [
-        `Live 24K Gold: ${API.formatINR(r.gold24k)}/10g`,
-        `22K BIS 916 Gold: ${API.formatINR(r.gold22k)}/10g`,
-        `18K Gold: ${API.formatINR(r.gold18k)}/10g`,
-        `999 Pure Silver: ${API.formatINR(r.silver1kg)}/Kg`,
-        "100% Old Gold Exchange • Call 7972131775"
+        `24K Gold: ${formatINR(r.gold24k)} / 10g`,
+        `22K BIS 916 Gold: ${formatINR(r.gold22k)} / 10g`,
+        `18K Gold: ${formatINR(r.gold18k)} / 10g`,
+        `999 Pure Silver: ${formatINR(r.silver1kg)} / Kg`,
+        "100% Old Gold Exchange Value",
+        "Gajanan Mandir Chowk, Garkheda, Chhatrapati Sambhajinagar"
       ];
-      const pass = items.map((t) => `<span class="mx-4 inline-flex items-center gap-2"><span class="text-[#D4AF55] text-[9px]">◆</span> ${t}</span>`).join("");
-      document.getElementById("marqueeTrack").innerHTML = pass + pass;
+      const pass = items
+        .map((txt) => `<span class="marquee-item"><span class="marquee-dot"></span><span>${escapeHtml(txt)}</span></span>`)
+        .join("");
+      const track = document.getElementById("marqueeTrack");
+      if (track) track.innerHTML = pass + pass;
 
-      // Hero Timestamp
       document.getElementById("heroRateTimestamp").textContent = r.updatedAt;
 
-      // 4 Live Rate Cards
-      document.getElementById("card24k10g").textContent = API.formatINR(r.gold24k);
-      document.getElementById("card24k1g").textContent = API.formatINR(r.gold24k / 10);
-      document.getElementById("card24kGst").textContent = API.formatINR(r.gold24k * 1.03);
+      document.getElementById("card24k10g").textContent = formatINR(r.gold24k);
+      document.getElementById("card24k1g").textContent = formatINR(r.gold24k / 10);
+      document.getElementById("card24kGst").textContent = formatINR(r.gold24k * 1.03);
 
-      document.getElementById("card22k10g").textContent = API.formatINR(r.gold22k);
-      document.getElementById("card22k1g").textContent = API.formatINR(r.gold22k / 10);
-      document.getElementById("card22kGst").textContent = API.formatINR(r.gold22k * 1.03);
+      document.getElementById("card22k10g").textContent = formatINR(r.gold22k);
+      document.getElementById("card22k1g").textContent = formatINR(r.gold22k / 10);
+      document.getElementById("card22kGst").textContent = formatINR(r.gold22k * 1.03);
 
-      document.getElementById("card18k10g").textContent = API.formatINR(r.gold18k);
-      document.getElementById("card18k1g").textContent = API.formatINR(r.gold18k / 10);
-      document.getElementById("card18kGst").textContent = API.formatINR(r.gold18k * 1.03);
+      document.getElementById("card18k10g").textContent = formatINR(r.gold18k);
+      document.getElementById("card18k1g").textContent = formatINR(r.gold18k / 10);
+      document.getElementById("card18kGst").textContent = formatINR(r.gold18k * 1.03);
 
-      document.getElementById("cardSilver1kg").textContent = API.formatINR(r.silver1kg);
-      document.getElementById("cardSilver10g").textContent = API.formatINR(r.silver1kg / 100);
-      document.getElementById("cardSilverGst").textContent = API.formatINR(r.silver1kg * 1.03);
+      document.getElementById("cardSilver1kg").textContent = formatINR(r.silver1kg);
+      document.getElementById("cardSilver10g").textContent = formatINR(r.silver1kg / 100);
+      document.getElementById("cardSilverGst").textContent = formatINR(r.silver1kg * 1.03);
 
       renderWeightTable();
       updateBuyCalculator();
       updateExchangeCalculator();
     }
 
-    function switchTableMetal(metal) {
-      activeTableMetal = metal;
-      const gBtn = document.getElementById("tblTabGold");
-      const sBtn = document.getElementById("tblTabSilver");
-      gBtn.classList.toggle("active", metal === "gold");
-      sBtn.classList.toggle("active", metal === "silver");
-      if (metal === "gold") {
-        sBtn.classList.add("bg-[#FAF3E8]", "text-[#4A0D16]");
-        gBtn.classList.remove("bg-[#FAF3E8]", "text-[#4A0D16]");
-      } else {
-        gBtn.classList.add("bg-[#FAF3E8]", "text-[#4A0D16]");
-        sBtn.classList.remove("bg-[#FAF3E8]", "text-[#4A0D16]");
-      }
-      renderWeightTable();
-    }
-
-    function renderWeightTable() {
-      const r = CURRENT_RATES;
-      const mult = document.getElementById("tableGstToggle").checked ? 1.03 : 1;
-      const thead = document.getElementById("weightTableHead");
-      const tbody = document.getElementById("weightTableBody");
-
-      if (activeTableMetal === "gold") {
-        thead.innerHTML = `
-          <tr>
-            <th class="px-3.5 py-2.5">Weight</th>
-            <th class="px-3.5 py-2.5 text-right">22K (916)</th>
-            <th class="px-3.5 py-2.5 text-right">24K (995)</th>
-          </tr>
-        `;
-        const weights = [
-          { label: "1 Gram", g: 1 },
-          { label: "8 Grams", g: 8 },
-          { label: "10 Grams", g: 10 },
-          { label: "50 Grams", g: 50 },
-          { label: "100 Grams", g: 100 }
-        ];
-        tbody.innerHTML = weights.map((w) => `
-          <tr class="hover:bg-[#FAF3E8]/70 transition-colors">
-            <td class="px-3.5 py-2.5 font-semibold text-[#2B080D]">${w.label}</td>
-            <td class="px-3.5 py-2.5 text-right tabular-nums font-bold text-[#4A0D16]">${API.formatINR((r.gold22k / 10) * w.g * mult)}</td>
-            <td class="px-3.5 py-2.5 text-right tabular-nums text-[#2B080D]">${API.formatINR((r.gold24k / 10) * w.g * mult)}</td>
-          </tr>
-        `).join("");
-      } else {
-        thead.innerHTML = `
-          <tr>
-            <th class="px-3.5 py-2.5">Weight</th>
-            <th class="px-3.5 py-2.5 text-right">999 Pure Silver</th>
-          </tr>
-        `;
-        const weights = [
-          { label: "10 Grams", g: 10 },
-          { label: "50 Grams", g: 50 },
-          { label: "100 Grams", g: 100 },
-          { label: "500 Grams", g: 500 },
-          { label: "1 Kilogram", g: 1000 }
-        ];
-        tbody.innerHTML = weights.map((w) => `
-          <tr class="hover:bg-[#FAF3E8]/70 transition-colors">
-            <td class="px-3.5 py-2.5 font-semibold text-[#2B080D]">${w.label}</td>
-            <td class="px-3.5 py-2.5 text-right tabular-nums font-bold text-[#4A0D16]">${API.formatINR((r.silver1kg / 1000) * w.g * mult)}</td>
-          </tr>
-        `).join("");
-      }
-    }
-
     function switchCalcTab(tab) {
       const isBuy = tab === "buy";
-      document.getElementById("calcPanelBuy").classList.toggle("hidden", !isBuy);
-      document.getElementById("calcPanelExchange").classList.toggle("hidden", isBuy);
+      document.getElementById("calcPanelBuy").style.display = isBuy ? "block" : "none";
+      document.getElementById("calcPanelExchange").style.display = isBuy ? "none" : "block";
       document.getElementById("tabBtnBuy").classList.toggle("active", isBuy);
       document.getElementById("tabBtnExchange").classList.toggle("active", !isBuy);
-      if (isBuy) {
-        document.getElementById("tabBtnExchange").classList.add("text-[#4A0D16]");
-        document.getElementById("tabBtnBuy").classList.remove("text-[#4A0D16]");
-      } else {
-        document.getElementById("tabBtnBuy").classList.add("text-[#4A0D16]");
-        document.getElementById("tabBtnExchange").classList.remove("text-[#4A0D16]");
-      }
+      document.getElementById("tabBtnBuy").setAttribute("aria-selected", String(isBuy));
+      document.getElementById("tabBtnExchange").setAttribute("aria-selected", String(!isBuy));
     }
 
     function setBuyWeight(w) {
@@ -979,16 +1814,16 @@
       const gstVal = (metalVal + makingVal) * 0.03;
       const totalVal = metalVal + makingVal + gstVal;
 
-      document.getElementById("buyRatePerG").textContent = API.formatINR(ratePerG);
-      document.getElementById("buyMetalVal").textContent = API.formatINR(metalVal);
+      document.getElementById("buyRatePerG").textContent = formatINR(ratePerG);
+      document.getElementById("buyMetalVal").textContent = formatINR(metalVal);
       document.getElementById("buyMakingPctDisp").textContent = makingPct;
-      document.getElementById("buyMakingVal").textContent = API.formatINR(makingVal);
-      document.getElementById("buyGstVal").textContent = API.formatINR(gstVal);
-      document.getElementById("buyTotalVal").textContent = API.formatINR(totalVal);
+      document.getElementById("buyMakingVal").textContent = formatINR(makingVal);
+      document.getElementById("buyGstVal").textContent = formatINR(gstVal);
+      document.getElementById("buyTotalVal").textContent = formatINR(totalVal);
 
       const labels = { gold22k: "22K Gold (916)", gold24k: "24K Gold (995)", gold18k: "18K Gold (750)", silver1kg: "999 Pure Silver" };
-      document.getElementById("buyLockWaBtn").href = API.waUrl(
-        `Hello New Baviskar Jewellers, mujhe ${weight}g ${labels[key]} (Est. ${API.formatINR(totalVal)} incl. ${makingPct}% making & 3% GST) par aaj ka live rate lock karna hai.`
+      document.getElementById("buyLockWaBtn").href = waLink(
+        `Hello New Baviskar Jewellers, mujhe ${weight}g ${labels[key]} (Est. ${formatINR(totalVal)} incl. ${makingPct}% making & 3% GST) par aaj ka live rate lock karna hai.`
       );
     }
 
@@ -999,74 +1834,169 @@
 
       const ratePerG = (r[key] || r.gold22k) / 10;
       const totalVal = ratePerG * weight;
-      document.getElementById("exTotalVal").textContent = API.formatINR(totalVal);
+      document.getElementById("exTotalVal").textContent = formatINR(totalVal);
 
       const labels = { gold22k: "22K Gold (916)", gold24k: "24K Gold", gold18k: "18K Gold" };
-      document.getElementById("exBookWaBtn").href = API.waUrl(
-        `Hello New Baviskar Jewellers, mere paas lagbhag ${weight}g ${labels[key]} old gold hai (Est. value ${API.formatINR(totalVal)}). Mujhe showroom mein free Karat-Meter testing aur exchange ke liye aana hai.`
+      document.getElementById("exBookWaBtn").href = waLink(
+        `Hello New Baviskar Jewellers, mere paas lagbhag ${weight}g ${labels[key]} old gold hai (Est. value ${formatINR(totalVal)}). Mujhe showroom mein free Karat-Meter testing aur exchange ke liye aana hai.`
       );
     }
 
-    // =========================================================================
-    // 4. DRAWER, MODALS & BOOT
-    // =========================================================================
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function openPolicyModal(key) {
-      const pol = POLICIES[key];
-      if (!pol) return;
-      document.getElementById("policyTitle").textContent = pol.title;
-      document.getElementById("policyBody").textContent = pol.body;
-      openModal("policyModal");
+    function switchTableMetal(metal) {
+      activeTableMetal = metal;
+      document.getElementById("tblTabGold").classList.toggle("active", metal === "gold");
+      document.getElementById("tblTabSilver").classList.toggle("active", metal === "silver");
+      renderWeightTable();
     }
 
-    function openMobileDrawer() {
-      const wrap = document.getElementById("mobileDrawerWrap");
-      wrap.classList.remove("hidden");
-      requestAnimationFrame(() => {
-        document.getElementById("drawerBackdrop").classList.remove("opacity-0");
-        document.getElementById("drawerPanel").classList.remove("translate-x-full");
-      });
+    function renderWeightTable() {
+      const r = CURRENT_RATES;
+      const mult = document.getElementById("tableGstToggle").checked ? 1.03 : 1;
+      const thead = document.getElementById("weightTableHead");
+      const tbody = document.getElementById("weightTableBody");
+
+      if (activeTableMetal === "gold") {
+        thead.innerHTML = `
+          <tr>
+            <th>Weight</th>
+            <th>22K (916)</th>
+            <th>24K (995)</th>
+          </tr>
+        `;
+        const rows = [
+          { label: "1 Gram", g: 1 },
+          { label: "8 Grams", g: 8 },
+          { label: "10 Grams", g: 10 },
+          { label: "50 Grams", g: 50 },
+          { label: "100 Grams", g: 100 }
+        ];
+        tbody.innerHTML = rows.map((row) => `
+          <tr>
+            <td>${row.label}</td>
+            <td class="highlight-col">${formatINR((r.gold22k / 10) * row.g * mult)}</td>
+            <td>${formatINR((r.gold24k / 10) * row.g * mult)}</td>
+          </tr>
+        `).join("");
+      } else {
+        thead.innerHTML = `
+          <tr>
+            <th>Weight</th>
+            <th>999 Pure Silver</th>
+          </tr>
+        `;
+        const rows = [
+          { label: "10 Grams", g: 10 },
+          { label: "50 Grams", g: 50 },
+          { label: "100 Grams", g: 100 },
+          { label: "500 Grams", g: 500 },
+          { label: "1 Kilogram", g: 1000 }
+        ];
+        tbody.innerHTML = rows.map((row) => `
+          <tr>
+            <td>${row.label}</td>
+            <td class="highlight-col">${formatINR((r.silver1kg / 1000) * row.g * mult)}</td>
+          </tr>
+        `).join("");
+      }
     }
 
-    function closeMobileDrawer() {
-      document.getElementById("drawerBackdrop").classList.add("opacity-0");
-      document.getElementById("drawerPanel").classList.add("translate-x-full");
-      setTimeout(() => document.getElementById("mobileDrawerWrap").classList.add("hidden"), 260);
+    // =========================================================================
+    // 4. DRAWER, BOOK VISIT MODAL & BOOTSTRAP
+    // =========================================================================
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("drawerPanel").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("drawerPanel").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openModal(html) {
+      document.getElementById("modalBody").innerHTML = html;
+      document.getElementById("nbjModal").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function closeModal() {
+      document.getElementById("nbjModal").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function openVisitModal() {
+      openModal(`
+        <h2 id="modalTitle">Plan Your Showroom Visit</h2>
+        <p class="modal-sub">Lock today's bullion rate or book a private consultation at Gajanan Mandir Chowk, Garkheda.</p>
+        <label class="field">Your Name<input id="vName" type="text" placeholder="Enter your name" /></label>
+        <label class="field">Preferred Date<input id="vDate" type="date" /></label>
+        <label class="field">Purpose
+          <select id="vCat">
+            <option>Lock Today's Live Gold Rate</option>
+            <option>22K Gold Jewellery Purchase</option>
+            <option>Pure 925 / 999 Silver Purchase</option>
+            <option>Old Gold Exchange &amp; Karat-Meter Testing</option>
+          </select>
+        </label>
+        <button type="button" class="btn" style="width:100%;margin-top:10px;" onclick="submitVisitWA()">Confirm on WhatsApp</button>
+      `);
+    }
+
+    function submitVisitWA() {
+      const name = (document.getElementById("vName").value || "").trim();
+      const date = document.getElementById("vDate").value;
+      const cat = document.getElementById("vCat").value;
+      const msg = `Hello New Baviskar Jewellers, I would like to book a showroom visit for ${cat}.` +
+        (name ? ` Name: ${name}.` : "") +
+        (date ? ` Preferred date: ${date}.` : "");
+      window.open(waLink(msg), "_blank", "noopener,noreferrer");
+      closeModal();
     }
 
     window.addEventListener("scroll", () => {
+      document.getElementById("siteHeader").classList.toggle("scrolled", window.scrollY > 12);
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById("scrollProgressBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
+      document.getElementById("scrollBar").style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
     }, { passive: true });
 
-    document.getElementById("policyModal").addEventListener("click", (e) => {
-      if (e.target.id === "policyModal") closeModal("policyModal");
-    });
-
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { closeModal("policyModal"); closeMobileDrawer(); }
+      if (e.key === "Escape") { closeModal(); closeDrawer(); }
     });
 
     async function bootRatesPage() {
-      loadSmartBrandLogo();
-      const generalWa = API.waUrl("Hello New Baviskar Jewellers, mujhe aaj ke live Gold & Silver rates ki jankari chahiye.");
-      document.getElementById("headerWhatsappBtn").href = generalWa;
-      document.getElementById("mobileHeaderWhatsappBtn").href = generalWa;
-      document.getElementById("drawerWhatsappBtn").href = generalWa;
-      document.getElementById("footerWhatsappIcon").href = generalWa;
-
       renderAllRateViews();
 
-      try {
-        CACHED_SETTINGS = await API.fetchSettings();
-      } catch (e) {}
+      try { CACHED_SETTINGS = await API.fetchSettings(); } catch (e) {}
+
+      let configBrandLogo = "";
+      if (CACHED_SETTINGS.homepage_config) {
+        try {
+          const cfg = JSON.parse(CACHED_SETTINGS.homepage_config);
+          if (cfg.brand && cfg.brand.logoUrl) configBrandLogo = cfg.brand.logoUrl;
+          if (cfg.showroom) {
+            if (cfg.showroom.whatsapp) SHOWROOM_WA = cfg.showroom.whatsapp.replace(/\D/g, "") || SHOWROOM_WA;
+            if (cfg.showroom.phone) {
+              SHOWROOM_PHONE = cfg.showroom.phone;
+              document.getElementById("footerPhoneLink").href = `tel:+91${SHOWROOM_PHONE.replace(/\D/g, "")}`;
+              document.getElementById("footerPhoneLink").textContent = `+91 ${SHOWROOM_PHONE}`;
+              document.getElementById("drawerCallLink").href = `tel:+91${SHOWROOM_PHONE.replace(/\D/g, "")}`;
+              document.getElementById("drawerCallLink").textContent = `Call +91 ${SHOWROOM_PHONE}`;
+            }
+            if (cfg.showroom.address) document.getElementById("footerAddressText").textContent = cfg.showroom.address;
+            if (cfg.showroom.timings) document.getElementById("footerTimingsText").textContent = cfg.showroom.timings;
+          }
+        } catch (e) {}
+      }
+
+      loadSmartLogo(CACHED_SETTINGS.brand_logo, configBrandLogo);
+
+      const generalWa = waLink("Hello New Baviskar Jewellers, mujhe aaj ke live Gold & Silver rates ki jankari chahiye.");
+      document.getElementById("drawerWaLink").href = generalWa;
+      document.getElementById("footerConciergeWa").href = generalWa;
 
       CURRENT_RATES = await fetchLiveIndiaRates(CACHED_SETTINGS);
       renderAllRateViews();
 
-      // Auto-sync live rates every 15 minutes
       setInterval(async () => {
         CURRENT_RATES = await fetchLiveIndiaRates(CACHED_SETTINGS);
         renderAllRateViews();
