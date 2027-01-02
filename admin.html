@@ -283,40 +283,44 @@
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .stat-box {
-      padding: 20px;
-      border-radius: 18px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
     .stat-box small {
       display: block;
-      font-size: 10.5px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #846833;
     }
     .stat-box .num {
       display: block;
-      font-size: 30px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--maroon);
-      margin-top: 4px;
-      line-height: 1.15;
+      margin-top: 1px;
+      line-height: 1.1;
     }
     .stat-box.dark small { color: var(--gold-soft); }
-    .stat-box.dark .num { color: #fffdf8; font-size: 22px; margin-top: 8px; }
+    .stat-box.dark .num { color: #fffdf8; font-size: 14.5px; margin-top: 2px; }
 
     .tabs-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      padding-bottom: 12px;
-      margin-bottom: 24px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--line);
     }
     .tabs-scroll {
@@ -392,11 +396,49 @@
       border-radius: 999px;
     }
     .prod-badge.silver { background: #2d343d; color: #f1f5f9; }
-
-    .banner-grid {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+    .prod-actions-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #efe6d8;
+    }
+    .prod-act-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--ivory);
+      color: var(--maroon);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .prod-act-btn:hover {
+      background: var(--maroon);
+      color: #fffdf8;
+      border-color: var(--maroon);
+    }
+    .prod-act-btn.photo:hover {
+      background: #8c6d37;
+      border-color: #8c6d37;
+      color: #fffdf8;
+    }
+    .prod-act-btn.del {
+      background: #fff5f5;
+      border-color: #f3c2c2;
+      color: #9b1c1c;
+    }
+    .prod-act-btn.del:hover {
+      background: #9b1c1c;
+      border-color: #9b1c1c;
+      color: #fffdf8;
     }
     .banner-card {
       background: var(--white);
@@ -556,30 +598,35 @@
     </header>
 
     <main class="admin-main">
-      <!-- KPI Overview Cards -->
+      <!-- Compact KPI Strip -->
       <div class="stats-grid">
-        <div class="surface-card surface-card-hover stat-box">
-          <small>Total Designs</small>
-          <span class="num tabular-nums" id="statTotalProducts">0</span>
-          <span style="font-size:11.5px;color:var(--muted);">Synced with Gold &amp; Silver pages</span>
+        <div class="surface-card stat-box">
+          <div>
+            <small>Total Designs</small>
+            <span class="num tabular-nums" id="statTotalProducts">0</span>
+          </div>
+          <span style="font-size:10.5px;color:var(--muted);">Catalogue</span>
         </div>
-        <div class="surface-card surface-card-hover stat-box">
-          <small>Gold Collection</small>
-          <span class="num tabular-nums" id="statGoldProducts">0</span>
-          <span style="font-size:11.5px;color:var(--muted);">22K BIS 916 HUID</span>
+        <div class="surface-card stat-box">
+          <div>
+            <small>Gold</small>
+            <span class="num tabular-nums" id="statGoldProducts">0</span>
+          </div>
+          <span style="font-size:10.5px;color:#846833;font-weight:600;">916</span>
         </div>
-        <div class="surface-card surface-card-hover stat-box">
-          <small>Silver Collection</small>
-          <span class="num tabular-nums" id="statSilverProducts">0</span>
-          <span style="font-size:11.5px;color:var(--muted);">925 Sterling &amp; 999 Pure</span>
+        <div class="surface-card stat-box">
+          <div>
+            <small>Silver</small>
+            <span class="num tabular-nums" id="statSilverProducts">0</span>
+          </div>
+          <span style="font-size:10.5px;color:var(--muted);font-weight:600;">925/999</span>
         </div>
         <div class="surface-dark stat-box dark">
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <small>Bullion Pricing</small>
-            <span class="live-dot"></span>
+          <div>
+            <small>Pricing</small>
+            <span class="num" id="statRateMode">Auto Live Rates</span>
           </div>
-          <span class="num" id="statRateMode">Auto Live Rates</span>
-          <span id="statQuick22k" class="tabular-nums" style="font-size:11.5px;color:#e6d5bc;">22K: Syncing...</span>
+          <span id="statQuick22k" class="tabular-nums" style="font-size:11px;color:#e6d5bc;text-align:right;">Syncing...</span>
         </div>
       </div>
 
@@ -596,14 +643,14 @@
       </div>
 
       <!-- =====================================================================
-           TAB 1: PRODUCTS MANAGER
+           TAB 1: PRODUCTS MANAGER (ADD DESIGN FIRST + CLEAN CATALOGUE)
            ===================================================================== -->
-      <section id="tab-products" class="tab-panel" style="display:flex;flex-direction:column;gap:22px;">
-        <div class="surface-card" style="padding:24px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+      <section id="tab-products" class="tab-panel" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="surface-card" style="padding:18px 20px;border-top:2.5px solid var(--gold);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
             <div>
-              <h2 class="serif" style="font-size:21px;color:var(--maroon);">Add New Jewellery Design</h2>
-              <p style="font-size:12.5px;color:var(--muted);">Latest uploaded designs appear first on Home Page (10 previews) and Gold/Silver pages.</p>
+              <h2 class="serif" style="font-size:19px;color:var(--maroon);">Add New Jewellery Design</h2>
+              <p style="font-size:12px;color:var(--muted);">Latest uploads appear first on Home Page (10 previews) &amp; Gold/Silver pages.</p>
             </div>
             <button type="button" id="toggleAddProdBtn" class="btn outline sm" onclick="toggleAddProductForm()">Hide Form</button>
           </div>
@@ -1020,28 +1067,28 @@
     let sb = null;
     let isDemoPreview = false;
     let categoriesData = [];
-    let productsData = [];
-    let settingsData = {};
-    let homeConfigObj = {};
-    let liveApiRatesCache = null;
-    let replacingProductId = null;
-    let replacingBannerKey = null;
-    let confirmCallback = null;
-    let failedAttempts = 0;
-    let lockUntilMs = 0;
-    let idleTimer = null;
-
-    const BANNER_SLOTS = [
-      { key: "brand_logo", label: "Brand Logo (All Pages)", fallback: "https://placehold.co/400x400/541b27/d9bf82?text=NBJ+Logo" },
-      { key: "hero_image", label: "Hero Model Banner", fallback: "https://images.unsplash.com/photo-1684868265714-fd2300637c23?auto=format&fit=crop&w=600&q=80" },
-      { key: "gold_cover", label: "Gold Box Cover", fallback: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=600&q=80" },
-      { key: "silver_cover", label: "Silver Box Cover", fallback: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80" },
-      { key: "showroom_image", label: "Bridal Feature Photo", fallback: "https://images.unsplash.com/photo-1610694955371-d4a3e0ce4b52?auto=format&fit=crop&w=600&q=80" }
-    ];
-
-    function formatINR(n) { return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN"); }
-    function escapeHtml(s) {
-      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+      grid.innerHTML = list.map((p) => {
+        const purityLabel = p.purity ? ` · ${escapeHtml(p.purity)}` : "";
+        return `
+        <article class="prod-card">
+          <div class="prod-thumb">
+            <img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy" />
+            <span class="prod-badge ${p.metal === "silver" ? "silver" : ""}">${escapeHtml(p.metal)}</span>
+          </div>
+          <div style="padding:10px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:8px;">
+            <div>
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#846833;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(catMap[p.category_id] || "Jewellery")}${purityLabel}</div>
+              <div class="serif" style="font-size:13.5px;color:var(--maroon);font-weight:600;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</div>
+            </div>
+            <div class="prod-actions-bar">
+              <button type="button" class="prod-act-btn" onclick="openEditProductModal('${p.id}')" title="Edit details">Edit</button>
+              <button type="button" class="prod-act-btn photo" onclick="triggerReplaceProductPhoto('${p.id}')" title="Replace photo">Photo</button>
+              <button type="button" class="prod-act-btn del" onclick="confirmDeleteProduct('${p.id}')" title="Delete design">Delete</button>
+            </div>
+          </div>
+        </article>
+      `;
+      }).join("");
     }
 
     function showToast(msg, isErr = false) {
